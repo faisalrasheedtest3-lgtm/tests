@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent Agreement Editor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf2;font-family:Arial,sans-serif;color:#222}
+.topbar{background:#172033;color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.topbar h1{margin:0;font-size:19px}
+.top-buttons{display:flex;gap:7px}
+button{border:0;border-radius:5px;padding:9px 14px;cursor:pointer;font-weight:600}
+.print{background:#16a34a;color:#fff}.clear{background:#dc2626;color:#fff}.preview{background:#2563eb;color:#fff}.word{background:#185ABD;color:#fff}
+.app{display:flex;min-height:calc(100vh - 55px)}
+.editor{width:390px;background:#fff;padding:18px;overflow:auto;border-right:1px solid #d5d9df}
+.preview-area{flex:1;padding:25px;overflow:auto}
+.section{font-weight:700;font-size:14px;color:#172033;border-bottom:1px solid #ddd;padding:10px 0 6px;margin:12px 0}
+.section:first-child{margin-top:0}
+.field{margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#444}
+input,textarea{width:100%;border:1px solid #cbd5e1;border-radius:4px;padding:8px;font:14px Arial;outline:none}
+input:focus,textarea:focus{border-color:#2563eb}
+textarea{min-height:75px;resize:vertical}
+.small-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root{--left-blank-mm:67.31mm;--document-font:"Tahoma","Times New Roman",serif;--document-line-spacing:1.5;--document-font-size:14px}
+.a4{width:210mm;min-height:297mm;background:#fff;margin:0 auto;padding:22mm 22mm 22mm 22mm;box-shadow:0 2px 15px #0002;font-family:var(--document-font);font-size:var(--document-font-size);line-height:var(--document-line-spacing)}
+.clause-heading{
+  text-align:left;
+  font-weight:bold;
+  margin:12px 0 8px 0;
+  break-after:avoid;
+  page-break-after:avoid;
+}
+.title{text-align:center;font-weight:bold;font-size:18px;margin-bottom:18px;margin-left:calc(var(--left-blank-mm) - 22mm);width:calc(100% - var(--left-blank-mm) + 22mm)}
+.body-content{
+  margin-left:calc(var(--left-blank-mm) - 22mm);
+  width:calc(100% - var(--left-blank-mm) + 22mm);
+}
+
+.party{text-align:justify;margin-bottom:10px}
+.party-first > span:first-child,
+.party-second > span:first-child{
+  font-weight:700;
+}
+.party-description{
+  font-weight:normal;
+}
+.tenant-entry{
+  border:1px solid #e2e8f0;
+  border-radius:5px;
+  padding:9px;
+  margin-bottom:8px;
+  background:#f8fafc;
+}
+.add-party,.remove-party{
+  width:100%;
+  margin-top:4px;
+}
+.add-party{
+  background:#2563eb;
+  color:#fff;
+}
+.remove-party{
+  background:#e5e7eb;
+  color:#222;
+}
+.helper-text{
+  font-size:11px;
+  color:#666;
+  line-height:1.35;
+  margin-top:7px;
+}
+.center{text-align:center;font-weight:bold;margin:12px 0}
+.preamble{text-align:justify}
+.clause{
+  margin:7px 0;
+  display:grid;
+  grid-template-columns:12mm 1fr;
+  column-gap:3mm;
+  text-align:justify;
+  align-items:start;
+  break-inside:avoid;
+  page-break-inside:avoid;
+}
+.clause-number{
+  grid-column:1;
+  text-align:left;
+  font-weight:normal;
+}
+.clause-content{
+  grid-column:2;
+  min-width:0;
+}
+.clause b + *{
+  grid-column:2;
+}
+.clause b{font-weight:bold}
+.witness-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:8px;
+  table-layout:fixed;
+  break-inside:auto;
+  page-break-inside:auto;
+}
+.witness-table td{
+  border:0;
+  padding:0;
+  vertical-align:top;
+}
+.witness-table tr:first-child{
+  height:auto;
+}
+.witness-heading{
+  text-align:left;
+  padding-bottom:6px !important;
+}
+.witness-number{
+  width:12mm;
+  text-align:left;
+}
+.witness-party{
+  text-align:left;
+  padding-left:3mm !important;
+}
+.witness-table tr:nth-child(2),
+.witness-table tr:nth-child(3){
+  height:auto;
+  break-inside:avoid;
+  page-break-inside:avoid;
+}
+.witness-table tr:nth-child(2) .signature-space,
+.witness-table tr:nth-child(3) .signature-space{
+  height:25mm;
+}
+.signature-space{
+  height:25mm;
+}
+.dynamic{white-space:pre-line}
+
+@media screen and (max-width:600px){
+  .topbar{
+    position:sticky;
+    top:0;
+    padding:10px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .topbar h1{
+    width:100%;
+    font-size:16px;
+  }
+
+  .top-buttons{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+  }
+
+  .top-buttons button{
+    min-height:42px;
+    font-size:13px;
+  }
+
+  .editor{
+    width:100%;
+    padding:12px;
+  }
+
+  .preview-area{
+    width:100%;
+    padding:10px 0;
+    overflow-x:hidden;
+  }
+
+  .a4{
+    transform-origin:top left;
+    width:210mm;
+    margin-left:0;
+  }
+}
+
+@page{
+ size:A4;
+ margin:20mm 20mm 20mm 20mm;
+}
+
+@media print and (max-width:600px){
+  html, body{
+    width:210mm;
+    margin:0 !important;
+    padding:0 !important;
+    background:#fff !important;
+  }
+
+  .preview-area{
+    width:210mm !important;
+    padding:0 !important;
+    margin:0 !important;
+    overflow:visible !important;
+  }
+
+  .a4{
+    width:auto !important;
+    min-height:0 !important;
+    margin:0 !important;
+    box-shadow:none !important;
+    transform:none !important;
+  }
+}
+
+@media print{
+ body{
+   background:#fff;
+   margin:0;
+ }
+ .topbar,
+ .editor{
+   display:none!important;
+ }
+ .app{
+   display:block;
+   min-height:0;
+ }
+ .preview-area{
+   padding:0;
+   margin:0;
+   overflow:visible;
+ }
+ .a4{
+   box-shadow:none;
+   margin:0;
+   width:auto;
+   min-height:0;
+   padding:0;
+   font-size:var(--document-font-size);
+   font-family:var(--document-font);
+   line-height:var(--document-line-spacing);
+ }
+ .title{
+   margin-left:calc(var(--left-blank-mm) - 20mm);
+   width:calc(100% - var(--left-blank-mm) + 20mm);
+   text-align:center;
+ }
+ .body-content{
+   margin-left:calc(var(--left-blank-mm) - 20mm);
+   width:calc(100% - var(--left-blank-mm) + 20mm);
+ }
+ .clause{
+   display:grid;
+   grid-template-columns:12mm 1fr;
+   column-gap:3mm;
+ }
+ .clause-number{
+   grid-column:1;
+ }
+ .clause-content{
+   grid-column:2;
+ }
+ .witness-table{
+   width:100%;
+   border-collapse:collapse;
+   table-layout:fixed;
+   break-inside:auto;
+   page-break-inside:auto;
+ }
+ .witness-number{
+   width:12mm;
+ }
+ .witness-table tr:nth-child(2),
+ .witness-table tr:nth-child(3){
+   height:auto;
+ }
+ .witness-table tr:nth-child(2) .signature-space,
+ .witness-table tr:nth-child(3) .signature-space{
+   height:25mm;
+ }
+ .clause,
+ .party,
+ .preamble,
+ .center,
+ .signatures,
+ .witness{
+   break-inside:avoid;
+   page-break-inside:avoid;
+ }
+ .title{
+   break-after:avoid;
+   page-break-after:avoid;
+ }
+}
+@media(max-width:900px){
+ .app{flex-direction:column}
+ .editor{width:100%;border-right:0;border-bottom:1px solid #ddd}
+ .preview-area{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>Rent Agreement — A4 Editor</h1>
+  <div class="top-buttons">
+    <button class="clear" onclick="clearForm()">Clear</button>
+    <button class="preview" onclick="document.getElementById('preview').scrollIntoView({behavior:'smooth'})">Preview</button>
+    <button type="button" class="word" onclick="downloadWord(event)">Download MS Word</button>
+    <button type="button" class="print" onclick="printDocument()">Print / Save PDF</button>
+  </div>
+</div>
+
+<div class="app">
+
+<div class="editor">
+
+<div class="section">Agreement Information</div>
+<div class="field">
+  <label>Left Blank Margin (inches)</label>
+  <input id="leftMargin" type="number" min="2" max="4" step="0.05" value="2.65" oninput="update()">
+</div>
+<div class="field">
+  <label>Document Font</label>
+  <select id="documentFont" onchange="update()">
+    <option value="Tahoma" selected>Tahoma</option>
+    <option value="Times New Roman">Times New Roman</option>
+    <option value="Arial">Arial</option>
+    <option value="Georgia">Georgia</option>
+    <option value="Calibri">Calibri</option>
+  </select>
+</div>
+<div class="field">
+  <label>Font Size (px)</label>
+  <input id="fontSize" type="number" min="10" max="24" step="1" value="14" oninput="update()">
+</div>
+
+<div class="field">
+  <label>Line Spacing</label>
+  <input id="lineSpacing" type="number" min="0.8" max="3" step="0.05" value="1.5" oninput="update()">
+</div>
+
+<div class="field"><label>Agreement Title</label><input id="title" value="RENT AGREEMENT" oninput="update()"></div>
+<div class="field"><label>Agreement Start Date</label><input id="startDate" type="date" value="2026-08-01" onchange="update()"></div>
+<div class="field"><label>Agreement End Date</label><input id="endDate" type="date" value="2027-06-30" onchange="update()"></div>
+<div class="field"><label>Agreement Period</label><input id="period" value="Eleven Months" oninput="update()"></div>
+
+<div class="section">First Party / Owner</div>
+<div class="field"><label>Owner Name</label><input id="ownerName" value="Amir" oninput="update()"></div>
+<div class="field"><label>Owner Father's Name</label><input id="ownerFather" value="Hamid Ali" oninput="update()"></div>
+<div class="field"><label>Owner Address</label><textarea id="ownerAddress" oninput="update()">Newal Post Bangarmau Distt. Unnao</textarea></div>
+
+<div class="section">Second Party / Tenant(s)</div>
+<div id="tenantFields">
+
+  <div class="tenant-entry" data-tenant="1">
+    <div class="field"><label>Second Party 1 — Name</label><input class="tenant-name" value="Arshlan" oninput="update()"></div>
+    <div class="field"><label>Father's Name</label><input class="tenant-father" value="Mashkoor Khan" oninput="update()"></div>
+    <div class="field"><label>Residence / Address</label><textarea class="tenant-address" oninput="update()">Shamseripurwa Tarseura, Post Gwari, Reusha, Distt. Sitapur, Uttar Pradesh</textarea></div>
+  </div>
+
+</div>
+
+<button type="button" class="add-party" onclick="addTenant()">+ Add Second Party</button>
+<button type="button" class="remove-party" onclick="removeTenant()">− Remove Last Party</button>
+<div class="helper-text">Add additional Second Parties/Tenants as required. They will appear automatically as (1), (2), (3) ...</div>
+
+<div class="section">Rented Premises</div>
+<div class="field"><label>Premises / Building Name</label><input id="building" value="Rami Stodio" oninput="update()"></div>
+<div class="field"><label>Plot No.</label><input id="plot" value="182" oninput="update()"></div>
+<div class="field"><label>Khasra No.</label><input id="khasra" value="141 & 142" oninput="update()"></div>
+<div class="field"><label>Village</label><input id="village" value="Begariya" oninput="update()"></div>
+<div class="field"><label>City / District</label><input id="location" value="Lucknow" oninput="update()"></div>
+<div class="field"><label>Floor / Flat No.</label><input id="flat" value="Second Floor, Flat No. 2001" oninput="update()"></div>
+<div class="field"><label>Premises Description</label><textarea id="description" oninput="update()">One Room, Attached Bathroom, One Hall and One Kitchen</textarea></div>
+
+<div class="section">Financial Terms</div>
+<div class="small-grid">
+<div class="field"><label>Monthly Rent (Rs.)</label><input id="rent" value="5000" oninput="update()"></div>
+<div class="field"><label>Security (Rs.)</label><input id="security" value="5000" oninput="update()"></div>
+</div>
+<div class="field"><label>Electricity Rate (Rs./Unit)</label><input id="electricity" value="8.50" oninput="update()"></div>
+<div class="field"><label>Advance Rent</label><input id="advance" value="Two Month Advance Rent" oninput="update()"></div>
+<div class="field"><label>Annual Rent Increase</label><input id="increase" value="10%" oninput="update()"></div>
+<div class="field"><label>Payment Due Date</label><input id="dueDay" value="7th day of each English calendar month" oninput="update()"></div>
+
+<div class="section">Notice & Execution</div>
+<div class="field"><label>Vacating Notice</label><input id="notice" value="One month prior information" oninput="update()"></div>
+<div class="field"><label>Execution Place</label><input id="place" value="Lucknow" oninput="update()"></div>
+<div class="field"><label>Execution Date</label><input id="executionDate" type="date" value="2026-08-01" onchange="update()"></div>
+
+<div class="section">Witness / Signatures</div>
+<div class="field"><label>Witness 1</label><input id="witness1" value="" oninput="update()"></div>
+<div class="field"><label>Witness 2</label><input id="witness2" value="" oninput="update()"></div>
+<div class="field"><label>Owner Signature Name</label><input id="ownerSign" value="Amir" oninput="update()"></div>
+<div class="field"><label>Tenant Signature Name</label><input id="tenantSign" value="Arshlan" oninput="update()"></div>
+
+</div>
+
+<div class="preview-area" id="preview">
+<div class="a4">
+
+<div class="title" id="oTitle">RENT AGREEMENT</div>
+<div class="body-content">
+
+<div class="party party-first">
+  <span id="oOwnerDetails"></span><span class="party-description"> hereinafter called the First Party</span>
+</div>
+
+<div class="center">AND</div>
+
+<div class="party party-second">
+  <span id="oTenantsDetails"></span><span class="party-description"> Hereinafter called to as the Second Party/Tenant.</span>
+</div>
+
+<div class="preamble">
+<p>And whereas the Second Party/Tenant approached the First Party/Owner and made a request to allow him to use and occupy out of the said premises <b id="oBuilding"></b>, Built Over Plot No. <b id="oPlot"></b>, Part of Khasra No. <b id="oKhasra"></b>, Village-<b id="oVillage"></b>, <b id="oLocation"></b>, situated on <b id="oFlat"></b>, <b id="oDescription"></b>, on rent basis for <b id="oPeriod"></b> only from <b id="oStart"></b> to <b id="oEnd"></b>.</p>
+
+<p>And whereas the Second Party hereby covenants that he will strictly abide by the agreed terms and conditions as laid down herein below and also with the rules, regulations and bye-laws, as framed or amended from time to time by any authority and will keep the said premises in good, perfect and habitable condition as a man of ordinary prudence would keep his own premises and shall keep the First Party always indemnified for all his/her wrongful acts for the period the license/rent is valid and subsisting.</p>
+
+<p>And whereas the First Party has allowed the Second Party for use and occupation of the rented portion out of the said premises only for a period of <b id="oPeriod2"></b> from <b id="oStart2"></b> to <b id="oEnd2"></b>.</p>
+
+<p>And whereas this agreement is for <b id="oPeriod3"></b> and is purely for License/Rent to the Second Party, subject to the following terms and conditions and obligations as mutually agreed to by the parties hereto and are detailed as under:-</p>
+</div>
+
+<div class="clause-heading"><u>This Deed Of Rent Agreement Witnesseth As Under</u></div>
+
+<div class="clause"><span class="clause-number">1.</span><span class="clause-content">That this agreement is purely a "License/rent basis" by the First Party (who is the owner of the said premises) to the Second Party for a period of <span id="cPeriod1"></span> only subject to the terms and conditions and obligations as mutually agreed to by both the parties. And all previous rent agreements, if any, would be void since this rent agreement is now effective and parties are agreeing to it.</span></div>
+
+<div class="clause"><span class="clause-number">2.</span><span class="clause-content">That the First Party grants License/rent to the Second Party to use and occupy the rented portion for a period of <span id="cPeriod2"></span> for the purpose of residence only for the period <span id="cStart"></span> to <span id="cEnd"></span>.</span></div>
+
+<div class="clause"><span class="clause-number">3.</span><span class="clause-content">That the First Party had handed over and the Second Party had taken over this License/Rent Deed of the said rented premises which has been seen, inspected and found to be in perfect habitable condition.</span></div>
+
+<div class="clause"><span class="clause-number">4.</span><span class="clause-content">That <span id="cFlat"></span>, which is to be rented to the tenant, comprises of <span id="cDescription"></span>.</span></div>
+
+<div class="clause"><span class="clause-number">5.</span><span class="clause-content">That all electricity charges and water charges will be borne by the tenant and he must deposit the electricity amount timely.</span></div>
+
+<div class="clause"><span class="clause-number">6.</span><span class="clause-content">That Rs. <span id="cSecurity"></span>/- (<span id="cSecurityWords"></span> ONLY) security deposited by the Second Party to the First Party as security amount, which shall be refunded without interest by the First Party at the time of vacation and if the Second Party vacates the rented portion before expiry of this agreement then security will not be refundable.</span></div>
+
+<div class="clause"><span class="clause-number">7.</span><span class="clause-content">That the Second Party, which is the tenant, agrees that he will use the rented space for residence purpose. He will not indulge in any activity or use the premises for any activity that is illegal or wrongful. He will always maintain the sanctity of the space he has been on <span id="cPeriod7"></span> rent basis.</span></div>
+
+<div class="clause"><span class="clause-number">8.</span><span class="clause-content">That no brick work is allowed to be done by the tenant.</span></div>
+
+<div class="clause"><span class="clause-number">9.</span><span class="clause-content">That keeping hazardous substances, narcotic substances or any illicit substances is strictly prohibited in the premises. Thus tenant is responsible for maintaining the sanctity.</span></div>
+
+<div class="clause"><span class="clause-number">10.</span><span class="clause-content">That the rented space comprises of paint in good condition, which must be maintained by the tenant.</span></div>
+
+<div class="clause"><span class="clause-number">11.</span><span class="clause-content">That the Second Party confirms this rent deed and agrees to return the premises in the same condition in which it is being occupied. That the Second Party will deposit <span id="cAdvance"></span> to the First Party.</span></div>
+
+<div class="clause"><span class="clause-number">12.</span><span class="clause-content">That the Second Party shall pay the monthly compensation of Rs. <span id="cRent"></span>/- (<span id="cRentWords"></span> ONLY) as mutually agreed between the parties for the use and occupation of the rented premises and for the use of the fixtures and fittings fitted therein, in advance on or before the <span id="cDue"></span>. The said compensation is actually excluding the water, electricity and other charges, if any, which will be paid according to its use and consumption by the Second Party to the First Party. Electricity charges shall be at the rate of Rs. <span id="cElectricity"></span> per unit.</span></div>
+
+<div class="clause"><span class="clause-number">13.</span><span class="clause-content">That after the end of this tenancy duration the Second Party will hand over the possession of the aforesaid premises to the First Party peacefully without any delay and evasion. And if both parties agree to extend this tenancy agreement, they shall proceed further with a fresh tenancy agreement with an increase of <span id="cIncrease"></span> rent yearly.</span></div>
+
+<div class="clause"><span class="clause-number">14.</span><span class="clause-content">That in case the Second Party fails to pay the rent fee of Rs. <span id="cRent2"></span>/- (<span id="cRent2Words"></span> ONLY) per month and water charges, electricity charges of Rs. <span id="cElectricity2"></span> per unit and other related charges regularly and within the time, then the First Party shall be legally authorized to disconnect water, electricity and other facilities provided to the Second Party and shall not be liable for legal action before any court of law or any Government Department.</span></div>
+
+<div class="clause"><span class="clause-number">15.</span><span class="clause-content">That all previous agreements, if any, would be void since this agreement is now effective and parties are agree to it.</span></div>
+
+<div class="clause"><span class="clause-number">16.</span><span class="clause-content">That at all times the ownership and possession of the said premises shall remain with the First Party.</span></div>
+
+<div class="clause"><span class="clause-number">17.</span><span class="clause-content">That the Second Party shall use and occupy the rented premises as the Second Party only and shall not claim any interest, right of tenancy, co-tenancy, sub-tenancy, deemed tenancy, protected tenancy or ownership right of any nature whatsoever in the said rented premises.</span></div>
+
+<div class="clause"><span class="clause-number">18.</span><span class="clause-content">That the Second Party on the expiry of the period of this agreement or on its revocation shall remove himself from the rented premises together with his articles and shall hand over the vacant and peaceful physical possession of the rented premises to the First Party/Owner along with the fixtures and fittings provided therein, without any hindrance or objection or encumbrance or interruption of any nature whatsoever after joint inspection by the parties.</span></div>
+
+<div class="clause"><span class="clause-number">19.</span><span class="clause-content">That <span id="cNotice"></span> is to be given from either side in case of vacating the premises by the tenant. The tenant can give information to the landlord for vacating his premises <span id="cNotice2"></span> prior to vacating it; similarly, the landlord can also call upon the tenant for vacating the premises by giving information <span id="cNotice3"></span> prior to the tenant.</span></div>
+
+<p class="preamble">IN WITNESS WHEREOF, the parties hereto have set and subscribed their respective signatures after fully reading and understanding the contents and consequences of this agreement/deed on the day, month and year first above written.</p>
+
+<table class="witness-table">
+  <tr>
+    <td colspan="2" class="witness-heading"><b>Witness</b></td>
+  </tr>
+  <tr>
+    <td class="witness-number"><b>1.</b></td>
+    <td class="witness-party">
+      <b>First Party/Owner</b>
+      <div class="signature-space"></div>
+    </td>
+  </tr>
+  <tr>
+    <td class="witness-number"><b>2.</b></td>
+    <td class="witness-party">
+      <b>Second Party/Tenant</b>
+      <div class="signature-space"></div>
+    </td>
+  </tr>
+</table>
+
+
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+const ids = [
+"title","leftMargin","documentFont","fontSize","lineSpacing","startDate","endDate","period","ownerName","ownerFather","ownerAddress",
+"tenantName","tenantFather","tenantAddress","building","plot","khasra","village",
+"location","flat","description","rent","security","electricity","advance","increase",
+"dueDay","notice","place","executionDate","witness1","witness2","ownerSign","tenantSign"
+];
+
+function val(id){return document.getElementById(id).value.trim()}
+
+function dateFmt(id){
+ const v=val(id);
+ if(!v)return "";
+ const d=new Date(v+"T00:00:00");
+ return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
+}
+
+function set(id,text){
+  const el = document.getElementById(id);
+  if(el) el.textContent = text;
+}
+
+
+function numberToWords(num){
+  num = String(num).replace(/,/g,"").trim();
+  if(num === "" || isNaN(num)) return "";
+  num = Math.floor(Number(num));
+  if(num === 0) return "ZERO";
+
+  const ones = ["","ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE",
+                "TEN","ELEVEN","TWELVE","THIRTEEN","FOURTEEN","FIFTEEN","SIXTEEN",
+                "SEVENTEEN","EIGHTEEN","NINETEEN"];
+  const tens = ["","","TWENTY","THIRTY","FORTY","FIFTY","SIXTY","SEVENTY","EIGHTY","NINETY"];
+
+  function two(n){
+    if(n < 20) return ones[n];
+    return tens[Math.floor(n/10)] + (n%10 ? " " + ones[n%10] : "");
+  }
+
+  function three(n){
+    if(n < 100) return two(n);
+    return ones[Math.floor(n/100)] + " HUNDRED" + (n%100 ? " " + two(n%100) : "");
+  }
+
+  let parts = [];
+  const crore = Math.floor(num / 10000000);
+  num %= 10000000;
+  const lakh = Math.floor(num / 100000);
+  num %= 100000;
+  const thousand = Math.floor(num / 1000);
+  num %= 1000;
+
+  if(crore) parts.push(three(crore) + " CRORE");
+  if(lakh) parts.push(three(lakh) + " LAKH");
+  if(thousand) parts.push(three(thousand) + " THOUSAND");
+  if(num) parts.push(three(num));
+
+  return parts.join(" ");
+}
+
+
+function printDocument(){
+  update();
+  setTimeout(function(){
+    window.print();
+  }, 100);
+}
+
+function downloadWord(event){
+  if(event) event.preventDefault();
+
+  try {
+    update();
+
+    const page = document.getElementById("a4Page");
+    if(!page){
+      alert("Document preview could not be found.");
+      return;
+    }
+
+    const selectedFont = val("documentFont") || "Tahoma";
+    const fontSize = val("fontSize") || "14";
+    const lineSpacing = val("lineSpacing") || "1.5";
+
+    const wordCss = `
+      @page {
+        size: A4;
+        margin: 20mm;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: #000;
+      }
+
+      .a4 {
+        width: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        font-family: "${selectedFont}", Tahoma, Arial, sans-serif !important;
+        font-size: ${fontSize}px !important;
+        line-height: ${lineSpacing} !important;
+      }
+
+      .topbar,
+      .editor {
+        display: none !important;
+      }
+
+      .preview-area {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .title {
+        text-align: center !important;
+      }
+    `;
+
+    const docHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta name="ProgId" content="Word.Document">
+<title>Rent Agreement</title>
+<style>${wordCss}</style>
+</head>
+<body>
+${page.outerHTML}
+</body>
+</html>`;
+
+    const blob = new Blob(["\ufeff", docHtml], {
+      type: "application/msword;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Rent_Agreement.doc";
+    link.style.display = "none";
+
+    document.body.appendChild(link);
+    link.click();
+
+    setTimeout(function(){
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }, 1500);
+
+  } catch(error) {
+    console.error(error);
+    alert("Unable to create the Word file. Please try again.");
+  }
+}
+function update(){
+ const leftMarginInches = parseFloat(val("leftMargin")) || 2.65;
+ const safeMargin = Math.min(4, Math.max(2, leftMarginInches));
+ document.documentElement.style.setProperty("--left-blank-mm", (safeMargin * 25.4) + "mm");
+
+ const selectedFont = val("documentFont") || "Tahoma";
+ document.documentElement.style.setProperty("--document-font", '"' + selectedFont.replace(/"/g, '') + '","Times New Roman",serif');
+
+ const spacing = parseFloat(val("lineSpacing")) || 1.5;
+ const safeSpacing = Math.min(3, Math.max(0.8, spacing));
+ document.documentElement.style.setProperty("--document-line-spacing", safeSpacing);
+
+ const fontSize = parseFloat(val("fontSize")) || 14;
+ const safeFontSize = Math.min(24, Math.max(10, fontSize));
+ document.documentElement.style.setProperty("--document-font-size", safeFontSize + "px");
+ set("oTitle",val("title"));
+ const ownerDetails =
+   val("ownerName")+" S/o-"+val("ownerFather")+" Resident of- "+val("ownerAddress");
+ set("oOwnerDetails", ownerDetails);
+
+ const tenantEntries = Array.from(document.querySelectorAll(".tenant-entry"));
+ const tenantDetails = tenantEntries.map((entry,index)=>{
+   const name = entry.querySelector(".tenant-name").value.trim();
+   const father = entry.querySelector(".tenant-father").value.trim();
+   const address = entry.querySelector(".tenant-address").value.trim();
+   return "("+(index+1)+") "+name+" S/o "+father+" R/o "+address;
+ }).join(" & ");
+ set("oTenantsDetails", tenantDetails);
+ set("oBuilding",val("building"));
+ set("oPlot",val("plot"));
+ set("oKhasra",val("khasra"));
+ set("oVillage",val("village"));
+ set("oLocation",val("location"));
+ set("oFlat",val("flat"));
+ set("oDescription",val("description"));
+ set("oPeriod",val("period"));
+ set("oPeriod2",val("period"));
+ set("oPeriod3",val("period"));
+ set("oStart",dateFmt("startDate"));
+ set("oStart2",dateFmt("startDate"));
+ set("oEnd",dateFmt("endDate"));
+ set("oEnd2",dateFmt("endDate"));
+
+ set("cPeriod1",val("period"));
+ set("cPeriod2",val("period"));
+ set("cPeriod7",val("period"));
+ set("cStart",dateFmt("startDate"));
+ set("cEnd",dateFmt("endDate"));
+ set("cFlat",val("flat"));
+ set("cDescription",val("description"));
+ set("cSecurity",val("security"));
+ set("cSecurityWords",numberToWords(val("security")));
+ set("cAdvance",val("advance"));
+ set("cRent",val("rent"));
+ set("cRentWords",numberToWords(val("rent")));
+ set("cRent2",val("rent"));
+ set("cRent2Words",numberToWords(val("rent")));
+ set("cDue",val("dueDay"));
+ set("cElectricity",val("electricity"));
+ set("cElectricity2",val("electricity"));
+ set("cIncrease",val("increase"));
+ set("cNotice",val("notice"));
+ set("cNotice2",val("notice"));
+ set("cNotice3",val("notice"));
+ set("cOwnerSign",val("ownerSign"));
+ set("cTenantSign",val("tenantSign"));
+ set("cWitness1",val("witness1"));
+ set("cWitness2",val("witness2"));
+ set("cPlace",val("place"));
+ set("cExecutionDate",dateFmt("executionDate"));
+}
+
+function addTenant(){
+ const container = document.getElementById("tenantFields");
+ const count = container.querySelectorAll(".tenant-entry").length + 1;
+
+ const entry = document.createElement("div");
+ entry.className = "tenant-entry";
+ entry.dataset.tenant = count;
+ entry.innerHTML = `
+   <div class="field"><label>Second Party ${count} — Name</label><input class="tenant-name" placeholder="Enter name" oninput="update()"></div>
+   <div class="field"><label>Father's Name</label><input class="tenant-father" placeholder="Enter father's name" oninput="update()"></div>
+   <div class="field"><label>Residence / Address</label><textarea class="tenant-address" placeholder="Enter complete address" oninput="update()"></textarea></div>
+ `;
+ container.appendChild(entry);
+ update();
+}
+
+function removeTenant(){
+ const entries = document.querySelectorAll(".tenant-entry");
+ if(entries.length > 1){
+   entries[entries.length - 1].remove();
+   update();
+ }
+}
+
+function clearForm(){
+ if(!confirm("Clear all editable fields?"))return;
+
+ const inputs = document.querySelectorAll(".editor input, .editor textarea");
+ inputs.forEach(input=>{
+   if(!input.classList.contains("tenant-name") &&
+      !input.classList.contains("tenant-father") &&
+      !input.classList.contains("tenant-address")){
+     if(input.type === "date") input.value="";
+     else input.value="";
+   }
+ });
+
+ document.getElementById("tenantFields").innerHTML = `
+   <div class="tenant-entry" data-tenant="1">
+     <div class="field"><label>Second Party 1 — Name</label><input class="tenant-name" value="" oninput="update()"></div>
+     <div class="field"><label>Father's Name</label><input class="tenant-father" value="" oninput="update()"></div>
+     <div class="field"><label>Residence / Address</label><textarea class="tenant-address" oninput="update()"></textarea></div>
+   </div>
+ `;
+
+ document.getElementById("title").value="RENT AGREEMENT";
+ document.getElementById("leftMargin").value="2.65";
+ document.getElementById("documentFont").value="Tahoma";
+ document.getElementById("lineSpacing").value="1.5";
+ document.getElementById("fontSize").value="14";
+ document.getElementById("period").value="Eleven Months";
+ document.getElementById("rent").value="5000";
+ document.getElementById("security").value="5000";
+ document.getElementById("electricity").value="8.50";
+ document.getElementById("advance").value="Two Month Advance Rent";
+ document.getElementById("increase").value="10%";
+ document.getElementById("dueDay").value="7th day of each English calendar month";
+ document.getElementById("notice").value="One month prior information";
+ update();
+}
+
+update();
+</script>
+</body>
+</html>
