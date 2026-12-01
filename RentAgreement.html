@@ -365,7 +365,7 @@ textarea{min-height:75px;resize:vertical}
     <button class="clear" onclick="clearForm()">Clear</button>
     <button class="preview" onclick="document.getElementById('preview').scrollIntoView({behavior:'smooth'})">Preview</button>
     <button type="button" class="word" onclick="downloadWord(event)">Download MS Word</button>
-    <button type="button" class="print" onclick="printDocument()">Print / Save PDF</button>
+    <button type="button" class="print" onclick="downloadPDF(event)">Download PDF</button>
   </div>
 </div>
 
@@ -379,7 +379,7 @@ textarea{min-height:75px;resize:vertical}
   <div class="history-actions">
     <button type="button" class="btn-new" onclick="newAgreement()">+ New Agreement</button>
   </div>
-  <div class="helper-text">Saved automatically when you print or download Word, or click <b>Save</b>. Click one to open it again. Stored in this browser on this device.</div>
+  <div class="helper-text">Click <b>Save</b> to keep the current agreement here. Click one to open it again. Stored in this browser on this device.</div>
 </details>
 
 <div class="stepper" id="stepper"></div>
@@ -508,7 +508,7 @@ textarea{min-height:75px;resize:vertical}
   </div>
   <div class="finish-actions">
     <button type="button" class="word" onclick="downloadWord(event)">Download MS Word</button>
-    <button type="button" class="print" onclick="printDocument()">Print / Save PDF</button>
+    <button type="button" class="print" onclick="downloadPDF(event)">Download PDF</button>
     <button type="button" class="save" onclick="saveAgreement(true)">Save Agreement</button>
   </div>
 </div>
@@ -945,13 +945,216 @@ function numberToWords(num){
 }
 
 
-function printDocument(){
-  update();
-  saveAgreement(false);
-  setTimeout(function(){
-    window.print();
-  }, 100);
+/* ---------- Direct PDF export (no print dialog, no internet) ----------
+   Lays the agreement out itself and writes a text-based A4 PDF with the
+   same page setup: margins, left blank, font size, line spacing, hanging
+   clause numbers, clauses kept whole on one page. */
+const PDF_WIDTHS = {"Helvetica":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],"Helvetica-Bold":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556],"Times-Roman":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,250,333,408,500,500,833,778,180,333,333,500,564,250,333,250,278,500,500,500,500,500,500,500,500,500,500,278,278,564,564,564,444,921,722,667,667,722,611,556,722,722,333,389,722,611,889,722,722,556,722,667,556,611,722,722,944,722,722,611,333,278,333,469,500,333,444,500,444,500,444,333,500,500,278,278,500,278,778,500,500,500,500,333,389,278,500,500,722,500,500,444,480,200,480,541,350,500,350,333,500,444,1000,500,500,333,1000,556,333,889,350,611,350,350,333,333,444,444,350,500,1000,333,980,389,333,722,350,444,722,250,333,500,500,500,500,200,500,333,760,276,500,564,333,760,333,400,564,300,300,333,500,453,250,333,300,310,500,750,750,750,444,722,722,722,722,722,722,889,667,611,611,611,611,333,333,333,333,722,722,722,722,722,722,722,564,722,722,722,722,722,722,556,500,444,444,444,444,444,444,667,444,444,444,444,444,278,278,278,278,500,500,500,500,500,500,500,564,500,500,500,500,500,500,500,500],"Times-Bold":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,250,333,555,500,500,1000,833,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,930,722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667,333,278,333,581,500,333,500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444,394,220,394,520,350,500,350,333,500,500,1000,500,500,333,1000,556,333,1000,350,667,350,350,333,333,500,500,350,500,1000,333,1000,389,333,722,350,444,722,250,333,500,500,500,500,220,500,333,747,300,500,570,333,747,333,400,570,300,300,333,556,540,250,333,300,330,500,750,750,750,500,722,722,722,722,722,722,1000,722,667,667,667,667,389,389,389,389,722,722,778,778,778,778,778,570,778,722,722,722,722,722,611,556,500,500,500,500,500,500,722,444,444,444,444,444,278,278,278,278,500,556,500,500,500,500,500,570,500,556,556,556,556,500,556,500]};
+const WINANSI_EXTRA = {0x20AC:128,0x201A:130,0x0192:131,0x201E:132,0x2026:133,0x2020:134,0x2021:135,0x02C6:136,0x2030:137,0x0160:138,0x2039:139,0x0152:140,0x017D:142,0x2018:145,0x2019:146,0x201C:147,0x201D:148,0x2022:149,0x2013:150,0x2014:151,0x02DC:152,0x2122:153,0x0161:154,0x203A:155,0x0153:156,0x017E:158,0x0178:159,0x20B9:-1};
+
+function toWinAnsi(str){
+  let out = "";
+  for(const ch of str){
+    const c = ch.codePointAt(0);
+    if(c === 0x20B9){ out += "Rs."; continue; }
+    if(c < 128 || (c >= 160 && c < 256)) out += String.fromCharCode(c);
+    else if(WINANSI_EXTRA[c] > 0) out += String.fromCharCode(WINANSI_EXTRA[c]);
+    else out += "?";
+  }
+  return out;
 }
+
+function pdfFontFamily(){
+  const f = (val("documentFont")||"").toLowerCase();
+  return (f.includes("times") || f.includes("georgia")) ? ["Times-Roman","Times-Bold"] : ["Helvetica","Helvetica-Bold"];
+}
+
+function buildPdf(){
+  const page = document.getElementById("a4Page");
+  const fam = pdfFontFamily();
+  const fontPx = Math.min(24, Math.max(10, parseFloat(val("fontSize")) || 14));
+  const lineMul = Math.min(3, Math.max(0.8, parseFloat(val("lineSpacing")) || 1.5));
+  const leftIn = Math.min(4, Math.max(2, parseFloat(val("leftMargin")) || 2.65));
+  const MM = 72/25.4, PX = 0.75;
+  const PW = 595.28, PH = 841.89;
+  const mL = leftIn*72, mR = 20*MM, mT = 20*MM, mB = 20*MM;
+  const CW = PW - mL - mR;
+  const BODY = fontPx*PX;
+  const HANG = 15*MM;
+
+  const width = (txt, bold, size)=>{
+    const w = PDF_WIDTHS[fam[bold?1:0]];
+    let t = 0; for(let i=0;i<txt.length;i++) t += w[txt.charCodeAt(i)] || 500;
+    return t*size/1000;
+  };
+
+  // ---- layout into lines ----
+  // block: {lines:[{items:[{x,text,b,u,w}], h, size}], before, after, keepLines, keepNext}
+  function layoutPara(runs, opt){
+    const size = opt.size || BODY;
+    const lh = size*lineMul;
+    const indent = opt.hanging || 0;
+    const maxW = CW - indent;
+    // tokenise into words
+    const toks = [];
+    runs.forEach(r=>{
+      if(r.br){ toks.push({br:true}); return; }
+      const parts = toWinAnsi(r.t).split(/( )/);
+      parts.forEach(pt=>{
+        if(pt === "") return;
+        if(pt === " "){ if(toks.length && !toks[toks.length-1].br) toks[toks.length-1].sp = true; return; }
+        const last = toks[toks.length-1];
+        const bold = !!(r.b || opt.bold), und = !!r.u;
+        if(last && !last.br && !last.sp && last.b===bold && last.u===und) last.t += pt;      // same word, same style
+        else if(last && !last.br && !last.sp) toks.push({t:pt,b:bold,u:und,glue:true});      // style change mid-word
+        else toks.push({t:pt,b:bold,u:und});
+      });
+    });
+    toks.forEach(t=>{ if(!t.br) t.w = width(t.t, t.b, size); });
+    const spW = width(" ", false, size);
+
+    const lines = []; let cur = [], curW = 0;
+    const flush = (last)=>{ lines.push({toks:cur, w:curW, last}); cur=[]; curW=0; };
+    toks.forEach(t=>{
+      if(t.br){ flush(true); return; }
+      const add = (cur.length && !t.glue ? spW : 0) + t.w;
+      if(cur.length && curW + add > maxW && !t.glue){ flush(false); cur.push(t); curW = t.w; }
+      else { cur.push(t); curW += add; }
+    });
+    if(cur.length || !lines.length) flush(true);
+
+    const out = lines.map(L=>{
+      const gaps = L.toks.filter((t,i)=>i>0 && !t.glue).length;
+      let x = indent, extra = 0;
+      if(opt.align==="center") x = indent + (maxW - L.w)/2;
+      else if(opt.align!=="left" && !L.last && gaps) extra = (maxW - L.w)/gaps;
+      const items = [];
+      L.toks.forEach((t,i)=>{
+        if(i>0 && !t.glue) x += spW + extra;
+        items.push({x, text:t.t, b:t.b, u:t.u, w:t.w, uGap: i>0 && !t.glue && t.u && L.toks[i-1].u ? spW+extra : 0});
+        x += t.w;
+      });
+      return {items, h:lh, size};
+    });
+    if(opt.label){ // hanging number in the left column
+      out[0].items.unshift({x:0, text:toWinAnsi(opt.label), b:!!opt.labelBold, u:false, w:width(opt.label,!!opt.labelBold,size)});
+    }
+    return {lines:out, before:opt.before||0, after:opt.after||0, keepLines:!!opt.keepLines, keepNext:!!opt.keepNext, gapAfter:opt.gapAfter||0};
+  }
+
+  const blocks = [];
+  blocks.push(layoutPara(collectRuns(page.querySelector(".title")), {align:"center", bold:true, size:18*PX, after:18*PX, keepNext:true}));
+  Array.from(page.querySelector(".body-content").children).forEach(el=>{
+    if(el.classList.contains("party")) blocks.push(layoutPara(collectRuns(el), {after:10*PX}));
+    else if(el.classList.contains("center")) blocks.push(layoutPara(collectRuns(el), {align:"center", before:12*PX, after:12*PX, keepNext:true}));
+    else if(el.tagName==="DIV" && el.classList.contains("preamble")) el.querySelectorAll("p").forEach(pEl=>blocks.push(layoutPara(collectRuns(pEl), {after:fontPx*PX})));
+    else if(el.classList.contains("clause-heading")) blocks.push(layoutPara(collectRuns(el), {align:"left", before:12*PX, after:8*PX, keepNext:true}));
+    else if(el.classList.contains("clause")){
+      blocks.push(layoutPara(collectRuns(el.querySelector(".clause-content")), {label:el.querySelector(".clause-number").textContent.trim(), hanging:HANG, before:7*PX, after:7*PX, keepLines:true}));
+    }
+    else if(el.tagName==="P") blocks.push(layoutPara(collectRuns(el), {before:fontPx*PX, after:fontPx*PX, keepNext:true}));
+    else if(el.classList.contains("witness-table")){
+      el.querySelectorAll("tr").forEach((tr,i)=>{
+        if(i===0) blocks.push(layoutPara(collectRuns(tr), {align:"left", before:8*PX, after:6*PX, keepNext:true}));
+        else blocks.push(layoutPara([{t:tr.querySelector(".witness-party b").textContent.trim(), b:true}],
+          {align:"left", label:tr.querySelector(".witness-number").textContent.trim(), labelBold:true, hanging:HANG, keepLines:true, gapAfter:25*MM}));
+      });
+    }
+  });
+
+  // ---- paginate ----
+  const pages = [[]]; let y = 0; const avail = PH - mT - mB;
+  const blockH = b=>b.lines.reduce((n,l)=>n+l.h,0) + b.gapAfter;
+  blocks.forEach((b,i)=>{
+    let before = y===0 ? 0 : b.before;
+    let need = blockH(b);
+    if(b.keepNext && blocks[i+1]){ const nx = blocks[i+1]; need += nx.before + (nx.keepLines ? blockH(nx) : nx.lines.slice(0,2).reduce((n,l)=>n+l.h,0)); }
+    if((b.keepLines || b.keepNext) && y>0 && y + before + need > avail && need <= avail){ pages.push([]); y = 0; before = 0; }
+    y += before;
+    b.lines.forEach(L=>{
+      if(y + L.h > avail && y>0){ pages.push([]); y = 0; }
+      pages[pages.length-1].push({L, top:y});
+      y += L.h;
+    });
+    y += b.gapAfter + b.after;
+    if(y > avail){ pages.push([]); y = 0; }
+  });
+  if(!pages[pages.length-1].length) pages.pop();
+
+  // ---- write PDF ----
+  const esc = t=>t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+  const f = n=>(Math.round(n*100)/100).toString();
+  const streams = pages.map(items=>{
+    let c = "0 g\n";
+    items.forEach(({L,top})=>{
+      const base = PH - (mT + top + (L.h - L.size)/2 + L.size*0.8);
+      L.items.forEach(it=>{
+        c += `BT /${it.b?"F2":"F1"} ${f(L.size)} Tf ${f(mL+it.x)} ${f(base)} Td (${esc(it.text)}) Tj ET\n`;
+        if(it.u){
+          const uy = base - L.size*0.12, x0 = mL+it.x-(it.uGap||0);
+          c += `${f(L.size*0.05)} w ${f(x0)} ${f(uy)} m ${f(mL+it.x+it.w)} ${f(uy)} l S\n`;
+        }
+      });
+    });
+    return c;
+  });
+
+  const objs = [];
+  objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objs[3] = `<< /Type /Font /Subtype /Type1 /BaseFont /${fam[0]} /Encoding /WinAnsiEncoding >>`;
+  objs[4] = `<< /Type /Font /Subtype /Type1 /BaseFont /${fam[1]} /Encoding /WinAnsiEncoding >>`;
+  const kids = [];
+  streams.forEach((st,i)=>{
+    const pid = 5 + i*2, cid = 6 + i*2;
+    kids.push(pid+" 0 R");
+    objs[pid] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`;
+    objs[cid] = `<< /Length ${st.length} >>\nstream\n${st}endstream`;
+  });
+  objs[2] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${kids.length} >>`;
+  const info = objs.length;
+  objs[info] = `<< /Title (${esc(toWinAnsi(val("title")||"Rent Agreement"))}) /Producer (Rent Agreement Editor) >>`;
+
+  let pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+  const offs = [];
+  for(let i=1;i<objs.length;i++){ offs[i] = pdf.length; pdf += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = pdf.length;
+  pdf += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + offs.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("");
+  pdf += `trailer\n<< /Size ${objs.length} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes = new Uint8Array(pdf.length);
+  for(let i=0;i<pdf.length;i++) bytes[i] = pdf.charCodeAt(i) & 0xFF;
+  return new Blob([bytes], {type:"application/pdf"});
+}
+
+function agreementFileName(ext){
+  const tenant = (document.querySelector(".tenant-name")||{}).value || "";
+  return "Rent_Agreement" + (tenant ? "_" + tenant.trim().replace(/[^\w\- ]+/g,"").replace(/\s+/g,"_") : "") + "." + ext;
+}
+
+function triggerDownload(blob, fileName){
+  if(window.navigator && window.navigator.msSaveOrOpenBlob){ window.navigator.msSaveOrOpenBlob(blob, fileName); return; }
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = fileName; link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  if(window.self !== window.top){
+    setTimeout(()=>alert("If the file did not download, this page is open inside a preview window that blocks downloads.\n\nDownload the HTML file and open it directly in Chrome / Edge, then try again."), 600);
+  }
+  setTimeout(()=>{ document.body.removeChild(link); URL.revokeObjectURL(url); }, 1500);
+}
+
+function downloadPDF(event){
+  if(event) event.preventDefault();
+  try {
+    update();
+    triggerDownload(buildPdf(), agreementFileName("pdf"));
+    toast("PDF downloaded");
+  } catch(error){
+    console.error(error);
+    alert("Unable to create the PDF: " + error.message);
+  }
+}
+
 
 /* ---------- Real Word (.docx) export ----------
    Builds a genuine Office Open XML document (not HTML renamed to .doc), so
@@ -1134,7 +1337,6 @@ function downloadWord(event){
   try {
     update();
     if(!document.getElementById("a4Page")){ alert("Document preview could not be found."); return; }
-    saveAgreement(false);
 
     const blob = buildDocx();
     const tenant = (document.querySelector(".tenant-name")||{}).value || "";
