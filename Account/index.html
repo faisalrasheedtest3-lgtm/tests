@@ -90,7 +90,7 @@ dialog input,dialog select{width:100%}
 
 <main class="wrap">
 <section id="shop">
-  <div class="bar"><input id="q" type="search" placeholder="Search items"><button class="btn" id="addItem">+ Item</button><button class="btn sec" id="manCat">Categories</button><button class="btn sec" id="syncBtn">☁ Sync</button><button class="btn sec" id="refresh" aria-label="Refresh prices">↻</button></div>
+  <div class="bar"><input id="q" type="search" placeholder="Search items"><button class="btn" id="editSheet">✎ Edit prices</button><button class="btn sec" id="sheetCfg" aria-label="Connect price sheet">🔗</button><button class="btn sec" id="refresh" aria-label="Refresh prices">↻</button></div>
   <div class="chips" id="chips"></div>
   <p class="hint" id="upd" style="margin:0 0 10px"></p><div class="grid" id="grid"></div>
 </section>
@@ -105,85 +105,60 @@ dialog input,dialog select{width:100%}
   <button class="btn" id="save" disabled>Save bill</button>
 </div></div>
 
-<datalist id="units"><option>kg</option><option>piece</option><option>dozen</option><option>litre</option><option>packet</option><option>bunch</option><option>bottle</option><option>refill</option><option>box</option></datalist>
-<dialog id="dPrice"><h2 style="margin-top:0" id="pTitle"></h2><p class="hint" id="pOld"></p>
-  <label for="pNew">New price (₹)</label><input id="pNew" type="number" inputmode="decimal" min="0" step="0.5">
-  <label for="pFile">Photo from your phone (optional)</label><input id="pFile" type="file" accept="image/*">
-  <label for="pUrl">Or photo link (optional)</label><input id="pUrl" type="url" placeholder="https://…">
-  <label>Price history</label><div class="hint" id="pHist"></div>
-  <div class="acts"><button class="btn warn" id="pDel">Delete item</button><button class="btn warn" id="pRm">Remove photo</button><button class="btn sec">Cancel</button><button class="btn" id="pOk">Save</button></div></dialog>
-<dialog id="dNew"><h2 style="margin-top:0">New item</h2>
-  <label for="nName">Name</label><input id="nName" placeholder="e.g. Brinjal">
-  <label for="nEmoji">Emoji (shown if no photo)</label><input id="nEmoji" placeholder="🍆" maxlength="4">
-  <label for="nCat">Category</label><select id="nCat"></select>
-  <label for="nUnit">Unit</label><input id="nUnit" list="units" value="kg">
-  <label for="nPrice">Price (₹ per unit)</label><input id="nPrice" type="number" inputmode="decimal" min="0" step="0.5">
-  <label for="nPhoto">Photo link (optional)</label><input id="nPhoto" type="url" placeholder="https://…">
-  <div class="acts"><button class="btn sec">Cancel</button><button class="btn" id="nOk">Add item</button></div></dialog>
-<dialog id="dCats"><h2 style="margin-top:0">Categories</h2>
-  <div class="crow"><input id="newCat" placeholder="New category, e.g. Baby care"><button class="btn" id="addCat">Add</button></div>
-  <div id="catList"></div><div class="acts"><button class="btn sec">Done</button></div></dialog>
-<dialog id="dSync"><h2 style="margin-top:0">Share prices on all devices</h2>
-  <p class="hint">Connect your GitHub repo and every price, item and category you change is saved to <b>data.json</b>, so every device shows the same prices. Create a fine-grained token (GitHub → Settings → Developer settings → Personal access tokens) for this one repo with <b>Contents: Read and write</b>. It stays only in this browser.</p>
-  <label for="sOwner">GitHub user</label><input id="sOwner" autocomplete="off">
-  <label for="sRepo">Repository</label><input id="sRepo" autocomplete="off">
-  <label for="sBranch">Branch</label><input id="sBranch" autocomplete="off">
-  <label for="sPath">Data file</label><input id="sPath" autocomplete="off">
-  <label for="sToken">Access token</label><input id="sToken" type="password" autocomplete="off" placeholder="github_pat_…">
-  <div class="acts"><button class="btn warn" id="sDl">Download data.json</button><button class="btn sec">Close</button><button class="btn" id="sOk">Save & publish</button></div></dialog>
+<dialog id="dSheet"><h2 style="margin-top:0">Your price sheet</h2>
+  <p class="hint">Keep prices and photo links in a Google Sheet. Change a price there and every phone shows it.<br>
+  <b>1.</b> In Google Sheets choose File → Import → Upload and pick <b>prices.csv</b>.<br>
+  <b>2.</b> Tap Share → General access → <b>Anyone with the link</b> (Viewer).<br>
+  <b>3.</b> Paste that sheet link below.</p>
+  <label for="shLink">Sheet link</label><input id="shLink" type="url" placeholder="https://docs.google.com/spreadsheets/d/…">
+  <p class="hint">To set this for every device at once, paste the link inside <b>SHEET_LINK</b> near the top of the script in index.html.</p>
+  <div class="acts"><button class="btn sec">Close</button><button class="btn" id="shOk">Save</button></div></dialog>
 
 <script>
-const KEY="grocery-account-local-v2",CK="grocery-catalogue-cache-v1",GK="grocery-account-github-v1",API="https://en.wikipedia.org/api/rest_v1/page/summary/";
+const SHEET_LINK=""; // paste your Google Sheet link between the quotes to set it for every device (or use the 🔗 button)
+const KEY="grocery-account-local-v3",CK="grocery-catalogue-cache-v3",SK="grocery-sheet-link",API="https://en.wikipedia.org/api/rest_v1/page/summary/";
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-// The catalogue (items, prices, categories, price history) is shared through data.json in the repo.
-// Bills, the cart and device-only photos stay on this phone. S.dirty = catalogue edits not yet saved to GitHub.
-let S={bills:[],cart:{},wiki:{},photos:{},items:[],log:[],cats:[],updated:"",dirty:false},pend={};
-const catData=()=>({updated:S.updated,categories:S.cats,items:S.items,log:S.log});
-function applyData(c){S.items=c.items||[];S.log=c.log||[];S.cats=c.categories||[];S.updated=c.updated||"";
-  for(const k of Object.keys(S.cart))if(!S.items.some(i=>i.id===k))delete S.cart[k]}
-try{const l=JSON.parse(localStorage.getItem(KEY));if(l){["bills","cart","wiki","photos"].forEach(k=>S[k]=l[k]||S[k]);S.dirty=!!l.dirty;if(l.cat)applyData(l.cat)}}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({bills:S.bills,cart:S.cart,wiki:S.wiki,photos:S.photos,dirty:S.dirty,cat:S.dirty?catData():null}))}catch(e){toast("Phone storage is full")}}
-function changed(){S.dirty=true;persist();renderAll();syncSoon()}
-async function loadCat(manual){
-  try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const c=await r.json();
-    try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}
-    if(!S.dirty){applyData(c);persist()}else syncSoon();
-    if(manual)toast(S.dirty?"You have changes not yet shared":"Prices are up to date")}
-  catch(e){toast(S.items.length?"Offline – showing saved prices":"Could not load prices")}
+// Items, prices and photo links come from your Google Sheet. Bills, cart and price history are kept on this device.
+let S={bills:[],cart:{},wiki:{},log:[],last:{},items:[],cats:[],updated:"",src:""};
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l)["bills","cart","wiki","log","last"].forEach(k=>S[k]=l[k]||S[k])}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({bills:S.bills,cart:S.cart,wiki:S.wiki,log:S.log,last:S.last}))}catch(e){}}
+const sheetLink=()=>SHEET_LINK||localStorage.getItem(SK)||"";
+function csvUrl(l){l=(l||"").trim();if(!l)return"";if(/\/d\/e\//.test(l)||/output=csv|tqx=out:csv/.test(l))return l;
+  const m=l.match(/\/d\/([\w-]+)/);if(!m)return"";const g=l.match(/[#&?]gid=(\d+)/);
+  return`https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv${g?"&gid="+g[1]:""}`}
+function parseCSV(t){const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){r.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";rows.push(r);r=[]}else f+=c}
+  if(f!==""||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(y=>y.trim()))}
+function rowsToCat(rows){const h=rows[0].map(x=>x.trim().toLowerCase()),ix=(...n)=>h.findIndex(x=>n.some(k=>x.includes(k)));
+  const c={name:ix("name","item"),cat:ix("categor"),unit:ix("unit"),price:ix("price"),img:ix("image","link"),emoji:ix("emoji"),wp:ix("word","wiki")};
+  if(c.name<0||c.price<0)throw 0;
+  const items=[],cats=[],seen=new Set();
+  rows.slice(1).forEach(r=>{const g=k=>c[k]>=0?(r[c[k]]||"").trim():"";const name=g("name"),p=parseFloat(g("price").replace(/[^\d.]/g,""));
+    if(!name||!(p>=0))return;let b=name.toLowerCase().replace(/[^a-z0-9]+/g,"")||"item",id=b,k=2;while(seen.has(id))id=b+k++;seen.add(id);
+    const cat=g("cat")||"Other";if(!cats.includes(cat))cats.push(cat);
+    items.push({id,name,emoji:g("emoji")||"🛒",cat,unit:g("unit")||"piece",price:p,photo:g("img"),wp:g("wp")||name})});
+  return{items,categories:cats}}
+function track(){const t=today();S.items.forEach(i=>{if(S.last[i.id]!==i.price){const e=S.log.find(x=>x.id===i.id&&x.date===t);if(e)e.price=i.price;else S.log.push({id:i.id,date:t,price:i.price});S.last[i.id]=i.price}})}
+function applyData(c){S.items=c.items||[];S.cats=c.categories||[];track();for(const k of Object.keys(S.cart))if(!S.items.some(i=>i.id===k))delete S.cart[k]}
+async function loadCat(manual){const link=sheetLink(),u=csvUrl(link);
+  try{let c,src;
+    if(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text();if(/^\s*</.test(t))throw 0;
+      c=rowsToCat(parseCSV(t.replace(/^\uFEFF/,"")));if(!c.items.length)throw 0;src="sheet"}
+    else{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;c=await r.json();src="starter"}
+    applyData(c);S.src=src;S.updated=today();
+    try{localStorage.setItem(CK,JSON.stringify({c:{items:S.items,categories:S.cats},src,at:S.updated}))}catch(e){}
+    persist();if(manual)toast("Prices updated")}
+  catch(e){toast(u?"Could not read your sheet. Is it shared as “Anyone with the link”?":(S.items.length?"Offline – showing saved prices":"Could not load prices"))}
   renderAll();loadImgs()}
-function imgSrc(i){return(pend[i.id]&&pend[i.id].url)||i.photo||S.photos[i.id]||S.wiki[i.wp]||""}
+function imgSrc(i){return i.photo||S.wiki[i.wp]||""}
 let Q=[],run=0,rt;
-function loadImgs(){S.items.forEach(i=>{if(i.wp&&!i.photo&&!S.photos[i.id]&&S.wiki[i.wp]===undefined&&!Q.includes(i.wp))Q.push(i.wp)});pump()}
+function loadImgs(){S.items.forEach(i=>{if(i.wp&&!i.photo&&S.wiki[i.wp]===undefined&&!Q.includes(i.wp))Q.push(i.wp)});pump()}
 function pump(){while(run<6&&Q.length){const t=Q.shift();run++;
   fetch(API+encodeURIComponent(t)).then(r=>r.ok?r.json():null).then(j=>{S.wiki[t]=(j&&j.thumbnail&&j.thumbnail.source)||""}).catch(()=>{})
   .finally(()=>{run--;persist();clearTimeout(rt);rt=setTimeout(renderGrid,300);pump()})}}
-/* ---- GitHub sync ---- */
-function gcfg(){let c={};try{c=JSON.parse(localStorage.getItem(GK))||{}}catch(e){}
-  if(!c.owner){const m=location.hostname.match(/^(.+)\.github\.io$/);if(m){c.owner=m[1];const seg=location.pathname.split("/")[1]||"";c.repo=seg&&!seg.includes(".")?seg:m[1]+".github.io"}}
-  return{owner:"",repo:"",branch:"main",path:"data.json",token:"",...c}}
-const ready=()=>{const c=gcfg();return!!(c.token&&c.owner&&c.repo)};
-const enc=s=>btoa(unescape(encodeURIComponent(s)));
-function ser(d){const L=a=>"[\n"+a.map(x=>" "+JSON.stringify(x)).join(",\n")+"\n]";
-  return`{"updated":${JSON.stringify(d.updated||"")},\n"categories":${JSON.stringify(d.categories)},\n"items":${L(d.items)},\n"log":${L(d.log)}}\n`}
-async function gapi(path,method,body){const c=gcfg();
-  const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path}`+(method==="GET"?`?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`:""),
-    {method,headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
-  if(r.status===404&&method==="GET")return null;
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(r.status===401||r.status===403?"token refused (needs Contents: Read and write)":(j.message||"error "+r.status));
-  return j}
-let st,syncing=false,again=false;
-function syncSoon(){if(!ready())return;clearTimeout(st);st=setTimeout(sync,1200)}
-async function sync(){if(syncing){again=true;return}syncing=true;again=false;const c=gcfg();
-  try{
-    for(const id of Object.keys(pend)){const p=pend[id];await gapi(p.path,"PUT",{message:"Add photo for "+id,content:p.url.split(",")[1],branch:c.branch});delete pend[id]}
-    S.updated=today();const cur=await gapi(c.path,"GET");
-    await gapi(c.path,"PUT",{message:"Update prices "+S.updated,content:enc(ser(catData())),branch:c.branch,...(cur?{sha:cur.sha}:{})});
-    if(!again)S.dirty=false;
-    try{localStorage.setItem(CK,JSON.stringify(catData()))}catch(e){}
-    persist();renderAll();toast("Saved to GitHub ✓")
-  }catch(e){toast("Not saved to GitHub: "+e.message)}
-  syncing=false;if(again)syncSoon()}
 function pinfo(id){const l=S.log.filter(x=>x.id===id).sort((a,b)=>a.date.localeCompare(b.date)),n=l.length;if(!n)return"";
   const z=l[n-1],d=new Date(z.date+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
   if(n<2)return`<div class="hint">set ${d}</div>`;const p=l[n-2].price,u=z.price>p;
@@ -202,7 +177,7 @@ function renderChips(){if(cat!=="All"&&!S.cats.includes(cat))cat="All";const cs=
 function renderGrid(){const q=$("q").value.trim().toLowerCase();
   const list=S.items.filter(i=>(cat==="All"||i.cat===cat)&&i.name.toLowerCase().includes(q));
   $("grid").innerHTML=list.length?list.map(i=>{const n=S.cart[i.id]||0;
-    return `<div class="item ${n?"in":""}" data-id="${i.id}"><button class="edit" data-e="${i.id}" aria-label="Change price of ${esc(i.name)}">₹ edit</button>
+    return `<div class="item ${n?"in":""}" data-id="${i.id}">
     ${n?`<span class="badge">${n} ${i.unit==="kg"||i.unit==="litre"?i.unit:""}</span>`:""}
     <div class="pic">${imgSrc(i)?`<img src="${esc(imgSrc(i))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="em">${esc(i.emoji)}</span></div><div class="nm">${esc(i.name)}</div>
     <div class="pr">${inr(i.price)} / ${i.unit}</div>${pinfo(i.id)}
@@ -215,7 +190,6 @@ function cartTotal(){return S.items.reduce((a,i)=>a+(S.cart[i.id]||0)*i.price,0)
 function renderDock(){const n=Object.keys(S.cart).length;$("cTotal").textContent=inr(cartTotal());
   $("cCount").textContent=n?`${n} item${n>1?"s":""} in this bill`:"Tap an item to add it";$("save").disabled=!n;$("dock").hidden=tab!=="shop"}
 $("grid").addEventListener("click",e=>{const t=e.target;
-  if(t.dataset.e){e.stopPropagation();openPrice(t.dataset.e);return}
   if(t.dataset.m){const i=S.items.find(x=>x.id===t.dataset.m);setQty(i.id,(S.cart[i.id]||0)-stepOf(i));return}
   if(t.dataset.p){const i=S.items.find(x=>x.id===t.dataset.p);setQty(i.id,(S.cart[i.id]||0)+stepOf(i));return}
   if(t.dataset.q)return;
@@ -228,63 +202,13 @@ $("bDate").value=today();
 $("save").onclick=()=>{const lines=S.items.filter(i=>S.cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,cat:i.cat,unit:i.unit,price:i.price,qty:S.cart[i.id]}));
   if(!lines.length)return;S.bills.push({id:"b"+Date.now(),date:$("bDate").value||today(),total:cartTotal(),lines});S.cart={};persist();renderGrid();toast("Bill saved")};
 
-/* ---------- Edit price / photo ---------- */
-let editing=null,tmpPhoto=null;
-const uid=n=>{let b=n.toLowerCase().replace(/[^a-z0-9]+/g,"")||"item",id=b,k=2;while(S.items.some(i=>i.id===id))id=b+k++;return id};
-function openPrice(id){editing=S.items.find(i=>i.id===id);tmpPhoto=null;$("pTitle").textContent=editing.emoji+" "+editing.name;
-  $("pOld").textContent=`Latest price: ${inr(editing.price)} per ${editing.unit}. It is remembered, and old bills keep the price they were saved with.`;
-  $("pNew").value=editing.price;$("pFile").value="";$("pUrl").value=editing.photo||"";
-  $("pHist").innerHTML=S.log.filter(x=>x.id===id).sort((a,b)=>a.date.localeCompare(b.date)).slice(-6).reverse().map(x=>`${x.date} &nbsp; ${inr(x.price)}`).join("<br>");
-  $("pDel").textContent="Delete item";delete $("pDel").dataset.sure;delete $("pOk").dataset.force;$("dPrice").showModal();setTimeout(()=>$("pNew").select(),50)}
-$("pFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);tmpPhoto=c.toDataURL("image/jpeg",.75);toast("Photo ready – tap Save")};im.src=URL.createObjectURL(f)};
-const checkImg=u=>new Promise(r=>{const im=new Image();im.referrerPolicy="no-referrer";im.onload=()=>r(true);im.onerror=()=>r(false);im.src=u;setTimeout(()=>r(false),8000)});
-$("pOk").onclick=async()=>{const v=parseFloat($("pNew").value);if(!(v>=0)){toast("Enter a valid price");return}
-  const u0=$("pUrl").value.trim();
-  if(!tmpPhoto&&u0&&u0!==(editing.photo||"")&&!$("pOk").dataset.force&&!(await checkImg(u0))){$("pOk").dataset.force=1;toast("That link does not open as an image. Use a direct image link (.jpg/.png) or upload the photo. Tap Save again to keep it anyway.");return}
-  let ch=false;
-  if(v!==editing.price){editing.price=v;const t=today(),e=S.log.find(x=>x.id===editing.id&&x.date===t);if(e)e.price=v;else S.log.push({id:editing.id,date:t,price:v});ch=true}
-  const u=$("pUrl").value.trim();
-  if(tmpPhoto){if(ready()){const path="images/"+editing.id+"-"+Date.now().toString(36)+".jpg";pend[editing.id]={path,url:tmpPhoto};editing.photo=path;delete S.photos[editing.id];ch=true}
-    else{S.photos[editing.id]=tmpPhoto;persist();toast("Photo saved on this phone only. Use ☁ Sync to share photos.")}}
-  else if(u!==(editing.photo||"")){editing.photo=u;ch=true}
-  $("dPrice").close();if(ch){changed();toast("Saved")}else renderGrid()};
-$("pRm").onclick=()=>{delete S.photos[editing.id];delete pend[editing.id];editing.photo="";$("dPrice").close();changed();toast("Photo removed")};
-$("pDel").onclick=()=>{if(!$("pDel").dataset.sure){$("pDel").dataset.sure=1;$("pDel").textContent="Tap again to delete";return}
-  const id=editing.id;S.items=S.items.filter(i=>i.id!==id);S.log=S.log.filter(x=>x.id!==id);delete S.cart[id];delete S.photos[id];delete pend[id];$("dPrice").close();changed();toast("Item deleted")};
+/* ---------- Price sheet ---------- */
 document.querySelectorAll("dialog .acts .sec").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-
-/* ---------- New item ---------- */
-$("addItem").onclick=()=>{if(!S.cats.length){toast("Add a category first");openCats();return}
-  ["nName","nEmoji","nPrice","nPhoto"].forEach(k=>$(k).value="");$("nUnit").value="kg";
-  $("nCat").innerHTML=S.cats.map(c=>`<option>${esc(c)}</option>`).join("");if(S.cats.includes(cat))$("nCat").value=cat;$("dNew").showModal()};
-$("nOk").onclick=()=>{const name=$("nName").value.trim(),p=parseFloat($("nPrice").value);
-  if(!name||!(p>=0)){toast("Add a name and price");return}
-  const it={id:uid(name),name,emoji:$("nEmoji").value.trim()||"🛒",cat:$("nCat").value,unit:$("nUnit").value.trim()||"piece",price:p,wp:name,photo:$("nPhoto").value.trim()};
-  S.items.unshift(it);S.log.push({id:it.id,date:today(),price:p});$("dNew").close();cat=it.cat;changed();loadImgs();toast("Item added")};
-
-/* ---------- Categories ---------- */
-function openCats(){renderCatList();$("dCats").showModal()}
-function renderCatList(){$("catList").innerHTML=S.cats.map((c,k)=>{const n=S.items.filter(i=>i.cat===c).length;
-  return`<div class="crow"><input data-n="${k}" value="${esc(c)}" aria-label="Category name"><span class="hint">${n}</span><button class="btn sec cb" data-up="${k}" aria-label="Move up">▲</button><button class="btn sec cb" data-dn="${k}" aria-label="Move down">▼</button><button class="btn warn cb" data-dc="${k}" ${n?"disabled":""} aria-label="Delete">✕</button></div>`}).join("")}
-$("manCat").onclick=openCats;
-$("addCat").onclick=()=>{const v=$("newCat").value.trim();if(!v)return;
-  if(S.cats.some(c=>c.toLowerCase()===v.toLowerCase())){toast("That category already exists");return}
-  S.cats.push(v);$("newCat").value="";changed();renderCatList()};
-$("catList").addEventListener("change",e=>{const k=e.target.dataset.n;if(k===undefined)return;const old=S.cats[k],v=e.target.value.trim();
-  if(!v||S.cats.some((c,j)=>j!=k&&c.toLowerCase()===v.toLowerCase())){e.target.value=old;toast("Use a different name");return}
-  S.cats[k]=v;S.items.forEach(i=>{if(i.cat===old)i.cat=v});if(cat===old)cat=v;changed()});
-$("catList").addEventListener("click",e=>{const d=e.target.dataset,C=S.cats;
-  if(d.up!==undefined&&+d.up>0){const k=+d.up;[C[k-1],C[k]]=[C[k],C[k-1]]}
-  else if(d.dn!==undefined&&+d.dn<C.length-1){const k=+d.dn;[C[k+1],C[k]]=[C[k],C[k+1]]}
-  else if(d.dc!==undefined){C.splice(+d.dc,1)}else return;
-  changed();renderCatList()});
-
-/* ---------- Sync settings ---------- */
-const GF={sOwner:"owner",sRepo:"repo",sBranch:"branch",sPath:"path",sToken:"token"};
-$("syncBtn").onclick=()=>{const c=gcfg();for(const k in GF)$(k).value=c[GF[k]]||"";$("dSync").showModal()};
-$("sOk").onclick=()=>{const c={};for(const k in GF)c[GF[k]]=$(k).value.trim();localStorage.setItem(GK,JSON.stringify(c));$("dSync").close();
-  if(ready()){toast("Publishing…");sync()}else{const m=[!c.owner&&"GitHub user",!c.repo&&"Repository",!c.token&&"Access token"].filter(Boolean);toast("Still missing: "+m.join(", "));$("dSync").showModal()}};
-$("sDl").onclick=()=>{S.updated=today();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ser(catData())],{type:"application/json"}));a.download="data.json";a.click()};
+$("sheetCfg").onclick=()=>{$("shLink").value=sheetLink();$("dSheet").showModal()};
+$("shOk").onclick=()=>{const v=$("shLink").value.trim();if(v&&!csvUrl(v)){toast("That does not look like a Google Sheet link");return}
+  localStorage.setItem(SK,v);$("dSheet").close();loadCat(true)};
+$("editSheet").onclick=()=>{const l=sheetLink(),m=l.match(/\/d\/([\w-]+)/);
+  if(!m||/\/d\/e\//.test(l)){$("sheetCfg").click();return}window.open("https://docs.google.com/spreadsheets/d/"+m[1]+"/edit","_blank")};
 
 /* ---------- Bills ---------- */
 function renderBills(){const bs=[...S.bills].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
@@ -333,7 +257,7 @@ function renderDash(){
   </div>
   <div class="two">
    <div class="panel"><b>Price trend</b><div style="margin:8px 0"><select id="pickItem" style="width:100%">${S.items.map(i=>`<option value="${i.id}" ${i.id===pick?"selected":""}>${esc(i.emoji+" "+i.name)}</option>`).join("")}</select></div>${spark(pl)}</div>
-   <div class="panel"><b>Biggest price changes</b>${ch.length?ch.map(x=>`<div class="row"><span class="l" style="width:130px">${esc(x.i.emoji+" "+x.i.name)}</span><span class="t hint">${inr(x.f)} → ${inr(x.t)}</span><span class="v ${x.p>0?"up":"down"}">${x.p>0?"▲":"▼"} ${Math.abs(x.p).toFixed(0)}%</span></div>`).join(""):`<p class="hint">When you edit a price, it shows up here.</p>`}</div>
+   <div class="panel"><b>Biggest price changes</b>${ch.length?ch.map(x=>`<div class="row"><span class="l" style="width:130px">${esc(x.i.emoji+" "+x.i.name)}</span><span class="t hint">${inr(x.f)} → ${inr(x.t)}</span><span class="v ${x.p>0?"up":"down"}">${x.p>0?"▲":"▼"} ${Math.abs(x.p).toFixed(0)}%</span></div>`).join(""):`<p class="hint">When a price changes in your sheet, it shows up here.</p>`}</div>
   </div>
   <div class="panel"><b>All time</b><p class="hint" style="margin:6px 0 12px">${S.bills.length} bills over ${allDays} days · ${inr0(S.bills.reduce((a,b)=>a+b.total,0))} total</p>
    <div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sec" id="exp">Download my bills</button><button class="btn sec" id="imp">Restore my bills</button><input type="file" id="file" accept=".json" hidden></div></div>`;
@@ -348,11 +272,9 @@ function show(t){tab=t;["shop","bills","dash"].forEach(k=>$(k).hidden=k!==t);
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   if(t==="bills")renderBills();if(t==="dash")renderDash();renderDock();scrollTo(0,0)}
 $("nav").addEventListener("click",e=>{if(e.target.dataset.t)show(e.target.dataset.t)});
-function renderAll(){renderChips();renderGrid();$("upd").textContent=(S.updated?"Prices last updated "+S.updated:"")+(S.dirty?(ready()?" · saving to GitHub…":" · changes are on this phone only – tap ☁ Sync to share"):"");show(tab)}
-$("refresh").onclick=()=>{const b=$("refresh");
-  if(S.dirty&&!ready()){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Discard mine?";toast("Edits on this phone are not shared. Tap again to discard them and load the shared prices.");setTimeout(()=>{delete b.dataset.sure;b.textContent="↻"},6000);return}S.dirty=false}
-  delete b.dataset.sure;b.textContent="↻";loadCat(true)};
-if(!S.dirty){try{applyData(JSON.parse(localStorage.getItem(CK)))}catch(e){}}
+function renderAll(){renderChips();renderGrid();$("upd").textContent=(S.src==="sheet"?"Prices from your sheet":S.src==="starter"?"Starter prices – tap 🔗 to connect your price sheet":"")+(S.updated?" · checked "+S.updated:"");show(tab)}
+$("refresh").onclick=()=>loadCat(true);
+try{const k=JSON.parse(localStorage.getItem(CK));applyData(k.c);S.src=k.src;S.updated=k.at}catch(e){}
 renderAll();loadCat();
 </script>
 </body>
