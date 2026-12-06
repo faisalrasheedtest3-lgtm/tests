@@ -1,0 +1,99 @@
+Name,Category,Unit,Price,Image link,Emoji,Photo word
+Potato,Vegetables,kg,30,,🥔,Potato
+Onion,Vegetables,kg,40,,🧅,Onion
+Tomato,Vegetables,kg,35,,🍅,Tomato
+Carrot,Vegetables,kg,50,,🥕,Carrot
+Beetroot,Vegetables,kg,40,,🟣,Beetroot
+Spinach,Vegetables,bunch,15,,🥬,Spinach
+Cauliflower,Vegetables,kg,45,,🥦,Cauliflower
+Broccoli,Vegetables,kg,90,,🥦,Broccoli
+Cabbage,Vegetables,kg,30,,🥬,Cabbage
+Capsicum,Vegetables,kg,70,,🫑,Bell pepper
+Green chilli,Vegetables,kg,80,,🌶️,Chili pepper
+Garlic,Vegetables,kg,200,,🧄,Garlic
+Ginger,Vegetables,kg,120,,🌿,Ginger
+Sweet corn,Vegetables,piece,15,,🌽,Sweet corn
+Cucumber,Vegetables,kg,30,,🥒,Cucumber
+Brinjal,Vegetables,kg,40,,🍆,Eggplant
+Okra (bhindi),Vegetables,kg,60,,🟢,Okra
+Green peas,Vegetables,kg,80,,🟢,Pea
+Radish,Vegetables,kg,30,,⚪,Radish
+Pumpkin,Vegetables,kg,30,,🎃,Pumpkin
+Bottle gourd,Vegetables,kg,30,,🥒,Calabash
+Bitter gourd,Vegetables,kg,60,,🥒,Momordica charantia
+Coriander leaves,Vegetables,bunch,10,,🌿,Coriander
+Mushroom,Vegetables,packet,40,,🍄,Mushroom
+Sweet potato,Vegetables,kg,50,,🍠,Sweet potato
+Apple,Fruits,kg,160,,🍎,Apple
+Banana,Fruits,dozen,60,,🍌,Banana
+Mango,Fruits,kg,120,,🥭,Mango
+Orange,Fruits,kg,80,,🍊,Orange (fruit)
+Grapes,Fruits,kg,100,,🍇,Grape
+Watermelon,Fruits,kg,25,,🍉,Watermelon
+Papaya,Fruits,kg,40,,🍈,Papaya
+Pomegranate,Fruits,kg,160,,🔴,Pomegranate
+Guava,Fruits,kg,60,,🍐,Guava
+Pineapple,Fruits,piece,60,,🍍,Pineapple
+Lemon,Fruits,dozen,50,,🍋,Lemon
+Coconut,Fruits,piece,35,,🥥,Coconut
+Strawberry,Fruits,packet,80,,🍓,Strawberry
+Milk,Dairy & Eggs,litre,56,,🥛,Milk
+Eggs,Dairy & Eggs,dozen,84,,🥚,Egg as food
+Paneer,Dairy & Eggs,kg,380,,🧀,Paneer
+Butter,Dairy & Eggs,packet,58,,🧈,Butter
+Curd (dahi),Dairy & Eggs,kg,70,,🥣,Yogurt
+Ghee,Dairy & Eggs,kg,650,,🧈,Ghee
+Cheese,Dairy & Eggs,packet,130,,🧀,Cheese
+Rice,Staples,kg,60,,🍚,Rice
+Wheat flour (atta),Staples,kg,42,,🌾,Wheat flour
+Bread,Staples,packet,45,,🍞,Bread
+Toor dal,Staples,kg,150,,🫘,Pigeon pea
+Moong dal,Staples,kg,130,,🫘,Mung bean
+Cooking oil,Staples,litre,150,,🛢️,Vegetable oil
+Sugar,Staples,kg,46,,🍬,Sugar
+Salt,Staples,packet,28,,🧂,Salt
+Tea,Staples,packet,120,,🍵,Tea
+Coffee,Staples,packet,150,,☕,Instant coffee
+Poha,Staples,kg,70,,🍚,Flattened rice
+Noodles,Staples,packet,14,,🍜,Instant noodle
+Biscuits,Staples,packet,30,,🍪,Biscuit
+Oats,Staples,packet,180,,🥣,Rolled oats
+Turmeric,Spices,packet,40,,🟡,Turmeric
+Red chilli powder,Spices,packet,60,,🌶️,Chili powder
+Cumin (jeera),Spices,packet,50,,🌿,Cumin
+Garam masala,Spices,packet,55,,🫙,Garam masala
+Mustard seeds,Spices,packet,30,,🟤,Mustard seed
+Black pepper,Spices,packet,70,,⚫,Black pepper
+Harpic toilet cleaner,Cleaning,bottle,99,,🚽,Harpic
+Vim dishwash,Cleaning,packet,30,,🧽,
+Surf Excel detergent,Cleaning,kg,130,,🧺,Surf Excel
+Floor wiper,Cleaning,piece,120,,🧹,
+Mop,Cleaning,piece,250,,🧹,Mop
+Broom,Cleaning,piece,80,,🧹,Broom
+Dettol,Cleaning,bottle,120,,🧴,Dettol
+Lizol floor cleaner,Cleaning,bottle,165,,🧴,Lizol
+Phenyl,Cleaning,bottle,60,,🧴,
+Glass cleaner,Cleaning,bottle,90,,🪟,
+Scrub pad,Cleaning,packet,30,,🧽,Sponge (tool)
+Garbage bags,Cleaning,packet,60,,🗑️,Bin bag
+Tissue / toilet paper,Cleaning,packet,40,,🧻,Toilet paper
+Mortein,Pest Control,bottle,99,,🦟,Mortein
+Good Night refill,Pest Control,refill,78,,🦟,
+All Out refill,Pest Control,refill,80,,🦟,
+Hit spray,Pest Control,bottle,140,,🪳,
+Baygon,Pest Control,bottle,180,,🪳,Baygon
+Mosquito coil,Pest Control,packet,45,,🦟,Mosquito coil
+Bath soap,Personal Care,piece,40,,🧼,Soap
+Shampoo,Personal Care,bottle,180,,🧴,Shampoo
+Toothpaste,Personal Care,piece,95,,🪥,Toothpaste
+Toothbrush,Personal Care,piece,30,,🪥,Toothbrush
+Hand wash,Personal Care,bottle,99,,🧴,
+Razor,Personal Care,piece,40,,🪒,Razor
+Hair oil,Personal Care,bottle,110,,🧴,Hair oil
+Matchbox,Household,packet,10,,🔥,Match
+Candles,Household,packet,30,,🕯️,Candle
+Batteries,Household,packet,60,,🔋,Battery (electricity)
+LED bulb,Household,piece,90,,💡,LED lamp
+Aluminium foil,Household,piece,90,,📦,Aluminium foil
+Agarbatti,Household,packet,30,,🪔,Incense
+Camphor,Household,packet,40,,⚪,Camphor
