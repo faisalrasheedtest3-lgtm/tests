@@ -151,7 +151,7 @@ async function loadCat(manual){
     if(manual)toast(S.dirty?"You have changes not yet shared":"Prices are up to date")}
   catch(e){toast(S.items.length?"Offline – showing saved prices":"Could not load prices")}
   renderAll();loadImgs()}
-function imgSrc(i){return S.photos[i.id]||(pend[i.id]&&pend[i.id].url)||i.photo||S.wiki[i.wp]||""}
+function imgSrc(i){return(pend[i.id]&&pend[i.id].url)||i.photo||S.photos[i.id]||S.wiki[i.wp]||""}
 let Q=[],run=0,rt;
 function loadImgs(){S.items.forEach(i=>{if(i.wp&&!i.photo&&!S.photos[i.id]&&S.wiki[i.wp]===undefined&&!Q.includes(i.wp))Q.push(i.wp)});pump()}
 function pump(){while(run<6&&Q.length){const t=Q.shift();run++;
@@ -204,7 +204,7 @@ function renderGrid(){const q=$("q").value.trim().toLowerCase();
   $("grid").innerHTML=list.length?list.map(i=>{const n=S.cart[i.id]||0;
     return `<div class="item ${n?"in":""}" data-id="${i.id}"><button class="edit" data-e="${i.id}" aria-label="Change price of ${esc(i.name)}">₹ edit</button>
     ${n?`<span class="badge">${n} ${i.unit==="kg"||i.unit==="litre"?i.unit:""}</span>`:""}
-    <div class="pic">${imgSrc(i)?`<img src="${esc(imgSrc(i))}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="em">${esc(i.emoji)}</span></div><div class="nm">${esc(i.name)}</div>
+    <div class="pic">${imgSrc(i)?`<img src="${esc(imgSrc(i))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="em">${esc(i.emoji)}</span></div><div class="nm">${esc(i.name)}</div>
     <div class="pr">${inr(i.price)} / ${i.unit}</div>${pinfo(i.id)}
     ${n?`<div class="step"><button data-m="${i.id}" aria-label="Less">−</button><input type="number" inputmode="decimal" step="0.25" min="0" value="${n}" data-q="${i.id}" aria-label="Quantity"><button data-p="${i.id}" aria-label="More">+</button></div>`:""}
   </div>`}).join(""):`<div class="empty">${S.items.length?"No items found.":"Prices not loaded yet. Check your internet and tap ↻ Prices."}</div>`;
@@ -235,9 +235,12 @@ function openPrice(id){editing=S.items.find(i=>i.id===id);tmpPhoto=null;$("pTitl
   $("pOld").textContent=`Latest price: ${inr(editing.price)} per ${editing.unit}. It is remembered, and old bills keep the price they were saved with.`;
   $("pNew").value=editing.price;$("pFile").value="";$("pUrl").value=editing.photo||"";
   $("pHist").innerHTML=S.log.filter(x=>x.id===id).sort((a,b)=>a.date.localeCompare(b.date)).slice(-6).reverse().map(x=>`${x.date} &nbsp; ${inr(x.price)}`).join("<br>");
-  $("pDel").textContent="Delete item";delete $("pDel").dataset.sure;$("dPrice").showModal();setTimeout(()=>$("pNew").select(),50)}
+  $("pDel").textContent="Delete item";delete $("pDel").dataset.sure;delete $("pOk").dataset.force;$("dPrice").showModal();setTimeout(()=>$("pNew").select(),50)}
 $("pFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);tmpPhoto=c.toDataURL("image/jpeg",.75);toast("Photo ready – tap Save")};im.src=URL.createObjectURL(f)};
-$("pOk").onclick=()=>{const v=parseFloat($("pNew").value);if(!(v>=0)){toast("Enter a valid price");return}
+const checkImg=u=>new Promise(r=>{const im=new Image();im.referrerPolicy="no-referrer";im.onload=()=>r(true);im.onerror=()=>r(false);im.src=u;setTimeout(()=>r(false),8000)});
+$("pOk").onclick=async()=>{const v=parseFloat($("pNew").value);if(!(v>=0)){toast("Enter a valid price");return}
+  const u0=$("pUrl").value.trim();
+  if(!tmpPhoto&&u0&&u0!==(editing.photo||"")&&!$("pOk").dataset.force&&!(await checkImg(u0))){$("pOk").dataset.force=1;toast("That link does not open as an image. Use a direct image link (.jpg/.png) or upload the photo. Tap Save again to keep it anyway.");return}
   let ch=false;
   if(v!==editing.price){editing.price=v;const t=today(),e=S.log.find(x=>x.id===editing.id&&x.date===t);if(e)e.price=v;else S.log.push({id:editing.id,date:t,price:v});ch=true}
   const u=$("pUrl").value.trim();
@@ -346,7 +349,9 @@ function show(t){tab=t;["shop","bills","dash"].forEach(k=>$(k).hidden=k!==t);
   if(t==="bills")renderBills();if(t==="dash")renderDash();renderDock();scrollTo(0,0)}
 $("nav").addEventListener("click",e=>{if(e.target.dataset.t)show(e.target.dataset.t)});
 function renderAll(){renderChips();renderGrid();$("upd").textContent=(S.updated?"Prices last updated "+S.updated:"")+(S.dirty?(ready()?" · saving to GitHub…":" · changes are on this phone only – tap ☁ Sync to share"):"");show(tab)}
-$("refresh").onclick=()=>loadCat(true);
+$("refresh").onclick=()=>{const b=$("refresh");
+  if(S.dirty&&!ready()){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Discard mine?";toast("Edits on this phone are not shared. Tap again to discard them and load the shared prices.");setTimeout(()=>{delete b.dataset.sure;b.textContent="↻"},6000);return}S.dirty=false}
+  delete b.dataset.sure;b.textContent="↻";loadCat(true)};
 if(!S.dirty){try{applyData(JSON.parse(localStorage.getItem(CK)))}catch(e){}}
 renderAll();loadCat();
 </script>
