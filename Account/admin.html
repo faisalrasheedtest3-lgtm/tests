@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Grocery Account – Admin</title>
+<meta name="theme-color" content="#7c2d12">
+<link rel="stylesheet" href="style.css">
+<style>
+header{background:#7c2d12}
+nav button{color:#fdd9c4}nav button.on{color:#7c2d12}
+.erow{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.erow .pic{height:96px;margin-top:0}
+.fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.f label{display:block;font-size:.82rem;color:var(--mute);font-weight:600;margin-bottom:3px}
+.f input,.f select{width:100%}
+.w2{grid-column:span 2}
+.crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crow input{flex:1 1 200px}
+.crow .btn{padding:10px 16px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.set label{display:block;font-weight:600;margin-bottom:3px}
+.set input{width:100%}
+#st{white-space:pre-wrap;margin-top:12px}
+@media(max-width:560px){.erow{grid-template-columns:1fr}.erow .pic{height:120px}.w2{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🔧 Admin</h1>
+<nav id="nav"><button data-t="items" class="on">Items</button><button data-t="cats">Categories</button><button data-t="pub">GitHub</button></nav></div></header>
+
+<main class="wrap">
+<section id="items">
+  <div class="bar"><input id="sq" type="search" placeholder="Search items"><select id="fc" aria-label="Category"></select><button class="btn" id="showAdd">+ Add item</button></div>
+  <div class="panel" id="addPanel" hidden>
+    <b>New item</b>
+    <div class="fs" style="margin-top:10px">
+      <div class="f w2"><label>Name</label><input id="aName" placeholder="e.g. Brinjal"></div>
+      <div class="f"><label>Emoji</label><input id="aEmoji" maxlength="4" placeholder="🛒"></div>
+      <div class="f"><label>Category</label><select id="aCat"></select></div>
+      <div class="f"><label>Unit</label><input id="aUnit" list="units" value="kg"></div>
+      <div class="f"><label>Price ₹</label><input id="aPrice" type="number" inputmode="decimal" step="0.5" min="0"></div>
+      <div class="f w2"><label>Photo link (optional)</label><input id="aPhoto" placeholder="https://…"></div>
+      <div class="f"><label>Wikipedia photo word</label><input id="aWp" placeholder="same as name"></div>
+    </div>
+    <div class="acts"><button class="btn sec" id="cancelAdd">Cancel</button><button class="btn" id="doAdd">Add item</button></div>
+  </div>
+  <p class="hint" id="cnt"></p>
+  <div id="list"></div>
+</section>
+
+<section id="cats" hidden>
+  <h2>Categories</h2>
+  <div class="panel crow"><input id="newCat" placeholder="New category, e.g. Baby care"><button class="btn" id="addCat">Add category</button></div>
+  <div id="catList"></div>
+</section>
+
+<section id="pub" hidden>
+  <h2>Connect to GitHub</h2>
+  <div class="panel">
+    <div class="set">
+      <div><label for="gOwner">GitHub user</label><input id="gOwner" autocomplete="off"></div>
+      <div><label for="gRepo">Repository</label><input id="gRepo" autocomplete="off"></div>
+      <div><label for="gBranch">Branch</label><input id="gBranch" autocomplete="off"></div>
+      <div><label for="gPath">Data file</label><input id="gPath" autocomplete="off"></div>
+      <div style="grid-column:1/-1"><label for="gToken">Access token</label><input id="gToken" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+    </div>
+    <p class="hint">Create a fine-grained token at GitHub → Settings → Developer settings → Personal access tokens. Give it access to this one repository only, with <b>Contents: Read and write</b>. It is saved only in this browser. Without a token you can still edit and use “Download data.json”, then upload that file to the repo yourself.</p>
+    <div class="acts" style="justify-content:flex-start;flex-wrap:wrap">
+      <button class="btn sec" id="load">Load latest from GitHub</button>
+      <button class="btn sec" id="dl2">Download data.json</button>
+    </div>
+    <div class="hint" id="st"></div>
+  </div>
+</section>
+</main>
+
+<datalist id="units"><option>kg</option><option>piece</option><option>dozen</option><option>litre</option><option>packet</option><option>bunch</option><option>bottle</option><option>refill</option><option>box</option><option>gram</option></datalist>
+
+<div class="dock"><div class="wrap">
+  <div class="tot"><b id="dtxt" style="font-size:1.15rem"></b><span id="dsub"></span></div>
+  <button class="btn sec" id="dl">Download file</button>
+  <button class="btn" id="pb">Publish</button>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const inr=n=>"₹"+Math.round(n*100)/100;
+const DK="grocery-admin-draft-v1",CK="grocery-admin-github-v1";
+let D={updated:"",categories:[],items:[],log:[]},dirty=false,pend={},filt="All",q="",lim=40,tab="items";
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function ser(d){const L=a=>"[\n"+a.map(x=>" "+JSON.stringify(x)).join(",\n")+"\n]";
+  return`{"updated":${JSON.stringify(d.updated||"")},\n"categories":${JSON.stringify(d.categories)},\n"items":${L(d.items)},\n"log":${L(d.log)}}\n`}
+const enc=s=>btoa(unescape(encodeURIComponent(s)));
+const dec=b=>decodeURIComponent(escape(atob(b.replace(/\s/g,""))));
+
+/* ---------- GitHub ---------- */
+function cfg(){let c={};try{c=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
+  if(!c.owner){const m=location.hostname.match(/^(.+)\.github\.io$/);if(m){c.owner=m[1];const seg=location.pathname.split("/")[1]||"";c.repo=seg&&!seg.includes(".")?seg:m[1]+".github.io"}}
+  return{owner:"",repo:"",branch:"main",path:"data.json",token:"",...c}}
+const ready=()=>{const c=cfg();return!!(c.token&&c.owner&&c.repo)};
+async function api(path,method,body){const c=cfg();
+  const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path}`+(method==="GET"?`?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`:""),
+    {method,headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===404&&method==="GET")return null;
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(r.status===401||r.status===403?"GitHub refused the token. It needs Contents: Read and write on this repository.":(j.message||"Error "+r.status));
+  return j}
+function status(m){$("st").textContent=m}
+async function publish(){
+  if(!ready()){show("pub");toast("Connect GitHub first");return}
+  const c=cfg();$("pb").disabled=true;$("pb").textContent="Publishing…";
+  try{
+    for(const [id,p] of Object.entries(pend)){await api(p.path,"PUT",{message:"Add photo for "+id,content:p.url.split(",")[1],branch:c.branch})}
+    D.updated=today();
+    const cur=await api(c.path,"GET");
+    await api(c.path,"PUT",{message:"Update prices "+D.updated,content:enc(ser(D)),branch:c.branch,...(cur?{sha:cur.sha}:{})});
+    pend={};clearDraft();render();toast("Published ✓");status("Published "+new Date().toLocaleString()+". The public page may take a minute or two to show it.");
+  }catch(e){toast("Publish failed");status("Publish failed: "+e.message);show("pub")}
+  $("pb").disabled=false;$("pb").textContent="Publish"}
+async function loadPublished(){
+  try{
+    if(ready()){const f=await api(cfg().path,"GET");if(!f)throw new Error("data file not found in the repo");D=JSON.parse(dec(f.content))}
+    else{const r=await fetch("data.json?t="+Date.now());if(!r.ok)throw new Error("data.json not found");D=await r.json()}
+    D.categories=D.categories||[];D.items=D.items||[];D.log=D.log||[];pend={};clearDraft();render();status("Loaded the published data.")
+  }catch(e){toast("Could not load data");status("Load failed: "+e.message)}}
+
+/* ---------- draft ---------- */
+function save(){try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}dirty=true;dock()}
+function clearDraft(){try{localStorage.removeItem(DK)}catch(e){}dirty=false}
+function dock(){const c=cfg();$("dtxt").textContent=dirty?"Unpublished changes":"Everything is published";
+  $("dsub").textContent=ready()?`Publishes to ${c.owner}/${c.repo}`:"GitHub not connected"+(dirty?" – use Download file":"");
+  $("dl").hidden=ready()}
+
+/* ---------- items ---------- */
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"")||"item";
+function uid(n){let b=slug(n),id=b,k=2;while(D.items.some(i=>i.id===id))id=b+k++;return id}
+function setPrice(it,v){if(!(v>=0))return;if(v===it.price)return;it.price=v;const t=today(),e=D.log.find(x=>x.id===it.id&&x.date===t);
+  if(e)e.price=v;else D.log.push({id:it.id,date:t,price:v})}
+function lastChange(id){const l=D.log.filter(x=>x.id===id);if(!l.length)return"";const z=l[l.length-1];return"set "+z.date+(l.length>1?" · was "+inr(l[l.length-2].price):"")}
+function row(i){const ph=pend[i.id]?pend[i.id].url:i.photo;
+  return`<div class="panel erow" data-id="${esc(i.id)}"><div class="pic">${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()">`:""}<span class="em">${esc(i.emoji)}</span></div>
+  <div class="fs">
+   <div class="f w2"><label>Name</label><input data-f="name" value="${esc(i.name)}"></div>
+   <div class="f"><label>Emoji</label><input data-f="emoji" maxlength="4" value="${esc(i.emoji)}"></div>
+   <div class="f"><label>Category</label><select data-f="cat">${D.categories.map(c=>`<option ${c===i.cat?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+   <div class="f"><label>Unit</label><input data-f="unit" list="units" value="${esc(i.unit)}"></div>
+   <div class="f"><label>Price ₹</label><input data-f="price" type="number" inputmode="decimal" step="0.5" min="0" value="${i.price}"><small class="hint">${lastChange(i.id)}</small></div>
+   <div class="f w2"><label>Photo link</label><input data-f="photo" value="${esc(i.photo||"")}" placeholder="empty = automatic Wikipedia photo"></div>
+   <div class="f"><label>Upload photo</label><input data-f="file" type="file" accept="image/*"></div>
+   <div class="f"><label>Wikipedia photo word</label><input data-f="wp" value="${esc(i.wp||"")}"></div>
+   <div class="f"><label>&nbsp;</label><button class="btn warn" data-del="${esc(i.id)}">Delete item</button></div>
+  </div></div>`}
+function renderItems(){const l=D.items.filter(i=>(filt==="All"||i.cat===filt)&&i.name.toLowerCase().includes(q.toLowerCase()));
+  $("list").innerHTML=(l.slice(0,lim).map(row).join("")+(l.length>lim?`<button class="btn sec" id="more" style="width:100%">Show more (${l.length-lim} left)</button>`:""))||`<div class="empty">No items here.</div>`;
+  $("cnt").textContent=l.length+" item"+(l.length===1?"":"s")}
+function fillCats(){const o=D.categories.map(c=>`<option>${esc(c)}</option>`).join("");
+  $("fc").innerHTML="<option>All</option>"+o;if(filt!=="All"&&!D.categories.includes(filt))filt="All";$("fc").value=filt;
+  const v=$("aCat").value;$("aCat").innerHTML=o;if(D.categories.includes(v))$("aCat").value=v}
+$("list").addEventListener("change",e=>{const el=e.target,f=el.dataset.f;if(!f)return;
+  const it=D.items.find(i=>i.id===el.closest(".erow").dataset.id);if(!it)return;
+  if(f==="file"){photo(it,el.files[0]);return}
+  if(f==="price"){const v=parseFloat(el.value);if(!(v>=0)){el.value=it.price;toast("Enter a valid price");return}setPrice(it,v);el.nextElementSibling.textContent=lastChange(it.id)}
+  else if(f==="name"){if(!el.value.trim()){el.value=it.name;return}it.name=el.value.trim()}
+  else it[f]=el.value.trim();
+  save();if(f==="cat"||f==="emoji"||f==="photo")renderItems()});
+$("list").addEventListener("click",e=>{const t=e.target;
+  if(t.id==="more"){lim+=40;renderItems();return}
+  if(t.dataset.del){if(!t.dataset.sure){t.dataset.sure=1;t.textContent="Tap again to delete";return}
+    D.items=D.items.filter(i=>i.id!==t.dataset.del);D.log=D.log.filter(x=>x.id!==t.dataset.del);delete pend[t.dataset.del];save();render();toast("Item deleted")}});
+function photo(it,f){if(!f)return;if(!ready()){toast("Connect GitHub first – photos are saved in your repo");return}
+  const im=new Image();im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);const path="images/"+it.id+"-"+Date.now().toString(36)+".jpg";
+    pend[it.id]={path,url:c.toDataURL("image/jpeg",.75)};it.photo=path;save();renderItems();toast("Photo ready – tap Publish to save it")};im.src=URL.createObjectURL(f)}
+$("sq").oninput=e=>{q=e.target.value;lim=40;renderItems()};
+$("fc").onchange=e=>{filt=e.target.value;lim=40;renderItems()};
+$("showAdd").onclick=()=>{$("addPanel").hidden=false;$("aName").focus()};
+$("cancelAdd").onclick=()=>{$("addPanel").hidden=true};
+$("doAdd").onclick=()=>{const name=$("aName").value.trim(),p=parseFloat($("aPrice").value);
+  if(!name||!(p>=0)){toast("Add a name and a price");return}
+  if(!D.categories.length){toast("Add a category first");show("cats");return}
+  const it={id:uid(name),name,emoji:$("aEmoji").value.trim()||"🛒",cat:$("aCat").value,unit:$("aUnit").value.trim()||"piece",price:p,wp:$("aWp").value.trim()||name,photo:$("aPhoto").value.trim()};
+  D.items.unshift(it);D.log.push({id:it.id,date:today(),price:p});save();
+  ["aName","aEmoji","aPrice","aPhoto","aWp"].forEach(k=>$(k).value="");filt=it.cat;q="";$("sq").value="";render();toast("Item added")};
+
+/* ---------- categories ---------- */
+function renderCats(){$("catList").innerHTML=D.categories.map((c,k)=>{const n=D.items.filter(i=>i.cat===c).length;
+  return`<div class="panel crow"><input data-n="${k}" value="${esc(c)}" aria-label="Category name"><span class="hint">${n} item${n===1?"":"s"}</span>
+  <button class="btn sec" data-up="${k}" aria-label="Move up">▲</button><button class="btn sec" data-dn="${k}" aria-label="Move down">▼</button>
+  <button class="btn warn" data-dc="${k}" ${n?"disabled":""}>${n?"Has items":"Delete"}</button></div>`}).join("")||`<div class="empty">No categories yet.</div>`}
+$("addCat").onclick=()=>{const v=$("newCat").value.trim();if(!v)return;
+  if(D.categories.some(c=>c.toLowerCase()===v.toLowerCase())){toast("That category already exists");return}
+  D.categories.push(v);$("newCat").value="";save();render();toast("Category added")};
+$("catList").addEventListener("change",e=>{const k=e.target.dataset.n;if(k===undefined)return;const old=D.categories[k],v=e.target.value.trim();
+  if(!v||D.categories.some((c,j)=>j!=k&&c.toLowerCase()===v.toLowerCase())){e.target.value=old;toast("Use a different name");return}
+  D.categories[k]=v;D.items.forEach(i=>{if(i.cat===old)i.cat=v});save();render()});
+$("catList").addEventListener("click",e=>{const d=e.target.dataset,C=D.categories;
+  if(d.up!==undefined&&+d.up>0){const k=+d.up;[C[k-1],C[k]]=[C[k],C[k-1]]}
+  else if(d.dn!==undefined&&+d.dn<C.length-1){const k=+d.dn;[C[k+1],C[k]]=[C[k],C[k+1]]}
+  else if(d.dc!==undefined){C.splice(+d.dc,1)}else return;
+  save();render()});
+
+/* ---------- settings, tabs, init ---------- */
+const GF={gOwner:"owner",gRepo:"repo",gBranch:"branch",gPath:"path",gToken:"token"};
+(function(){const c=cfg();for(const k in GF)$(k).value=c[GF[k]]||""})();
+for(const k in GF)$(k).addEventListener("change",()=>{const c={};for(const j in GF)c[GF[j]]=$(j).value.trim();localStorage.setItem(CK,JSON.stringify(c));dock()});
+$("load").onclick=()=>{if(dirty&&!$("load").dataset.sure){$("load").dataset.sure=1;$("load").textContent="Tap again – this discards my changes";return}
+  delete $("load").dataset.sure;$("load").textContent="Load latest from GitHub";loadPublished()};
+function download(){D.updated=today();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ser(D)],{type:"application/json"}));a.download="data.json";a.click()}
+$("dl").onclick=download;$("dl2").onclick=download;$("pb").onclick=publish;
+function show(t){tab=t;["items","cats","pub"].forEach(k=>$(k).hidden=k!==t);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));scrollTo(0,0)}
+$("nav").addEventListener("click",e=>{if(e.target.dataset.t)show(e.target.dataset.t)});
+function render(){fillCats();renderItems();renderCats();dock()}
+try{const d=JSON.parse(localStorage.getItem(DK));if(d&&d.items){D=d;dirty=true}}catch(e){}
+if(dirty){render();status("Restored your unpublished changes from this device.")}else{render();loadPublished()}
+</script>
+</body>
+</html>

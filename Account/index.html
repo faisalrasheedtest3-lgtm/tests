@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grocery Account</title>
+<meta name="theme-color" content="#14532d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><h1>🧺 Grocery Account</h1>
+<nav id="nav"><button data-t="shop" class="on">Shop</button><button data-t="bills">Bills</button><button data-t="dash">Insights</button></nav></div></header>
+
+<main class="wrap">
+<section id="shop">
+  <div class="bar"><input id="q" type="search" placeholder="Search items"><button class="btn sec" id="refresh">↻ Prices</button></div>
+  <div class="chips" id="chips"></div>
+  <p class="hint" id="upd" style="margin:0 0 10px"></p><div class="grid" id="grid"></div>
+</section>
+<section id="bills" hidden><h2>Saved bills</h2><div id="billList"></div></section>
+<section id="dash" hidden></section>
+</main>
+
+<div class="dock" id="dock"><div class="wrap">
+  <div class="tot"><b id="cTotal">₹0</b><span id="cCount">Nothing added</span></div>
+  <input type="date" id="bDate" aria-label="Bill date">
+  <button class="btn warn" id="clear">Clear</button>
+  <button class="btn" id="save" disabled>Save bill</button>
+</div></div>
+
+<script>
+const KEY="grocery-account-local-v1",CK="grocery-catalogue-cache-v1",API="https://en.wikipedia.org/api/rest_v1/page/summary/";
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+// S.items / S.cats / S.log come from data.json (shared, edited in admin.html). Bills and the cart stay on this device.
+let S={bills:[],cart:{},wiki:{},items:[],log:[],cats:[],updated:""};
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l){S.bills=l.bills||[];S.cart=l.cart||{};S.wiki=l.wiki||{}}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({bills:S.bills,cart:S.cart,wiki:S.wiki}))}catch(e){}}
+function applyCat(c){S.items=c.items||[];S.log=c.log||[];S.cats=c.categories||[];S.updated=c.updated||"";
+  for(const k of Object.keys(S.cart))if(!S.items.some(i=>i.id===k))delete S.cart[k];
+  if(cat!=="All"&&!S.cats.includes(cat))cat="All"}
+async function loadCat(manual){
+  try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const c=await r.json();applyCat(c);
+    try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}if(manual)toast("Prices are up to date")}
+  catch(e){toast(S.items.length?"Offline – showing saved prices":"Could not load prices")}
+  renderAll();loadImgs()}
+function imgSrc(i){return i.photo||S.wiki[i.wp]||""}
+let Q=[],run=0,rt;
+function loadImgs(){S.items.forEach(i=>{if(i.wp&&!i.photo&&S.wiki[i.wp]===undefined&&!Q.includes(i.wp))Q.push(i.wp)});pump()}
+function pump(){while(run<6&&Q.length){const t=Q.shift();run++;
+  fetch(API+encodeURIComponent(t)).then(r=>r.ok?r.json():null).then(j=>{S.wiki[t]=(j&&j.thumbnail&&j.thumbnail.source)||""}).catch(()=>{})
+  .finally(()=>{run--;persist();clearTimeout(rt);rt=setTimeout(renderGrid,300);pump()})}}
+function pinfo(id){const l=S.log.filter(x=>x.id===id).sort((a,b)=>a.date.localeCompare(b.date)),n=l.length;if(!n)return"";
+  const z=l[n-1],d=new Date(z.date+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  if(n<2)return`<div class="hint">set ${d}</div>`;const p=l[n-2].price,u=z.price>p;
+  return`<div class="hint"><span class="${u?"up":"down"}">${u?"▲":"▼"} was ${inr(p)}</span> · ${d}</div>`}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Math.round(n*100)/100;
+const inr0=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+let cat="All",tab="shop",pick="";
+
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+
+/* ---------- Shop ---------- */
+function renderChips(){const cs=["All",...S.cats.filter(c=>S.items.some(i=>i.cat===c))];
+  $("chips").innerHTML=cs.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function renderGrid(){const q=$("q").value.trim().toLowerCase();
+  const list=S.items.filter(i=>(cat==="All"||i.cat===cat)&&i.name.toLowerCase().includes(q));
+  $("grid").innerHTML=list.length?list.map(i=>{const n=S.cart[i.id]||0;
+    return `<div class="item ${n?"in":""}" data-id="${i.id}">
+    ${n?`<span class="badge">${n} ${i.unit==="kg"||i.unit==="litre"?i.unit:""}</span>`:""}
+    <div class="pic">${imgSrc(i)?`<img src="${esc(imgSrc(i))}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="em">${esc(i.emoji)}</span></div><div class="nm">${esc(i.name)}</div>
+    <div class="pr">${inr(i.price)} / ${i.unit}</div>${pinfo(i.id)}
+    ${n?`<div class="step"><button data-m="${i.id}" aria-label="Less">−</button><input type="number" inputmode="decimal" step="0.25" min="0" value="${n}" data-q="${i.id}" aria-label="Quantity"><button data-p="${i.id}" aria-label="More">+</button></div>`:""}
+  </div>`}).join(""):`<div class="empty">${S.items.length?"No items found.":"Prices not loaded yet. Check your internet and tap ↻ Prices."}</div>`;
+  renderDock()}
+function stepOf(i){return(i.unit==="kg"||i.unit==="litre")?0.5:1}
+function setQty(id,v){v=Math.max(0,Math.round(v*100)/100);if(v)S.cart[id]=v;else delete S.cart[id];persist();renderGrid()}
+function cartTotal(){return S.items.reduce((a,i)=>a+(S.cart[i.id]||0)*i.price,0)}
+function renderDock(){const n=Object.keys(S.cart).length;$("cTotal").textContent=inr(cartTotal());
+  $("cCount").textContent=n?`${n} item${n>1?"s":""} in this bill`:"Tap an item to add it";$("save").disabled=!n;$("dock").hidden=tab!=="shop"}
+$("grid").addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.m){const i=S.items.find(x=>x.id===t.dataset.m);setQty(i.id,(S.cart[i.id]||0)-stepOf(i));return}
+  if(t.dataset.p){const i=S.items.find(x=>x.id===t.dataset.p);setQty(i.id,(S.cart[i.id]||0)+stepOf(i));return}
+  if(t.dataset.q)return;
+  const c=t.closest(".item");if(c){const i=S.items.find(x=>x.id===c.dataset.id);setQty(i.id,(S.cart[i.id]||0)+stepOf(i))}});
+$("grid").addEventListener("change",e=>{if(e.target.dataset.q)setQty(e.target.dataset.q,parseFloat(e.target.value)||0)});
+$("chips").addEventListener("click",e=>{if(e.target.dataset.c){cat=e.target.dataset.c;renderChips();renderGrid()}});
+$("q").addEventListener("input",renderGrid);
+$("clear").onclick=()=>{if(Object.keys(S.cart).length){S.cart={};persist();renderGrid()}};
+$("bDate").value=today();
+$("save").onclick=()=>{const lines=S.items.filter(i=>S.cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,cat:i.cat,unit:i.unit,price:i.price,qty:S.cart[i.id]}));
+  if(!lines.length)return;S.bills.push({id:"b"+Date.now(),date:$("bDate").value||today(),total:cartTotal(),lines});S.cart={};persist();renderGrid();toast("Bill saved")};
+
+/* ---------- Bills ---------- */
+function renderBills(){const bs=[...S.bills].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  $("billList").innerHTML=bs.length?bs.map(b=>`<details class="bill"><summary><span>${new Date(b.date+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</span><span>${inr(b.total)}</span></summary>
+  <table>${b.lines.map(l=>`<tr><td>${esc(l.emoji)} ${esc(l.name)}</td><td>${l.qty} ${l.unit} × ${inr(l.price)}</td><td>${inr(l.qty*l.price)}</td></tr>`).join("")}</table>
+  <div class="acts"><button class="btn warn" data-del="${b.id}">Delete bill</button></div></details>`).join(""):`<div class="empty">No bills yet. Add items in Shop and tap “Save bill”.</div>`}
+$("billList").addEventListener("click",e=>{const id=e.target.dataset.del;if(!id)return;
+  if(e.target.dataset.sure){S.bills=S.bills.filter(b=>b.id!==id);persist();renderBills();return}
+  e.target.dataset.sure=1;e.target.textContent="Tap again to delete"});
+
+/* ---------- Insights ---------- */
+function mk(d){return d.slice(0,7)}
+function prevMonth(m){let[y,mo]=m.split("-").map(Number);mo--;if(!mo){mo=12;y--}return y+"-"+String(mo).padStart(2,"0")}
+function sumBy(bills,f){const o={};bills.forEach(b=>b.lines.forEach(l=>{const k=f(l,b);o[k]=(o[k]||0)+l.qty*l.price}));return o}
+function bars(rows,cur,prev){const mx=Math.max(1,...rows.map(r=>Math.max(cur[r]||0,prev?prev[r]||0:0)));
+  return rows.map(r=>`<div class="row"><span class="l">${esc(r)}</span><span class="t"><i style="width:${(cur[r]||0)/mx*100}%"></i>${prev?`<i class="p" style="width:${(prev[r]||0)/mx*100}%"></i>`:""}</span><span class="v">${inr0(cur[r]||0)}</span></div>`).join("")}
+function spark(pts){if(pts.length<2)return`<p class="hint">Change this item’s price at least once to see a trend.</p>`;
+  const W=600,H=140,p=14,ys=pts.map(x=>x.price),mn=Math.min(...ys),mx=Math.max(...ys),rg=(mx-mn)||1;
+  const xy=pts.map((x,i)=>[p+i*(W-2*p)/(pts.length-1),H-p-(x.price-mn)/rg*(H-2*p)]);
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Price trend"><polyline fill="none" stroke="#14532d" stroke-width="3" stroke-linejoin="round" points="${xy.map(a=>a.join(",")).join(" ")}"/>${xy.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4.5" fill="#f5b800" stroke="#14532d" stroke-width="2"/>`).join("")}</svg>
+  <div class="axis"><span>${pts[0].date} · ${inr(pts[0].price)}</span><span>low ${inr(mn)} · high ${inr(mx)}</span><span>${pts[pts.length-1].date} · ${inr(pts[pts.length-1].price)}</span></div>`}
+function delta(a,b){if(!b)return a?`<span class="hint">no data last month</span>`:"";const d=(a-b)/b*100;return`<span class="${d>0?"up":"down"}">${d>0?"▲":"▼"} ${Math.abs(d).toFixed(0)}% vs last month</span>`}
+function renderDash(){
+  const m=mk(today()),pm=prevMonth(m),cur=S.bills.filter(b=>mk(b.date)===m),prv=S.bills.filter(b=>mk(b.date)===pm);
+  const tc=cur.reduce((a,b)=>a+b.total,0),tp=prv.reduce((a,b)=>a+b.total,0);
+  const [y,mo]=m.split("-").map(Number),dim=new Date(y,mo,0).getDate(),dd=Array(dim).fill(0);
+  cur.forEach(b=>dd[+b.date.slice(8)-1]+=b.total);const dmx=Math.max(1,...dd),dn=new Date().getDate();
+  const cc=sumBy(cur,l=>l.cat),pc=sumBy(prv,l=>l.cat),cr=[...new Set([...Object.keys(cc),...Object.keys(pc)])].sort((a,b)=>(cc[b]||0)-(cc[a]||0));
+  const it=sumBy(S.bills.filter(b=>mk(b.date)===m),l=>l.emoji+" "+l.name),top=Object.keys(it).sort((a,b)=>it[b]-it[a]).slice(0,8);
+  const itp=sumBy(prv,l=>l.emoji+" "+l.name);
+  const ch=S.items.map(i=>{const l=S.log.filter(x=>x.id===i.id).sort((a,b)=>a.date.localeCompare(b.date));return l.length>1?{i,f:l[0].price,t:l[l.length-1].price}:null}).filter(Boolean).map(x=>({...x,p:(x.t-x.f)/x.f*100})).sort((a,b)=>Math.abs(b.p)-Math.abs(a.p)).slice(0,8);
+  if(!pick||!S.items.some(i=>i.id===pick))pick=(S.items[0]||{}).id;
+  const pl=S.log.filter(x=>x.id===pick).sort((a,b)=>a.date.localeCompare(b.date));
+  const allDays=new Set(S.bills.map(b=>b.date)).size;
+  $("dash").innerHTML=`<h2>${new Date(y,mo-1).toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</h2>
+  <div class="kpis">
+   <div class="kpi"><small>Spent this month</small><b>${inr0(tc)}</b>${delta(tc,tp)}</div>
+   <div class="kpi"><small>Last month</small><b>${inr0(tp)}</b><span class="hint">${prv.length} bills</span></div>
+   <div class="kpi"><small>Bills this month</small><b>${cur.length}</b><span class="hint">avg ${inr0(cur.length?tc/cur.length:0)} per bill</span></div>
+   <div class="kpi"><small>Daily average</small><b>${inr0(tc/Math.max(1,dn))}</b><span class="hint">projected ${inr0(tc/Math.max(1,dn)*dim)} for month</span></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><b>Spend per day</b><div class="days">${dd.map((v,i)=>`<div class="${v?"":"z"}" style="height:${v/dmx*100}%" title="${i+1}: ${inr0(v)}"></div>`).join("")}</div><div class="axis"><span>1</span><span>${Math.ceil(dim/2)}</span><span>${dim}</span></div></div>
+  <div class="two">
+   <div class="panel"><b>Category: this month vs last</b><div class="leg"><span><b style="background:#14532d"></b>This month</span><span><b style="background:#b9c9bd"></b>Last month</span></div>${cr.length?bars(cr,cc,pc):`<p class="hint">No data yet.</p>`}</div>
+   <div class="panel"><b>Top items this month</b><div class="leg"><span><b style="background:#14532d"></b>This month</span><span><b style="background:#b9c9bd"></b>Last month</span></div>${top.length?bars(top,it,itp):`<p class="hint">No data yet.</p>`}</div>
+  </div>
+  <div class="two">
+   <div class="panel"><b>Price trend</b><div style="margin:8px 0"><select id="pickItem" style="width:100%">${S.items.map(i=>`<option value="${i.id}" ${i.id===pick?"selected":""}>${esc(i.emoji+" "+i.name)}</option>`).join("")}</select></div>${spark(pl)}</div>
+   <div class="panel"><b>Biggest price changes</b>${ch.length?ch.map(x=>`<div class="row"><span class="l" style="width:130px">${esc(x.i.emoji+" "+x.i.name)}</span><span class="t hint">${inr(x.f)} → ${inr(x.t)}</span><span class="v ${x.p>0?"up":"down"}">${x.p>0?"▲":"▼"} ${Math.abs(x.p).toFixed(0)}%</span></div>`).join(""):`<p class="hint">When a price changes in the admin page, it shows up here.</p>`}</div>
+  </div>
+  <div class="panel"><b>All time</b><p class="hint" style="margin:6px 0 12px">${S.bills.length} bills over ${allDays} days · ${inr0(S.bills.reduce((a,b)=>a+b.total,0))} total</p>
+   <div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sec" id="exp">Download my bills</button><button class="btn sec" id="imp">Restore my bills</button><input type="file" id="file" accept=".json" hidden></div></div>`;
+  $("pickItem").onchange=e=>{pick=e.target.value;renderDash()};
+  $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({bills:S.bills})],{type:"application/json"}));a.download="grocery-account-"+today()+".json";a.click()};
+  $("imp").onclick=()=>$("file").click();
+  $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const r=JSON.parse(t);if(!r.bills)throw 0;S.bills=r.bills;persist();renderAll();toast("Backup restored")}catch(x){toast("Not a valid backup file")}})};
+}
+
+/* ---------- Tabs ---------- */
+function show(t){tab=t;["shop","bills","dash"].forEach(k=>$(k).hidden=k!==t);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  if(t==="bills")renderBills();if(t==="dash")renderDash();renderDock();scrollTo(0,0)}
+$("nav").addEventListener("click",e=>{if(e.target.dataset.t)show(e.target.dataset.t)});
+function renderAll(){renderChips();renderGrid();$("upd").textContent=S.updated?"Prices last updated "+S.updated:"";show(tab)}
+$("refresh").onclick=()=>loadCat(true);
+try{applyCat(JSON.parse(localStorage.getItem(CK)))}catch(e){}
+renderAll();loadCat();
+</script>
+</body>
+</html>
