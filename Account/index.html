@@ -283,7 +283,7 @@ $("catList").addEventListener("click",e=>{const d=e.target.dataset,C=S.cats;
 const GF={sOwner:"owner",sRepo:"repo",sBranch:"branch",sPath:"path",sToken:"token"};
 $("syncBtn").onclick=()=>{const c=gcfg();for(const k in GF)$(k).value=c[GF[k]]||"";$("dSync").showModal()};
 $("sOk").onclick=()=>{const c={};for(const k in GF)c[GF[k]]=$(k).value.trim();localStorage.setItem(GK,JSON.stringify(c));$("dSync").close();
-  if(ready()){toast("Publishing…");sync()}else toast("Add user, repository and token")};
+  if(ready()){toast("Publishing…");sync()}else{const m=[!c.owner&&"GitHub user",!c.repo&&"Repository",!c.token&&"Access token"].filter(Boolean);toast("Still missing: "+m.join(", "));$("dSync").showModal()}};
 $("sDl").onclick=()=>{S.updated=today();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ser(catData())],{type:"application/json"}));a.download="data.json";a.click()};
 
 /* ---------- Bills ---------- */
