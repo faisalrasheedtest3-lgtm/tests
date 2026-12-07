@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grocery Account</title>
+<script type="text/plain" id="priceList">
+# =====================  PRICE LIST  =====================
+# One item per line.  Keep the | symbols.  Lines starting with # are ignored.
+#
+#   Name | Price | Unit | Category | Image link | Emoji | Photo word
+#
+# To change a price: change the number in the 2nd column.
+# To change a photo: put a direct image link (or an uploaded file name like potato.jpg)
+#   in the 5th column. Leave it empty to get an automatic Wikipedia photo.
+# To add an item: copy a line, paste it below and edit it.  To remove: delete the line.
+# To add a category: just type a new category name in the 4th column.
+# =========================================================
+
+# ---- Vegetables ----
+Potato                | 30   | kg     | Vegetables    | | 🥔 | Potato
+Onion                 | 40   | kg     | Vegetables    | | 🧅 | Onion
+Tomato                | 35   | kg     | Vegetables    | | 🍅 | Tomato
+Carrot                | 50   | kg     | Vegetables    | | 🥕 | Carrot
+Beetroot              | 40   | kg     | Vegetables    | | 🟣 | Beetroot
+Spinach               | 15   | bunch  | Vegetables    | | 🥬 | Spinach
+Cauliflower           | 45   | kg     | Vegetables    | | 🥦 | Cauliflower
+Broccoli              | 90   | kg     | Vegetables    | | 🥦 | Broccoli
+Cabbage               | 30   | kg     | Vegetables    | | 🥬 | Cabbage
+Capsicum              | 70   | kg     | Vegetables    | | 🫑 | Bell pepper
+Green chilli          | 80   | kg     | Vegetables    | | 🌶️ | Chili pepper
+Garlic                | 200  | kg     | Vegetables    | | 🧄 | Garlic
+Ginger                | 120  | kg     | Vegetables    | | 🌿 | Ginger
+Sweet corn            | 15   | piece  | Vegetables    | | 🌽 | Sweet corn
+Cucumber              | 30   | kg     | Vegetables    | | 🥒 | Cucumber
+Brinjal               | 40   | kg     | Vegetables    | | 🍆 | Eggplant
+Okra (bhindi)         | 60   | kg     | Vegetables    | | 🟢 | Okra
+Green peas            | 80   | kg     | Vegetables    | | 🟢 | Pea
+Radish                | 30   | kg     | Vegetables    | | ⚪ | Radish
+Pumpkin               | 30   | kg     | Vegetables    | | 🎃 | Pumpkin
+Bottle gourd          | 30   | kg     | Vegetables    | | 🥒 | Calabash
+Bitter gourd          | 60   | kg     | Vegetables    | | 🥒 | Momordica charantia
+Coriander leaves      | 10   | bunch  | Vegetables    | | 🌿 | Coriander
+Mushroom              | 40   | packet | Vegetables    | | 🍄 | Mushroom
+Sweet potato          | 50   | kg     | Vegetables    | | 🍠 | Sweet potato
+
+# ---- Fruits ----
+Apple                 | 160  | kg     | Fruits        | | 🍎 | Apple
+Banana                | 60   | dozen  | Fruits        | | 🍌 | Banana
+Mango                 | 120  | kg     | Fruits        | | 🥭 | Mango
+Orange                | 80   | kg     | Fruits        | | 🍊 | Orange (fruit)
+Grapes                | 100  | kg     | Fruits        | | 🍇 | Grape
+Watermelon            | 25   | kg     | Fruits        | | 🍉 | Watermelon
+Papaya                | 40   | kg     | Fruits        | | 🍈 | Papaya
+Pomegranate           | 160  | kg     | Fruits        | | 🔴 | Pomegranate
+Guava                 | 60   | kg     | Fruits        | | 🍐 | Guava
+Pineapple             | 60   | piece  | Fruits        | | 🍍 | Pineapple
+Lemon                 | 50   | dozen  | Fruits        | | 🍋 | Lemon
+Coconut               | 35   | piece  | Fruits        | | 🥥 | Coconut
+Strawberry            | 80   | packet | Fruits        | | 🍓 | Strawberry
+
+# ---- Dairy & Eggs ----
+Milk                  | 56   | litre  | Dairy & Eggs  | | 🥛 | Milk
+Eggs                  | 84   | dozen  | Dairy & Eggs  | | 🥚 | Egg as food
+Paneer                | 380  | kg     | Dairy & Eggs  | | 🧀 | Paneer
+Butter                | 58   | packet | Dairy & Eggs  | | 🧈 | Butter
+Curd (dahi)           | 70   | kg     | Dairy & Eggs  | | 🥣 | Yogurt
+Ghee                  | 650  | kg     | Dairy & Eggs  | | 🧈 | Ghee
+Cheese                | 130  | packet | Dairy & Eggs  | | 🧀 | Cheese
+
+# ---- Staples ----
+Rice                  | 60   | kg     | Staples       | | 🍚 | Rice
+Wheat flour (atta)    | 42   | kg     | Staples       | | 🌾 | Wheat flour
+Bread                 | 45   | packet | Staples       | | 🍞 | Bread
+Toor dal              | 150  | kg     | Staples       | | 🫘 | Pigeon pea
+Moong dal             | 130  | kg     | Staples       | | 🫘 | Mung bean
+Cooking oil           | 150  | litre  | Staples       | | 🛢️ | Vegetable oil
+Sugar                 | 46   | kg     | Staples       | | 🍬 | Sugar
+Salt                  | 28   | packet | Staples       | | 🧂 | Salt
+Tea                   | 120  | packet | Staples       | | 🍵 | Tea
+Coffee                | 150  | packet | Staples       | | ☕ | Instant coffee
+Poha                  | 70   | kg     | Staples       | | 🍚 | Flattened rice
+Noodles               | 14   | packet | Staples       | | 🍜 | Instant noodle
+Biscuits              | 30   | packet | Staples       | | 🍪 | Biscuit
+Oats                  | 180  | packet | Staples       | | 🥣 | Rolled oats
+
+# ---- Spices ----
+Turmeric              | 40   | packet | Spices        | | 🟡 | Turmeric
+Red chilli powder     | 60   | packet | Spices        | | 🌶️ | Chili powder
+Cumin (jeera)         | 50   | packet | Spices        | | 🌿 | Cumin
+Garam masala          | 55   | packet | Spices        | | 🫙 | Garam masala
+Mustard seeds         | 30   | packet | Spices        | | 🟤 | Mustard seed
+Black pepper          | 70   | packet | Spices        | | ⚫ | Black pepper
+
+# ---- Cleaning ----
+Harpic toilet cleaner | 99   | bottle | Cleaning      | | 🚽 | Harpic
+Vim dishwash          | 30   | packet | Cleaning      | | 🧽 | 
+Surf Excel detergent  | 130  | kg     | Cleaning      | | 🧺 | Surf Excel
+Floor wiper           | 120  | piece  | Cleaning      | | 🧹 | 
+Mop                   | 250  | piece  | Cleaning      | | 🧹 | Mop
+Broom                 | 80   | piece  | Cleaning      | | 🧹 | Broom
+Dettol                | 120  | bottle | Cleaning      | | 🧴 | Dettol
+Lizol floor cleaner   | 165  | bottle | Cleaning      | | 🧴 | Lizol
+Phenyl                | 60   | bottle | Cleaning      | | 🧴 | 
+Glass cleaner         | 90   | bottle | Cleaning      | | 🪟 | 
+Scrub pad             | 30   | packet | Cleaning      | | 🧽 | Sponge (tool)
+Garbage bags          | 60   | packet | Cleaning      | | 🗑️ | Bin bag
+Tissue / toilet paper | 40   | packet | Cleaning      | | 🧻 | Toilet paper
+
+# ---- Pest Control ----
+Mortein               | 99   | bottle | Pest Control  | | 🦟 | Mortein
+Good Night refill     | 78   | refill | Pest Control  | | 🦟 | 
+All Out refill        | 80   | refill | Pest Control  | | 🦟 | 
+Hit spray             | 140  | bottle | Pest Control  | | 🪳 | 
+Baygon                | 180  | bottle | Pest Control  | | 🪳 | Baygon
+Mosquito coil         | 45   | packet | Pest Control  | | 🦟 | Mosquito coil
+
+# ---- Personal Care ----
+Bath soap             | 40   | piece  | Personal Care | | 🧼 | Soap
+Shampoo               | 180  | bottle | Personal Care | | 🧴 | Shampoo
+Toothpaste            | 95   | piece  | Personal Care | | 🪥 | Toothpaste
+Toothbrush            | 30   | piece  | Personal Care | | 🪥 | Toothbrush
+Hand wash             | 99   | bottle | Personal Care | | 🧴 | 
+Razor                 | 40   | piece  | Personal Care | | 🪒 | Razor
+Hair oil              | 110  | bottle | Personal Care | | 🧴 | Hair oil
+
+# ---- Household ----
+Matchbox              | 10   | packet | Household     | | 🔥 | Match
+Candles               | 30   | packet | Household     | | 🕯️ | Candle
+Batteries             | 60   | packet | Household     | | 🔋 | Battery (electricity)
+LED bulb              | 90   | piece  | Household     | | 💡 | LED lamp
+Aluminium foil        | 90   | piece  | Household     | | 📦 | Aluminium foil
+Agarbatti             | 30   | packet | Household     | | 🪔 | Incense
+Camphor               | 40   | packet | Household     | | ⚪ | Camphor
+</script>
+
+<meta name="theme-color" content="#14532d">
+<style>
+:root{--bg:#f3f6f1;--card:#fff;--ink:#16241b;--mute:#66756b;--line:#dfe6dc;--g:#14532d;--g2:#e3f1e6;--y:#f5b800;--r:#c2410c;--r2:#fdeadf;--rad:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+header{background:var(--g);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 14px;position:sticky;top:0;z-index:5}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
+h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:22px 0 10px}
+nav{display:flex;gap:6px}
+nav button{background:transparent;color:#cfe5d5;border:0;padding:10px 16px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:#fff;color:var(--g)}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.bar input{flex:1 1 220px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;white-space:nowrap;font-weight:600;color:var(--mute)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.item{background:var(--card);border:2px solid transparent;border-radius:var(--rad);padding:14px 12px 12px;text-align:center;position:relative;cursor:pointer;user-select:none;box-shadow:0 1px 0 var(--line)}
+.item:active{transform:scale(.98)}
+.item.in{border-color:var(--g);background:var(--g2)}
+.pic{position:relative;height:124px;border-radius:12px;background:var(--g2);overflow:hidden;display:grid;place-items:center;margin-top:20px}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.em{font-size:52px;line-height:1}.nm{margin-top:8px}.edit,.badge{z-index:2}
+.nm{font-weight:700}
+.pr{color:var(--mute);font-size:.92rem}
+.edit{position:absolute;top:8px;right:8px;border:0;background:var(--y);color:#3a2d00;border-radius:10px;padding:5px 9px;font-weight:700;font-size:.8rem}
+.badge{position:absolute;top:8px;left:8px;background:var(--g);color:#fff;border-radius:10px;padding:3px 10px;font-weight:700;font-size:.9rem}
+.step{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.step button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--g);background:#fff;color:var(--g);font-size:1.3rem;font-weight:700}
+.step input{width:76px;text-align:center;padding:9px 4px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.dock .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:0}
+.tot{flex:1 1 140px}
+.tot b{font-size:1.6rem;display:block;line-height:1.1}
+.tot span{color:var(--mute);font-size:.9rem}
+.btn{background:var(--g);color:#fff;border:0;border-radius:14px;padding:14px 24px;font-weight:700}
+.btn.sec{background:var(--g2);color:var(--g)}
+.btn.warn{background:var(--r2);color:var(--r)}
+.btn:disabled{opacity:.4}
+.panel{background:var(--card);border-radius:var(--rad);padding:18px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kpi{background:var(--card);border-radius:var(--rad);padding:18px}
+.kpi small{color:var(--mute)}
+.kpi b{display:block;font-size:2rem;letter-spacing:-.02em;margin:2px 0}
+.up{color:var(--r);font-weight:700}.down{color:var(--g);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.days{display:flex;align-items:flex-end;gap:3px;height:170px;margin-top:8px}
+.days div{flex:1;background:var(--g);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}
+.days div.z{background:var(--line)}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:.8rem;margin-top:4px}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0}
+.row .l{width:112px;font-weight:600;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t{flex:1;display:flex;flex-direction:column;gap:3px}
+.row .t i{display:block;height:9px;border-radius:5px;background:var(--g)}
+.row .t i.p{background:#b9c9bd}
+.row .v{width:84px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.leg{color:var(--mute);font-size:.85rem;display:flex;gap:14px;margin-bottom:4px}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.bill{background:var(--card);border-radius:var(--rad);padding:14px 18px;margin-bottom:10px}
+.bill summary{display:flex;justify-content:space-between;gap:10px;font-weight:700;cursor:pointer}
+.bill table{width:100%;border-collapse:collapse;margin-top:10px}
+.bill td{padding:6px 0;border-top:1px solid var(--line)}
+.bill td:last-child{text-align:right}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+dialog{border:0;border-radius:22px;padding:22px;width:min(440px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,25,15,.5)}
+dialog label{display:block;font-weight:600;margin:12px 0 4px}
+dialog input,dialog select{width:100%}
+.acts{display:flex;gap:10px;margin-top:18px;justify-content:flex-end}
+.hint{color:var(--mute);font-size:.88rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;z-index:9;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:560px){h1{font-size:1.1rem}nav button{padding:9px 10px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.pic{height:100px}}
+.crow{display:flex;align-items:center;gap:8px;margin:8px 0}.crow input{flex:1;width:auto}.cb{padding:10px 14px}.acts{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🧺 Grocery Account</h1>
+<nav id="nav"><button data-t="shop" class="on">Shop</button><button data-t="bills">Bills</button><button data-t="dash">Insights</button></nav></div></header>
+
+<main class="wrap">
+<section id="shop">
+  <div class="bar"><input id="q" type="search" placeholder="Search items"><button class="btn" id="editList">✎ Edit prices</button><button class="btn sec" id="refresh" aria-label="Refresh prices">↻</button></div>
+  <div class="chips" id="chips"></div>
+  <p class="hint" id="upd" style="margin:0 0 10px"></p><div class="grid" id="grid"></div>
+</section>
+<section id="bills" hidden><h2>Saved bills</h2><div id="billList"></div></section>
+<section id="dash" hidden></section>
+</main>
+
+<div class="dock" id="dock"><div class="wrap">
+  <div class="tot"><b id="cTotal">₹0</b><span id="cCount">Nothing added</span></div>
+  <input type="date" id="bDate" aria-label="Bill date">
+  <button class="btn warn" id="clear">Clear</button>
+  <button class="btn" id="save" disabled>Save bill</button>
+</div></div>
+
+<script>
+const GITHUB_EDIT="https://github.com/faisalrasheedtest3-lgtm/tests/edit/main/Account/index.html"; // the ✎ Edit prices button opens this file in GitHub
+const KEY="grocery-account-local-v4",API="https://en.wikipedia.org/api/rest_v1/page/summary/";
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+// Items and prices are read from the PRICE LIST at the top of this file. Bills, cart and price history stay on each device.
+let S={bills:[],cart:{},wiki:{},log:[],last:{},items:[],cats:[],bad:0};
+try{const l=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("grocery-account-local-v3")||localStorage.getItem("grocery-account-local-v2"));
+  if(l)["bills","cart","wiki","log","last"].forEach(k=>S[k]=l[k]||S[k])}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({bills:S.bills,cart:S.cart,wiki:S.wiki,log:S.log,last:S.last}))}catch(e){}}
+function parseList(){const el=document.getElementById("priceList"),items=[],cats=[],seen=new Set();let bad=0;
+  (el?el.textContent:"").split("\n").forEach(line=>{line=line.trim();if(!line||line[0]==="#")return;
+    const f=line.split("|").map(x=>x.trim()),name=f[0],p=parseFloat((f[1]||"").replace(/[^\d.]/g,""));
+    if(!name||!(p>=0)){bad++;return}
+    let b=name.toLowerCase().replace(/[^a-z0-9]+/g,"")||"item",id=b,k=2;while(seen.has(id))id=b+k++;seen.add(id);
+    const cat=f[3]||"Other";if(!cats.includes(cat))cats.push(cat);
+    items.push({id,name,emoji:f[5]||"🛒",cat,unit:f[2]||"piece",price:p,photo:f[4]||"",wp:f[6]||name})});
+  return{items,categories:cats,bad}}
+function track(){const t=today();S.items.forEach(i=>{if(S.last[i.id]!==i.price){const e=S.log.find(x=>x.id===i.id&&x.date===t);if(e)e.price=i.price;else S.log.push({id:i.id,date:t,price:i.price});S.last[i.id]=i.price}})}
+function applyData(){const c=parseList();S.items=c.items;S.cats=c.categories;S.bad=c.bad;track();
+  for(const k of Object.keys(S.cart))if(!S.items.some(i=>i.id===k))delete S.cart[k]}
+applyData();persist();
+function imgSrc(i){return i.photo||S.wiki[i.wp]||""}
+let Q=[],run=0,rt;
+function loadImgs(){S.items.forEach(i=>{if(i.wp&&!i.photo&&S.wiki[i.wp]===undefined&&!Q.includes(i.wp))Q.push(i.wp)});pump()}
+function pump(){while(run<6&&Q.length){const t=Q.shift();run++;
+  fetch(API+encodeURIComponent(t)).then(r=>r.ok?r.json():null).then(j=>{S.wiki[t]=(j&&j.thumbnail&&j.thumbnail.source)||""}).catch(()=>{})
+  .finally(()=>{run--;persist();clearTimeout(rt);rt=setTimeout(renderGrid,300);pump()})}}
+function pinfo(id){const l=S.log.filter(x=>x.id===id).sort((a,b)=>a.date.localeCompare(b.date)),n=l.length;if(!n)return"";
+  const z=l[n-1],d=new Date(z.date+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  if(n<2)return`<div class="hint">set ${d}</div>`;const p=l[n-2].price,u=z.price>p;
+  return`<div class="hint"><span class="${u?"up":"down"}">${u?"▲":"▼"} was ${inr(p)}</span> · ${d}</div>`}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Math.round(n*100)/100;
+const inr0=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+let cat="All",tab="shop",pick="";
+
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+
+/* ---------- Shop ---------- */
+function renderChips(){if(cat!=="All"&&!S.cats.includes(cat))cat="All";const cs=["All",...S.cats.filter(c=>S.items.some(i=>i.cat===c))];
+  $("chips").innerHTML=cs.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function renderGrid(){const q=$("q").value.trim().toLowerCase();
+  const list=S.items.filter(i=>(cat==="All"||i.cat===cat)&&i.name.toLowerCase().includes(q));
+  $("grid").innerHTML=list.length?list.map(i=>{const n=S.cart[i.id]||0;
+    return `<div class="item ${n?"in":""}" data-id="${i.id}">
+    ${n?`<span class="badge">${n} ${i.unit==="kg"||i.unit==="litre"?i.unit:""}</span>`:""}
+    <div class="pic">${imgSrc(i)?`<img src="${esc(imgSrc(i))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="em">${esc(i.emoji)}</span></div><div class="nm">${esc(i.name)}</div>
+    <div class="pr">${inr(i.price)} / ${i.unit}</div>${pinfo(i.id)}
+    ${n?`<div class="step"><button data-m="${i.id}" aria-label="Less">−</button><input type="number" inputmode="decimal" step="0.25" min="0" value="${n}" data-q="${i.id}" aria-label="Quantity"><button data-p="${i.id}" aria-label="More">+</button></div>`:""}
+  </div>`}).join(""):`<div class="empty">${S.items.length?"No items found.":"Prices not loaded yet. Check your internet and tap ↻ Prices."}</div>`;
+  renderDock()}
+function stepOf(i){return(i.unit==="kg"||i.unit==="litre")?0.5:1}
+function setQty(id,v){v=Math.max(0,Math.round(v*100)/100);if(v)S.cart[id]=v;else delete S.cart[id];persist();renderGrid()}
+function cartTotal(){return S.items.reduce((a,i)=>a+(S.cart[i.id]||0)*i.price,0)}
+function renderDock(){const n=Object.keys(S.cart).length;$("cTotal").textContent=inr(cartTotal());
+  $("cCount").textContent=n?`${n} item${n>1?"s":""} in this bill`:"Tap an item to add it";$("save").disabled=!n;$("dock").hidden=tab!=="shop"}
+$("grid").addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.m){const i=S.items.find(x=>x.id===t.dataset.m);setQty(i.id,(S.cart[i.id]||0)-stepOf(i));return}
+  if(t.dataset.p){const i=S.items.find(x=>x.id===t.dataset.p);setQty(i.id,(S.cart[i.id]||0)+stepOf(i));return}
+  if(t.dataset.q)return;
+  const c=t.closest(".item");if(c){const i=S.items.find(x=>x.id===c.dataset.id);setQty(i.id,(S.cart[i.id]||0)+stepOf(i))}});
+$("grid").addEventListener("change",e=>{if(e.target.dataset.q)setQty(e.target.dataset.q,parseFloat(e.target.value)||0)});
+$("chips").addEventListener("click",e=>{if(e.target.dataset.c){cat=e.target.dataset.c;renderChips();renderGrid()}});
+$("q").addEventListener("input",renderGrid);
+$("clear").onclick=()=>{if(Object.keys(S.cart).length){S.cart={};persist();renderGrid()}};
+$("bDate").value=today();
+$("save").onclick=()=>{const lines=S.items.filter(i=>S.cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,cat:i.cat,unit:i.unit,price:i.price,qty:S.cart[i.id]}));
+  if(!lines.length)return;S.bills.push({id:"b"+Date.now(),date:$("bDate").value||today(),total:cartTotal(),lines});S.cart={};persist();renderGrid();toast("Bill saved")};
+
+/* ---------- Edit prices (opens this file on GitHub) ---------- */
+function editUrl(){if(GITHUB_EDIT)return GITHUB_EDIT;const m=location.hostname.match(/^(.+)\.github\.io$/);if(!m)return"";
+  const seg=location.pathname.split("/").filter(x=>x&&!x.includes(".")),repo=seg.shift()||m[1]+".github.io";
+  return"https://github.com/"+m[1]+"/"+repo+"/edit/main/"+(seg.length?seg.join("/")+"/":"")+"index.html"}
+$("editList").onclick=()=>{const u=editUrl();
+  if(!u){toast("On github.com open your repo → index.html → pencil icon");return}
+  window.open(u,"_blank")};
+
+/* ---------- Bills ---------- */
+function renderBills(){const bs=[...S.bills].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  $("billList").innerHTML=bs.length?bs.map(b=>`<details class="bill"><summary><span>${new Date(b.date+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</span><span>${inr(b.total)}</span></summary>
+  <table>${b.lines.map(l=>`<tr><td>${esc(l.emoji)} ${esc(l.name)}</td><td>${l.qty} ${l.unit} × ${inr(l.price)}</td><td>${inr(l.qty*l.price)}</td></tr>`).join("")}</table>
+  <div class="acts"><button class="btn warn" data-del="${b.id}">Delete bill</button></div></details>`).join(""):`<div class="empty">No bills yet. Add items in Shop and tap “Save bill”.</div>`}
+$("billList").addEventListener("click",e=>{const id=e.target.dataset.del;if(!id)return;
+  if(e.target.dataset.sure){S.bills=S.bills.filter(b=>b.id!==id);persist();renderBills();return}
+  e.target.dataset.sure=1;e.target.textContent="Tap again to delete"});
+
+/* ---------- Insights ---------- */
+function mk(d){return d.slice(0,7)}
+function prevMonth(m){let[y,mo]=m.split("-").map(Number);mo--;if(!mo){mo=12;y--}return y+"-"+String(mo).padStart(2,"0")}
+function sumBy(bills,f){const o={};bills.forEach(b=>b.lines.forEach(l=>{const k=f(l,b);o[k]=(o[k]||0)+l.qty*l.price}));return o}
+function bars(rows,cur,prev){const mx=Math.max(1,...rows.map(r=>Math.max(cur[r]||0,prev?prev[r]||0:0)));
+  return rows.map(r=>`<div class="row"><span class="l">${esc(r)}</span><span class="t"><i style="width:${(cur[r]||0)/mx*100}%"></i>${prev?`<i class="p" style="width:${(prev[r]||0)/mx*100}%"></i>`:""}</span><span class="v">${inr0(cur[r]||0)}</span></div>`).join("")}
+function spark(pts){if(pts.length<2)return`<p class="hint">Change this item’s price at least once to see a trend.</p>`;
+  const W=600,H=140,p=14,ys=pts.map(x=>x.price),mn=Math.min(...ys),mx=Math.max(...ys),rg=(mx-mn)||1;
+  const xy=pts.map((x,i)=>[p+i*(W-2*p)/(pts.length-1),H-p-(x.price-mn)/rg*(H-2*p)]);
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Price trend"><polyline fill="none" stroke="#14532d" stroke-width="3" stroke-linejoin="round" points="${xy.map(a=>a.join(",")).join(" ")}"/>${xy.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4.5" fill="#f5b800" stroke="#14532d" stroke-width="2"/>`).join("")}</svg>
+  <div class="axis"><span>${pts[0].date} · ${inr(pts[0].price)}</span><span>low ${inr(mn)} · high ${inr(mx)}</span><span>${pts[pts.length-1].date} · ${inr(pts[pts.length-1].price)}</span></div>`}
+function delta(a,b){if(!b)return a?`<span class="hint">no data last month</span>`:"";const d=(a-b)/b*100;return`<span class="${d>0?"up":"down"}">${d>0?"▲":"▼"} ${Math.abs(d).toFixed(0)}% vs last month</span>`}
+function renderDash(){
+  const m=mk(today()),pm=prevMonth(m),cur=S.bills.filter(b=>mk(b.date)===m),prv=S.bills.filter(b=>mk(b.date)===pm);
+  const tc=cur.reduce((a,b)=>a+b.total,0),tp=prv.reduce((a,b)=>a+b.total,0);
+  const [y,mo]=m.split("-").map(Number),dim=new Date(y,mo,0).getDate(),dd=Array(dim).fill(0);
+  cur.forEach(b=>dd[+b.date.slice(8)-1]+=b.total);const dmx=Math.max(1,...dd),dn=new Date().getDate();
+  const cc=sumBy(cur,l=>l.cat),pc=sumBy(prv,l=>l.cat),cr=[...new Set([...Object.keys(cc),...Object.keys(pc)])].sort((a,b)=>(cc[b]||0)-(cc[a]||0));
+  const it=sumBy(S.bills.filter(b=>mk(b.date)===m),l=>l.emoji+" "+l.name),top=Object.keys(it).sort((a,b)=>it[b]-it[a]).slice(0,8);
+  const itp=sumBy(prv,l=>l.emoji+" "+l.name);
+  const ch=S.items.map(i=>{const l=S.log.filter(x=>x.id===i.id).sort((a,b)=>a.date.localeCompare(b.date));return l.length>1?{i,f:l[0].price,t:l[l.length-1].price}:null}).filter(Boolean).map(x=>({...x,p:(x.t-x.f)/x.f*100})).sort((a,b)=>Math.abs(b.p)-Math.abs(a.p)).slice(0,8);
+  if(!pick||!S.items.some(i=>i.id===pick))pick=(S.items[0]||{}).id;
+  const pl=S.log.filter(x=>x.id===pick).sort((a,b)=>a.date.localeCompare(b.date));
+  const allDays=new Set(S.bills.map(b=>b.date)).size;
+  $("dash").innerHTML=`<h2>${new Date(y,mo-1).toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</h2>
+  <div class="kpis">
+   <div class="kpi"><small>Spent this month</small><b>${inr0(tc)}</b>${delta(tc,tp)}</div>
+   <div class="kpi"><small>Last month</small><b>${inr0(tp)}</b><span class="hint">${prv.length} bills</span></div>
+   <div class="kpi"><small>Bills this month</small><b>${cur.length}</b><span class="hint">avg ${inr0(cur.length?tc/cur.length:0)} per bill</span></div>
+   <div class="kpi"><small>Daily average</small><b>${inr0(tc/Math.max(1,dn))}</b><span class="hint">projected ${inr0(tc/Math.max(1,dn)*dim)} for month</span></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><b>Spend per day</b><div class="days">${dd.map((v,i)=>`<div class="${v?"":"z"}" style="height:${v/dmx*100}%" title="${i+1}: ${inr0(v)}"></div>`).join("")}</div><div class="axis"><span>1</span><span>${Math.ceil(dim/2)}</span><span>${dim}</span></div></div>
+  <div class="two">
+   <div class="panel"><b>Category: this month vs last</b><div class="leg"><span><b style="background:#14532d"></b>This month</span><span><b style="background:#b9c9bd"></b>Last month</span></div>${cr.length?bars(cr,cc,pc):`<p class="hint">No data yet.</p>`}</div>
+   <div class="panel"><b>Top items this month</b><div class="leg"><span><b style="background:#14532d"></b>This month</span><span><b style="background:#b9c9bd"></b>Last month</span></div>${top.length?bars(top,it,itp):`<p class="hint">No data yet.</p>`}</div>
+  </div>
+  <div class="two">
+   <div class="panel"><b>Price trend</b><div style="margin:8px 0"><select id="pickItem" style="width:100%">${S.items.map(i=>`<option value="${i.id}" ${i.id===pick?"selected":""}>${esc(i.emoji+" "+i.name)}</option>`).join("")}</select></div>${spark(pl)}</div>
+   <div class="panel"><b>Biggest price changes</b>${ch.length?ch.map(x=>`<div class="row"><span class="l" style="width:130px">${esc(x.i.emoji+" "+x.i.name)}</span><span class="t hint">${inr(x.f)} → ${inr(x.t)}</span><span class="v ${x.p>0?"up":"down"}">${x.p>0?"▲":"▼"} ${Math.abs(x.p).toFixed(0)}%</span></div>`).join(""):`<p class="hint">When you change a price in the list, it shows up here.</p>`}</div>
+  </div>
+  <div class="panel"><b>All time</b><p class="hint" style="margin:6px 0 12px">${S.bills.length} bills over ${allDays} days · ${inr0(S.bills.reduce((a,b)=>a+b.total,0))} total</p>
+   <div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sec" id="exp">Download my bills</button><button class="btn sec" id="imp">Restore my bills</button><input type="file" id="file" accept=".json" hidden></div></div>`;
+  $("pickItem").onchange=e=>{pick=e.target.value;renderDash()};
+  $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({bills:S.bills})],{type:"application/json"}));a.download="grocery-account-"+today()+".json";a.click()};
+  $("imp").onclick=()=>$("file").click();
+  $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const r=JSON.parse(t);if(!r.bills)throw 0;S.bills=r.bills;persist();renderAll();toast("Backup restored")}catch(x){toast("Not a valid backup file")}})};
+}
+
+/* ---------- Tabs ---------- */
+function show(t){tab=t;["shop","bills","dash"].forEach(k=>$(k).hidden=k!==t);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  if(t==="bills")renderBills();if(t==="dash")renderDash();renderDock();scrollTo(0,0)}
+$("nav").addEventListener("click",e=>{if(e.target.dataset.t)show(e.target.dataset.t)});
+function renderAll(){renderChips();renderGrid();$("upd").textContent=S.items.length+" items · prices come from the list in this page (tap ✎ Edit prices to change them)";show(tab)}
+$("refresh").onclick=()=>{location.href=location.pathname+"?v="+Date.now()};
+renderAll();loadImgs();
+if(S.bad)toast(S.bad+" line(s) in the price list could not be read. Each line needs: Name | Price | Unit | Category");
+</script>
+</body>
+</html>
