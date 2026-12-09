@@ -212,6 +212,7 @@ dialog input,dialog select{width:100%}
 [hidden]{display:none!important}
 @media(max-width:560px){h1{font-size:1.1rem}nav button{padding:9px 10px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.pic{height:100px}}
 .crow{display:flex;align-items:center;gap:8px;margin:8px 0}.crow input{flex:1;width:auto}.cb{padding:10px 14px}.acts{flex-wrap:wrap}
+.pe{margin-top:6px;font-weight:600;color:var(--ink)}.pin{width:92px;text-align:center;font-weight:700;font-size:1.15rem;padding:9px 6px;border-radius:10px}.item.done .pin{border-color:var(--g);background:var(--g2)}
 </style>
 </head>
 <body>
@@ -228,6 +229,11 @@ dialog input,dialog select{width:100%}
 <section id="dash" hidden></section>
 </main>
 
+<div class="dock" id="ebar" hidden><div class="wrap">
+  <div class="tot"><b style="font-size:1.15rem">Edit mode</b><span id="eNote"></span></div>
+  <button class="btn sec" id="eAdd">+ Item</button><button class="btn" id="eSave">Save now</button><button class="btn sec" id="eDone">Done</button>
+</div></div>
+
 <div class="dock" id="dock"><div class="wrap">
   <div class="tot"><b id="cTotal">₹0</b><span id="cCount">Nothing added</span></div>
   <input type="date" id="bDate" aria-label="Bill date">
@@ -235,17 +241,37 @@ dialog input,dialog select{width:100%}
   <button class="btn" id="save" disabled>Save bill</button>
 </div></div>
 
+<datalist id="units"><option>kg</option><option>piece</option><option>dozen</option><option>litre</option><option>packet</option><option>bunch</option><option>bottle</option><option>refill</option><option>box</option></datalist>
+<datalist id="cats"></datalist>
+<dialog id="dSetup"><h2 style="margin-top:0">Allow editing (one time)</h2>
+  <p class="hint">To save changes into your GitHub page, this phone needs a key once.<br>
+  <b>1.</b> <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=Grocery%20Account" target="_blank" rel="noopener">Tap here to create the key</a>. Sign in if asked. Set “Expiration” to <b>No expiration</b>, scroll down and tap <b>Generate token</b>.<br>
+  <b>2.</b> Copy the long code that starts with <b>ghp_</b>.<br>
+  <b>3.</b> Paste it below and tap Save key.</p>
+  <label for="tkIn">Key</label><input id="tkIn" type="password" autocomplete="off" placeholder="ghp_…">
+  <p class="hint">Keep this key private and use it only on your own phone. It can be deleted any time at github.com/settings/tokens.</p>
+  <div class="acts"><button class="btn warn" id="tkRm">Remove key from this phone</button><button class="btn sec">Cancel</button><button class="btn" id="tkOk">Save key</button></div></dialog>
+<dialog id="dItem"><h2 style="margin-top:0" id="iTitle"></h2>
+  <label for="iName">Name</label><input id="iName">
+  <label for="iPrice">Price (₹)</label><input id="iPrice" type="number" inputmode="decimal" min="0" step="0.5">
+  <label for="iUnit">Unit</label><input id="iUnit" list="units">
+  <label for="iCat">Category</label><input id="iCat" list="cats" placeholder="pick one or type a new one">
+  <label for="iFile">Photo from your phone</label><input id="iFile" type="file" accept="image/*">
+  <label for="iUrl">Or photo link / file name (optional)</label><input id="iUrl" placeholder="https://…">
+  <label for="iEmoji">Emoji (shown if there is no photo)</label><input id="iEmoji" maxlength="4">
+  <div class="acts"><button class="btn warn" id="iDel">Delete</button><button class="btn warn" id="iRm">Remove photo</button><button class="btn sec">Cancel</button><button class="btn" id="iOk">Save</button></div></dialog>
+
 <script>
-const GITHUB_EDIT="https://github.com/faisalrasheedtest3-lgtm/tests/edit/main/Account/index.html"; // the ✎ Edit prices button opens this file in GitHub
+const GH_REPO="faisalrasheedtest3-lgtm/tests",GH_FILE="Account/index.html",TK="grocery-gh-key"; // where the editor saves your changes
 const KEY="grocery-account-local-v4",API="https://en.wikipedia.org/api/rest_v1/page/summary/";
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 // Items and prices are read from the PRICE LIST at the top of this file. Bills, cart and price history stay on each device.
-let S={bills:[],cart:{},wiki:{},log:[],last:{},items:[],cats:[],bad:0};
+let S={bills:[],cart:{},wiki:{},log:[],last:{},items:[],cats:[],bad:0,draft:"",sync:null},editMode=false,editing=null,tmpPhoto=null,UP={},saving=false,errMsg="",saveT;
 try{const l=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("grocery-account-local-v3")||localStorage.getItem("grocery-account-local-v2"));
-  if(l)["bills","cart","wiki","log","last"].forEach(k=>S[k]=l[k]||S[k])}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({bills:S.bills,cart:S.cart,wiki:S.wiki,log:S.log,last:S.last}))}catch(e){}}
-function parseList(){const el=document.getElementById("priceList"),items=[],cats=[],seen=new Set();let bad=0;
-  (el?el.textContent:"").split("\n").forEach(line=>{line=line.trim();if(!line||line[0]==="#")return;
+  if(l)["bills","cart","wiki","log","last","draft","sync"].forEach(k=>S[k]=l[k]||S[k])}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({bills:S.bills,cart:S.cart,wiki:S.wiki,log:S.log,last:S.last,draft:S.draft,sync:S.sync}))}catch(e){}}
+function parseList(text){const items=[],cats=[],seen=new Set();let bad=0;
+  (text||"").split("\n").forEach(line=>{line=line.trim();if(!line||line[0]==="#")return;
     const f=line.split("|").map(x=>x.trim()),name=f[0],p=parseFloat((f[1]||"").replace(/[^\d.]/g,""));
     if(!name||!(p>=0)){bad++;return}
     let b=name.toLowerCase().replace(/[^a-z0-9]+/g,"")||"item",id=b,k=2;while(seen.has(id))id=b+k++;seen.add(id);
@@ -253,10 +279,13 @@ function parseList(){const el=document.getElementById("priceList"),items=[],cats
     items.push({id,name,emoji:f[5]||"🛒",cat,unit:f[2]||"piece",price:p,photo:f[4]||"",wp:f[6]||name})});
   return{items,categories:cats,bad}}
 function track(){const t=today();S.items.forEach(i=>{if(S.last[i.id]!==i.price){const e=S.log.find(x=>x.id===i.id&&x.date===t);if(e)e.price=i.price;else S.log.push({id:i.id,date:t,price:i.price});S.last[i.id]=i.price}})}
-function applyData(){const c=parseList();S.items=c.items;S.cats=c.categories;S.bad=c.bad;track();
+function applyText(t){const c=parseList(t);S.items=c.items;S.cats=c.categories;S.bad=c.bad;track();
   for(const k of Object.keys(S.cart))if(!S.items.some(i=>i.id===k))delete S.cart[k]}
+// what to show: unsaved edits first, then your last save (for 10 minutes while GitHub updates), then the list in this file
+function applyData(){const el=document.getElementById("priceList");
+  applyText(S.draft||(S.sync&&Date.now()-S.sync.at<6e5?S.sync.list:"")||(el?el.textContent:""))}
 applyData();persist();
-function imgSrc(i){return i.photo||S.wiki[i.wp]||""}
+function imgSrc(i){return UP[i.photo]||i.photo||S.wiki[i.wp]||""}
 let Q=[],run=0,rt;
 function loadImgs(){S.items.forEach(i=>{if(i.wp&&!i.photo&&S.wiki[i.wp]===undefined&&!Q.includes(i.wp))Q.push(i.wp)});pump()}
 function pump(){while(run<6&&Q.length){const t=Q.shift();run++;
@@ -279,11 +308,11 @@ function renderChips(){if(cat!=="All"&&!S.cats.includes(cat))cat="All";const cs=
   $("chips").innerHTML=cs.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
 function renderGrid(){const q=$("q").value.trim().toLowerCase();
   const list=S.items.filter(i=>(cat==="All"||i.cat===cat)&&i.name.toLowerCase().includes(q));
-  $("grid").innerHTML=list.length?list.map(i=>{const n=S.cart[i.id]||0;
-    return `<div class="item ${n?"in":""}" data-id="${i.id}">
+  $("grid").innerHTML=list.length?list.map(i=>{const n=editMode?0:(S.cart[i.id]||0);
+    return `<div class="item ${n?"in":""}" data-id="${i.id}">${editMode?'<span class="edit">✎ edit</span>':""}
     ${n?`<span class="badge">${n} ${i.unit==="kg"||i.unit==="litre"?i.unit:""}</span>`:""}
     <div class="pic">${imgSrc(i)?`<img src="${esc(imgSrc(i))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="em">${esc(i.emoji)}</span></div><div class="nm">${esc(i.name)}</div>
-    <div class="pr">${inr(i.price)} / ${i.unit}</div>${pinfo(i.id)}
+    ${editMode?`<div class="pe">₹ <input class="pin" type="number" inputmode="decimal" step="0.5" min="0" value="${i.price}" data-pp="${i.id}" aria-label="Price of ${esc(i.name)}"> / ${i.unit}</div>`:`<div class="pr">${inr(i.price)} / ${i.unit}</div>${pinfo(i.id)}`}
     ${n?`<div class="step"><button data-m="${i.id}" aria-label="Less">−</button><input type="number" inputmode="decimal" step="0.25" min="0" value="${n}" data-q="${i.id}" aria-label="Quantity"><button data-p="${i.id}" aria-label="More">+</button></div>`:""}
   </div>`}).join(""):`<div class="empty">${S.items.length?"No items found.":"Prices not loaded yet. Check your internet and tap ↻ Prices."}</div>`;
   renderDock()}
@@ -291,13 +320,16 @@ function stepOf(i){return(i.unit==="kg"||i.unit==="litre")?0.5:1}
 function setQty(id,v){v=Math.max(0,Math.round(v*100)/100);if(v)S.cart[id]=v;else delete S.cart[id];persist();renderGrid()}
 function cartTotal(){return S.items.reduce((a,i)=>a+(S.cart[i.id]||0)*i.price,0)}
 function renderDock(){const n=Object.keys(S.cart).length;$("cTotal").textContent=inr(cartTotal());
-  $("cCount").textContent=n?`${n} item${n>1?"s":""} in this bill`:"Tap an item to add it";$("save").disabled=!n;$("dock").hidden=tab!=="shop"}
+  $("cCount").textContent=n?`${n} item${n>1?"s":""} in this bill`:"Tap an item to add it";$("save").disabled=!n;$("dock").hidden=tab!=="shop"||editMode;$("ebar").hidden=!(editMode&&tab==="shop");note()}
 $("grid").addEventListener("click",e=>{const t=e.target;
+  if(editMode){if(t.tagName==="INPUT")return;const c=t.closest(".item");if(c)openItem(c.dataset.id);return}
   if(t.dataset.m){const i=S.items.find(x=>x.id===t.dataset.m);setQty(i.id,(S.cart[i.id]||0)-stepOf(i));return}
   if(t.dataset.p){const i=S.items.find(x=>x.id===t.dataset.p);setQty(i.id,(S.cart[i.id]||0)+stepOf(i));return}
   if(t.dataset.q)return;
   const c=t.closest(".item");if(c){const i=S.items.find(x=>x.id===c.dataset.id);setQty(i.id,(S.cart[i.id]||0)+stepOf(i))}});
-$("grid").addEventListener("change",e=>{if(e.target.dataset.q)setQty(e.target.dataset.q,parseFloat(e.target.value)||0)});
+$("grid").addEventListener("change",e=>{const d=e.target.dataset;if(d.q)setQty(d.q,parseFloat(e.target.value)||0);else if(d.pp)setPriceInline(e.target)});
+$("grid").addEventListener("focusin",e=>{if(e.target.dataset.pp)e.target.select()});
+$("grid").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.pp){e.preventDefault();const all=[...document.querySelectorAll(".pin")],k=all.indexOf(e.target);e.target.blur();if(all[k+1])all[k+1].focus()}});
 $("chips").addEventListener("click",e=>{if(e.target.dataset.c){cat=e.target.dataset.c;renderChips();renderGrid()}});
 $("q").addEventListener("input",renderGrid);
 $("clear").onclick=()=>{if(Object.keys(S.cart).length){S.cart={};persist();renderGrid()}};
@@ -306,12 +338,66 @@ $("save").onclick=()=>{const lines=S.items.filter(i=>S.cart[i.id]).map(i=>({id:i
   if(!lines.length)return;S.bills.push({id:"b"+Date.now(),date:$("bDate").value||today(),total:cartTotal(),lines});S.cart={};persist();renderGrid();toast("Bill saved")};
 
 /* ---------- Edit prices (opens this file on GitHub) ---------- */
-function editUrl(){if(GITHUB_EDIT)return GITHUB_EDIT;const m=location.hostname.match(/^(.+)\.github\.io$/);if(!m)return"";
-  const seg=location.pathname.split("/").filter(x=>x&&!x.includes(".")),repo=seg.shift()||m[1]+".github.io";
-  return"https://github.com/"+m[1]+"/"+repo+"/edit/main/"+(seg.length?seg.join("/")+"/":"")+"index.html"}
-$("editList").onclick=()=>{const u=editUrl();
-  if(!u){toast("On github.com open your repo → index.html → pencil icon");return}
-  window.open(u,"_blank")};
+const tok=()=>localStorage.getItem(TK)||"";
+const enc=x=>btoa(unescape(encodeURIComponent(x))),dec=x=>decodeURIComponent(escape(atob(x.replace(/\s/g,""))));
+const cl=x=>String(x).replace(/[|\r\n]+/g," ").trim();
+async function gh(path,method,body){
+  const r=await fetch("https://api.github.com/repos/"+GH_REPO+"/contents/"+path+(method==="GET"?"?t="+Date.now():""),{method,headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(r.status===401?"The key is wrong or expired":(r.status===403||r.status===404)?"This key cannot reach "+GH_FILE+". Check the key and that the file is in that folder":(j.message||"Error "+r.status));
+  return j}
+const TAG='id="priceList">';
+const listFrom=h=>{const a=h.indexOf(TAG),e=h.indexOf("</script>",a);return a<0||e<0?"":h.slice(a+TAG.length,e)};
+function serialize(){const L=["","# =====================  PRICE LIST  =====================","# One item per line:   Name | Price | Unit | Category | Image link | Emoji | Photo word","# Easiest way to change things: open the app and tap  ✎ Edit prices.","# =========================================================",""];
+  S.cats.forEach(c=>{L.push("# ---- "+c+" ----");S.items.filter(i=>i.cat===c).forEach(i=>L.push(i.name.padEnd(22)+"| "+String(i.price).padEnd(5)+"| "+i.unit.padEnd(7)+"| "+c.padEnd(14)+"| "+(i.photo||"")+" | "+i.emoji+" | "+(i.wp||"")));L.push("")});
+  return L.join("\n")}
+function commit(){S.cats=[...new Set(S.items.map(i=>i.cat))];S.draft=serialize();track();
+  for(const k of Object.keys(S.cart))if(!S.items.some(i=>i.id===k))delete S.cart[k];persist();renderAll();autoSave()}
+function openSetup(){$("tkIn").value="";$("dSetup").showModal()}
+$("tkOk").onclick=async()=>{const v=$("tkIn").value.trim();if(!v)return;localStorage.setItem(TK,v);toast("Checking…");
+  try{await gh(GH_FILE,"GET");$("dSetup").close();toast("Connected ✓");$("editList").click()}catch(e){localStorage.removeItem(TK);toast(e.message)}};
+$("tkRm").onclick=()=>{localStorage.removeItem(TK);editMode=false;$("dSetup").close();renderAll();toast("Key removed from this phone")};
+$("editList").onclick=async()=>{if(!tok()){openSetup();return}if(editMode)return;
+  if(!S.draft){try{toast("Loading the latest prices…");const f=await gh(GH_FILE,"GET"),t=listFrom(dec(f.content));if(t)applyText(t)}
+    catch(e){toast("Could not load: "+e.message);return}}
+  editMode=true;renderAll();toast("Type a new price in any box. It saves by itself.");if(S.draft)autoSave()};
+$("eDone").onclick=()=>{editMode=false;renderAll()};
+$("eAdd").onclick=()=>openItem(null);
+async function saveNow(){if(saving||!S.draft||!tok())return;saving=true;errMsg="";note();const snap=S.draft;
+  try{const f=await gh(GH_FILE,"GET");let h=dec(f.content);const a=h.indexOf(TAG),e=h.indexOf("</script>",a);if(a<0||e<0)throw new Error("Price list not found in the file on GitHub");
+    h=h.slice(0,a+TAG.length)+snap+h.slice(e);
+    await gh(GH_FILE,"PUT",{message:"Update prices "+today(),content:enc(h),sha:f.sha});
+    S.sync={list:snap,at:Date.now()};if(S.draft===snap)S.draft="";persist();toast("Saved ✓")}
+  catch(e){errMsg="Not saved: "+e.message+". Tap Save now to try again.";toast("Not saved: "+e.message)}
+  saving=false;note();updLine();if(S.draft&&!errMsg)autoSave()}
+function autoSave(){clearTimeout(saveT);if(editMode&&tok())saveT=setTimeout(saveNow,1500)}
+$("eSave").onclick=()=>{if(!S.draft){toast("Everything is already saved");return}errMsg="";saveNow()};
+function setPriceInline(el){const it=S.items.find(i=>i.id===el.dataset.pp),v=parseFloat(el.value);if(!it)return;
+  if(!(v>=0)){el.value=it.price;toast("Enter a valid price");return}if(v===it.price)return;
+  it.price=v;S.draft=serialize();track();persist();updLine();note();autoSave();el.closest(".item").classList.add("done")}
+/* ---- item window ---- */
+const uid=n=>{let b=n.toLowerCase().replace(/[^a-z0-9]+/g,"")||"item",id=b,k=2;while(S.items.some(i=>i.id===id))id=b+k++;return id};
+function openItem(id){editing=id?S.items.find(i=>i.id===id):null;tmpPhoto=null;const e=editing;
+  $("iTitle").textContent=e?e.emoji+" "+e.name:"New item";
+  $("iName").value=e?e.name:"";$("iPrice").value=e?e.price:"";$("iUnit").value=e?e.unit:"kg";$("iCat").value=e?e.cat:(S.cats.includes(cat)?cat:"");
+  $("iUrl").value=e?e.photo:"";$("iEmoji").value=e?e.emoji:"";$("iFile").value="";
+  $("iDel").hidden=!e;$("iRm").hidden=!e;delete $("iDel").dataset.sure;$("iDel").textContent="Delete";
+  $("cats").innerHTML=S.cats.map(c=>`<option value="${esc(c)}">`).join("");$("dItem").showModal()}
+$("iFile").onchange=ev=>{const f=ev.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);tmpPhoto=c.toDataURL("image/jpeg",.75);toast("Photo ready – tap Save")};im.src=URL.createObjectURL(f)};
+async function uploadPhoto(name){const dir=GH_FILE.replace(/[^/]*$/,""),fn=(name.toLowerCase().replace(/[^a-z0-9]+/g,"")||"photo")+"-"+Date.now().toString(36)+".jpg";
+  await gh(dir+fn,"PUT",{message:"Add photo "+fn,content:tmpPhoto.split(",")[1]});UP[fn]=tmpPhoto;return fn}
+$("iOk").onclick=async()=>{const name=cl($("iName").value),p=parseFloat($("iPrice").value);
+  if(!name||!(p>=0)){toast("Add a name and a price");return}
+  let photo=cl($("iUrl").value);
+  if(tmpPhoto){try{toast("Uploading photo…");photo=await uploadPhoto(name)}catch(e){toast("Photo not uploaded: "+e.message);return}}
+  const f={name,price:p,unit:cl($("iUnit").value)||"piece",cat:cl($("iCat").value)||"Other",emoji:cl($("iEmoji").value)||"🛒",photo};
+  if(editing)Object.assign(editing,f);
+  else{const it={id:uid(name),wp:name,...f};let k=-1;S.items.forEach((x,j)=>{if(x.cat===it.cat)k=j});if(k<0)S.items.push(it);else S.items.splice(k+1,0,it)}
+  $("dItem").close();commit();loadImgs()};
+$("iRm").onclick=()=>{if(editing)editing.photo="";$("dItem").close();commit()};
+$("iDel").onclick=()=>{if(!$("iDel").dataset.sure){$("iDel").dataset.sure=1;$("iDel").textContent="Tap again to delete";return}
+  S.items=S.items.filter(i=>i!==editing);$("dItem").close();commit();toast("Item deleted")};
+document.querySelectorAll("dialog .acts .sec").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 
 /* ---------- Bills ---------- */
 function renderBills(){const bs=[...S.bills].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
@@ -375,7 +461,9 @@ function show(t){tab=t;["shop","bills","dash"].forEach(k=>$(k).hidden=k!==t);
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   if(t==="bills")renderBills();if(t==="dash")renderDash();renderDock();scrollTo(0,0)}
 $("nav").addEventListener("click",e=>{if(e.target.dataset.t)show(e.target.dataset.t)});
-function renderAll(){renderChips();renderGrid();$("upd").textContent=S.items.length+" items · prices come from the list in this page (tap ✎ Edit prices to change them)";show(tab)}
+function updLine(){$("upd").textContent=editMode?"Type the new price in the box and press Enter. Tap a picture to change its photo or name.":S.draft?"⚠ You have unsaved price changes. Tap ✎ Edit prices to save them.":S.items.length+" items · tap ✎ Edit prices to change prices, photos or items"}
+function note(){$("eNote").textContent=saving?"Saving…":S.draft?(errMsg||"Saving in a moment…"):"All saved ✓ Other devices update in 1–2 min"}
+function renderAll(){renderChips();renderGrid();updLine();show(tab)}
 $("refresh").onclick=()=>{location.href=location.pathname+"?v="+Date.now()};
 renderAll();loadImgs();
 if(S.bad)toast(S.bad+" line(s) in the price list could not be read. Each line needs: Name | Price | Unit | Category");
