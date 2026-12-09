@@ -221,7 +221,7 @@ dialog input,dialog select{width:100%}
 
 <main class="wrap">
 <section id="shop">
-  <div class="bar"><input id="q" type="search" placeholder="Search items"><button class="btn" id="editList">✎ Edit prices</button><button class="btn sec" id="refresh" aria-label="Refresh prices">↻</button></div>
+  <div class="bar"><input id="q" type="search" placeholder="Search items"><button class="btn" id="editList">✎ Edit prices</button><button class="btn sec" id="refresh" aria-label="Refresh prices">↻</button><button class="btn sec" id="expCsv">⬇ CSV</button><button class="btn sec" id="impCsv" hidden>⬆ Import CSV</button><input type="file" id="csvFile" accept=".csv,text/csv" hidden></div>
   <div class="chips" id="chips"></div>
   <p class="hint" id="upd" style="margin:0 0 10px"></p><div class="grid" id="grid"></div>
 </section>
@@ -320,7 +320,7 @@ function stepOf(i){return(i.unit==="kg"||i.unit==="litre")?0.5:1}
 function setQty(id,v){v=Math.max(0,Math.round(v*100)/100);if(v)S.cart[id]=v;else delete S.cart[id];persist();renderGrid()}
 function cartTotal(){return S.items.reduce((a,i)=>a+(S.cart[i.id]||0)*i.price,0)}
 function renderDock(){const n=Object.keys(S.cart).length;$("cTotal").textContent=inr(cartTotal());
-  $("cCount").textContent=n?`${n} item${n>1?"s":""} in this bill`:"Tap an item to add it";$("save").disabled=!n;$("dock").hidden=tab!=="shop"||editMode;$("ebar").hidden=!(editMode&&tab==="shop");note()}
+  $("cCount").textContent=n?`${n} item${n>1?"s":""} in this bill`:"Tap an item to add it";$("save").disabled=!n;$("dock").hidden=tab!=="shop"||editMode;$("ebar").hidden=!(editMode&&tab==="shop");note();$("impCsv").hidden=!editMode}
 $("grid").addEventListener("click",e=>{const t=e.target;
   if(editMode){if(t.tagName==="INPUT")return;const c=t.closest(".item");if(c)openItem(c.dataset.id);return}
   if(t.dataset.m){const i=S.items.find(x=>x.id===t.dataset.m);setQty(i.id,(S.cart[i.id]||0)-stepOf(i));return}
@@ -347,7 +347,7 @@ async function gh(path,method,body){
   if(!r.ok)throw new Error(r.status===401?"The key is wrong or expired":(r.status===403||r.status===404)?"This key cannot reach "+GH_FILE+". Check the key and that the file is in that folder":(j.message||"Error "+r.status));
   return j}
 const TAG='id="priceList">';
-const listFrom=h=>{const a=h.indexOf(TAG),e=h.indexOf("</script>",a);return a<0||e<0?"":h.slice(a+TAG.length,e)};
+const listFrom=h=>{const a=h.indexOf(TAG),e=h.indexOf("<\/script>",a);return a<0||e<0?"":h.slice(a+TAG.length,e)};
 function serialize(){const L=["","# =====================  PRICE LIST  =====================","# One item per line:   Name | Price | Unit | Category | Image link | Emoji | Photo word","# Easiest way to change things: open the app and tap  ✎ Edit prices.","# =========================================================",""];
   S.cats.forEach(c=>{L.push("# ---- "+c+" ----");S.items.filter(i=>i.cat===c).forEach(i=>L.push(i.name.padEnd(22)+"| "+String(i.price).padEnd(5)+"| "+i.unit.padEnd(7)+"| "+c.padEnd(14)+"| "+(i.photo||"")+" | "+i.emoji+" | "+(i.wp||"")));L.push("")});
   return L.join("\n")}
@@ -364,7 +364,7 @@ $("editList").onclick=async()=>{if(!tok()){openSetup();return}if(editMode)return
 $("eDone").onclick=()=>{editMode=false;renderAll()};
 $("eAdd").onclick=()=>openItem(null);
 async function saveNow(){if(saving||!S.draft||!tok())return;saving=true;errMsg="";note();const snap=S.draft;
-  try{const f=await gh(GH_FILE,"GET");let h=dec(f.content);const a=h.indexOf(TAG),e=h.indexOf("</script>",a);if(a<0||e<0)throw new Error("Price list not found in the file on GitHub");
+  try{const f=await gh(GH_FILE,"GET");let h=dec(f.content);const a=h.indexOf(TAG),e=h.indexOf("<\/script>",a);if(a<0||e<0)throw new Error("Price list not found in the file on GitHub");
     h=h.slice(0,a+TAG.length)+snap+h.slice(e);
     await gh(GH_FILE,"PUT",{message:"Update prices "+today(),content:enc(h),sha:f.sha});
     S.sync={list:snap,at:Date.now()};if(S.draft===snap)S.draft="";persist();toast("Saved ✓")}
@@ -375,6 +375,31 @@ $("eSave").onclick=()=>{if(!S.draft){toast("Everything is already saved");return
 function setPriceInline(el){const it=S.items.find(i=>i.id===el.dataset.pp),v=parseFloat(el.value);if(!it)return;
   if(!(v>=0)){el.value=it.price;toast("Enter a valid price");return}if(v===it.price)return;
   it.price=v;S.draft=serialize();track();persist();updLine();note();autoSave();el.closest(".item").classList.add("done")}
+/* ---- CSV export / import ---- */
+function insertItem(it){let k=-1;S.items.forEach((x,j)=>{if(x.cat===it.cat)k=j});if(k<0)S.items.push(it);else S.items.splice(k+1,0,it)}
+const csvCell=v=>{v=String(v==null?"":v);return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function toCSV(){return"\uFEFF"+[["Name","Price","Unit","Category","Image link","Emoji","Photo word"],...S.items.map(i=>[i.name,i.price,i.unit,i.cat,i.photo||"",i.emoji,i.wp||""])].map(r=>r.map(csvCell).join(",")).join("\r\n")+"\r\n"}
+function parseCSV(t){const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){r.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";rows.push(r);r=[]}else f+=c}
+  if(f!==""||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(y=>y.trim()))}
+$("expCsv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([toCSV()],{type:"text/csv;charset=utf-8"}));a.download="prices-"+today()+".csv";a.click();toast("Prices CSV downloaded")};
+$("impCsv").onclick=()=>$("csvFile").click();
+$("csvFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  f.text().then(t=>{try{
+    const rows=parseCSV(t.replace(/^\uFEFF/,"")),h=rows[0].map(x=>x.trim().toLowerCase()),ix=(...n)=>h.findIndex(x=>n.some(k=>x.includes(k)));
+    const c={name:ix("name","item"),price:ix("price"),unit:ix("unit"),cat:ix("categor"),img:ix("image","link"),emoji:ix("emoji"),wp:ix("word","wiki")};
+    if(c.name<0||c.price<0)throw 0;let up=0,add=0,skip=0;
+    rows.slice(1).forEach(r=>{const g=k=>c[k]>=0?cl(r[c[k]]||""):"",name=g("name"),p=parseFloat(g("price").replace(/[^\d.]/g,""));
+      if(!name||!(p>=0)){skip++;return}
+      const it=S.items.find(i=>i.name.toLowerCase()===name.toLowerCase());
+      if(it){it.price=p;if(g("unit"))it.unit=g("unit");if(g("cat"))it.cat=g("cat");if(g("img"))it.photo=g("img");if(g("emoji"))it.emoji=g("emoji");if(g("wp"))it.wp=g("wp");up++}
+      else{insertItem({id:uid(name),name,price:p,unit:g("unit")||"piece",cat:g("cat")||"Other",emoji:g("emoji")||"🛒",photo:g("img"),wp:g("wp")||name});add++}});
+    commit();loadImgs();toast("CSV imported: "+up+" updated, "+add+" added"+(skip?", "+skip+" skipped":""))
+  }catch(x){toast("This does not look like a prices CSV. It needs Name and Price columns.")}})};
+
 /* ---- item window ---- */
 const uid=n=>{let b=n.toLowerCase().replace(/[^a-z0-9]+/g,"")||"item",id=b,k=2;while(S.items.some(i=>i.id===id))id=b+k++;return id};
 function openItem(id){editing=id?S.items.find(i=>i.id===id):null;tmpPhoto=null;const e=editing;
@@ -392,7 +417,7 @@ $("iOk").onclick=async()=>{const name=cl($("iName").value),p=parseFloat($("iPric
   if(tmpPhoto){try{toast("Uploading photo…");photo=await uploadPhoto(name)}catch(e){toast("Photo not uploaded: "+e.message);return}}
   const f={name,price:p,unit:cl($("iUnit").value)||"piece",cat:cl($("iCat").value)||"Other",emoji:cl($("iEmoji").value)||"🛒",photo};
   if(editing)Object.assign(editing,f);
-  else{const it={id:uid(name),wp:name,...f};let k=-1;S.items.forEach((x,j)=>{if(x.cat===it.cat)k=j});if(k<0)S.items.push(it);else S.items.splice(k+1,0,it)}
+  else insertItem({id:uid(name),wp:name,...f})
   $("dItem").close();commit();loadImgs()};
 $("iRm").onclick=()=>{if(editing)editing.photo="";$("dItem").close();commit()};
 $("iDel").onclick=()=>{if(!$("iDel").dataset.sure){$("iDel").dataset.sure=1;$("iDel").textContent="Tap again to delete";return}
@@ -448,7 +473,7 @@ function renderDash(){
    <div class="panel"><b>Price trend</b><div style="margin:8px 0"><select id="pickItem" style="width:100%">${S.items.map(i=>`<option value="${i.id}" ${i.id===pick?"selected":""}>${esc(i.emoji+" "+i.name)}</option>`).join("")}</select></div>${spark(pl)}</div>
    <div class="panel"><b>Biggest price changes</b>${ch.length?ch.map(x=>`<div class="row"><span class="l" style="width:130px">${esc(x.i.emoji+" "+x.i.name)}</span><span class="t hint">${inr(x.f)} → ${inr(x.t)}</span><span class="v ${x.p>0?"up":"down"}">${x.p>0?"▲":"▼"} ${Math.abs(x.p).toFixed(0)}%</span></div>`).join(""):`<p class="hint">When you change a price in the list, it shows up here.</p>`}</div>
   </div>
-  <div class="panel"><b>All time</b><p class="hint" style="margin:6px 0 12px">${S.bills.length} bills over ${allDays} days · ${inr0(S.bills.reduce((a,b)=>a+b.total,0))} total</p>
+  <div class="panel"><b>All time</b><p class="hint" style="margin:6px 0 12px">${S.bills.length} bill${S.bills.length===1?"":"s"} over ${allDays} day${allDays===1?"":"s"} · ${inr0(S.bills.reduce((a,b)=>a+b.total,0))} total</p>
    <div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sec" id="exp">Download my bills</button><button class="btn sec" id="imp">Restore my bills</button><input type="file" id="file" accept=".json" hidden></div></div>`;
   $("pickItem").onchange=e=>{pick=e.target.value;renderDash()};
   $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({bills:S.bills})],{type:"application/json"}));a.download="grocery-account-"+today()+".json";a.click()};
