@@ -213,6 +213,7 @@ dialog input,dialog select{width:100%}
 @media(max-width:560px){h1{font-size:1.1rem}nav button{padding:9px 10px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.pic{height:100px}}
 .crow{display:flex;align-items:center;gap:8px;margin:8px 0}.crow input{flex:1;width:auto}.cb{padding:10px 14px}.acts{flex-wrap:wrap}
 .pe{margin-top:6px;font-weight:600;color:var(--ink)}.pin{width:92px;text-align:center;font-weight:700;font-size:1.15rem;padding:9px 6px;border-radius:10px}.item.done .pin{border-color:var(--g);background:var(--g2)}
+.toast{max-width:92vw;text-align:center;border-radius:20px;line-height:1.3}#tkMsg{color:var(--r);font-weight:600;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -250,6 +251,7 @@ dialog input,dialog select{width:100%}
   <b>3.</b> Paste it below and tap Save key.</p>
   <label for="tkIn">Key</label><input id="tkIn" type="password" autocomplete="off" placeholder="ghp_…">
   <p class="hint">Keep this key private and use it only on your own phone. It can be deleted any time at github.com/settings/tokens.</p>
+  <p class="hint" id="tkMsg"></p>
   <div class="acts"><button class="btn warn" id="tkRm">Remove key from this phone</button><button class="btn sec">Cancel</button><button class="btn" id="tkOk">Save key</button></div></dialog>
 <dialog id="dItem"><h2 style="margin-top:0" id="iTitle"></h2>
   <label for="iName">Name</label><input id="iName">
@@ -301,7 +303,7 @@ const inr=n=>"₹"+Math.round(n*100)/100;
 const inr0=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 let cat="All",tab="shop",pick="";
 
-function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;(document.querySelector("dialog[open]")||document.body).appendChild(t);setTimeout(()=>t.remove(),Math.max(2400,m.length*70))}
 
 /* ---------- Shop ---------- */
 function renderChips(){if(cat!=="All"&&!S.cats.includes(cat))cat="All";const cs=["All",...S.cats.filter(c=>S.items.some(i=>i.cat===c))];
@@ -353,13 +355,26 @@ function serialize(){const L=["","# =====================  PRICE LIST  =========
   return L.join("\n")}
 function commit(){S.cats=[...new Set(S.items.map(i=>i.cat))];S.draft=serialize();track();
   for(const k of Object.keys(S.cart))if(!S.items.some(i=>i.id===k))delete S.cart[k];persist();renderAll();autoSave()}
-function openSetup(){$("tkIn").value="";$("dSetup").showModal()}
-$("tkOk").onclick=async()=>{const v=$("tkIn").value.trim();if(!v)return;localStorage.setItem(TK,v);toast("Checking…");
-  try{await gh(GH_FILE,"GET");$("dSetup").close();toast("Connected ✓");$("editList").click()}catch(e){localStorage.removeItem(TK);toast(e.message)}};
+function openSetup(msg){$("tkIn").value="";$("tkMsg").style.color="var(--r)";$("tkMsg").textContent=msg||"";$("dSetup").showModal()}
+async function checkKey(){const H={Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},U="https://api.github.com/";
+  let r=await fetch(U+"user",{headers:H});
+  if(r.status===401)throw new Error("GitHub does not accept this key. Copy the whole code (it starts with ghp_) and paste it again.");
+  r=await fetch(U+"repos/"+GH_REPO,{headers:H});
+  if(r.status===404)throw new Error("This key cannot see the repository "+GH_REPO+". Create the key while signed in to that GitHub account and tick the public_repo box.");
+  const j=await r.json();
+  if(j.permissions&&!j.permissions.push)throw new Error("This key can read but not change "+GH_REPO+". Create a new key and tick the public_repo box.");
+  r=await fetch(U+"repos/"+GH_REPO+"/contents/"+GH_FILE,{headers:H});
+  if(r.status===404)throw new Error("Key is fine, but the file "+GH_FILE+" is not in "+GH_REPO+". Upload index.html into the Account folder first (Part 1 of the guide).");
+  if(!r.ok)throw new Error("GitHub error "+r.status)}
+$("tkOk").onclick=async()=>{const v=$("tkIn").value.trim(),m=$("tkMsg");
+  if(!v){m.style.color="var(--r)";m.textContent="Paste the key first (the long code that starts with ghp_).";return}
+  localStorage.setItem(TK,v);m.style.color="var(--mute)";m.textContent="Checking the key…";
+  try{await checkKey();m.textContent="";$("dSetup").close();toast("Connected ✓ You can now edit prices");$("editList").click()}
+  catch(e){localStorage.removeItem(TK);m.style.color="var(--r)";m.textContent=e instanceof TypeError?"Could not reach GitHub. Check your internet and try again.":e.message}};
 $("tkRm").onclick=()=>{localStorage.removeItem(TK);editMode=false;$("dSetup").close();renderAll();toast("Key removed from this phone")};
-$("editList").onclick=async()=>{if(!tok()){openSetup();return}if(editMode)return;
+$("editList").onclick=async()=>{if(!tok()){openSetup();return}if(editMode){toast("You are already in edit mode. Type a price in any box.");return}
   if(!S.draft){try{toast("Loading the latest prices…");const f=await gh(GH_FILE,"GET"),t=listFrom(dec(f.content));if(t)applyText(t)}
-    catch(e){toast("Could not load: "+e.message);return}}
+    catch(e){toast("Could not load: "+e.message);if(/key/i.test(e.message))openSetup(e.message);return}}
   editMode=true;renderAll();toast("Type a new price in any box. It saves by itself.");if(S.draft)autoSave()};
 $("eDone").onclick=()=>{editMode=false;renderAll()};
 $("eAdd").onclick=()=>openItem(null);
