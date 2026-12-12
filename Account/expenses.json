@@ -3,5 +3,6 @@
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
 "log":[
- {"id":"emxkd5zdjfudg","t":"2026-12-12T12:30","cat":"Milk","name":"Milk","amount":40,"note":"","m":1797076864855}
+ {"id":"emxkd5zdjfudg","t":"2026-12-12T12:30","cat":"Milk","name":"Milk","amount":40,"note":"","m":1797076864855},
+ {"id":"emxkdaoabvxsi","t":"2026-12-12T17:34","cat":"Salon / Haircut","name":"Salon / Haircut","amount":25,"note":"","m":1797077083763}
 ]}
