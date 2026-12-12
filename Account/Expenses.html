@@ -97,6 +97,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .toast{max-width:92vw;text-align:center;border-radius:20px;line-height:1.3;display:flex;align-items:center}
 #tkMsg{color:var(--r);font-weight:600;margin:10px 0 0}
 .more{width:100%;margin:8px 0}
+.pick{flex-wrap:wrap;overflow:auto;max-height:118px;margin:8px 0 0}.pick .chip{padding:6px 12px;font-size:.9rem}.cr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.cr .th{width:42px;height:42px;border-radius:10px;background:var(--g2);display:grid;place-items:center;overflow:hidden;position:relative;font-size:1.5rem;flex:none}.cr .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cr .nm{flex:1;margin:0;text-align:left}
 </style>
 </head>
 <body>
@@ -104,7 +105,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 <nav id="nav"><button data-t="quick" class="on">Quick</button><button data-t="hist">History</button><button data-t="sum">Summary</button></nav></div></header>
 
 <main class="wrap">
-  <div class="topline"><a class="btn sec" href="index.html">🛒 Groceries</a><button class="btn sec" id="sync"></button></div>
+  <div class="topline"><a class="btn sec" href="index.html">🛒 Groceries</a><button class="btn sec" id="manCats">🗂 Categories</button><button class="btn sec" id="sync"></button></div>
   <div class="hint" id="syncMsg" style="color:var(--r);font-weight:600"></div>
   <div id="chipsBox">
     <div class="chips" id="sorts" style="margin-top:10px"><button class="chip" id="sortU">⭐ Most used</button><button class="chip" id="sortR">🕒 Recent</button></div>
@@ -122,12 +123,24 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 
 <datalist id="catl"></datalist>
 <dialog id="dX"><h2 style="margin-top:0" id="xT"></h2>
-  <label for="xC">Category</label><input id="xC" list="catl" autocomplete="off" placeholder="e.g. Auto, Food, Bus">
+  <label for="xC">Category</label><input id="xC" list="catl" autocomplete="off" placeholder="pick below or type a new one"><div class="chips pick" id="xPre"></div>
   <label for="xN">What / route</label><input id="xN" autocomplete="off" placeholder="e.g. Apartment → College">
   <label for="xA">Amount (₹)</label><input id="xA" type="number" inputmode="decimal" min="0" step="1">
   <label for="xW">When</label><input id="xW" type="datetime-local">
   <label for="xNote">Note (optional)</label><input id="xNote" autocomplete="off">
+  <label for="xF">Picture for this card (optional)</label><input id="xF" type="file" accept="image/*">
+  <input id="xU" placeholder="…or paste a picture link" style="margin-top:8px">
   <div class="acts"><button class="btn warn" id="xDel">Delete</button><button class="btn sec">Cancel</button><button class="btn" id="xOk">Add</button></div></dialog>
+<dialog id="dCats"><h2 style="margin-top:0">Categories</h2>
+  <div class="crow"><input id="newCat" autocomplete="off" placeholder="New category, e.g. Laundry"><button class="btn" id="addCat">Add</button></div>
+  <p class="hint" style="margin:12px 0 4px"><b>Tap to add common daily-life categories</b></p><div class="chips pick" id="preList"></div>
+  <p class="hint" style="margin:14px 0 2px"><b>Your categories</b> (tap ✎ to change the emoji or add a picture)</p><div id="catRows"></div>
+  <div class="acts"><button class="btn sec">Done</button></div></dialog>
+<dialog id="dCat"><h2 style="margin-top:0" id="cT"></h2>
+  <label for="cE">Emoji</label><input id="cE" maxlength="4">
+  <label for="cF">Picture from your phone (optional)</label><input id="cF" type="file" accept="image/*">
+  <label for="cU">Or picture link (optional)</label><input id="cU" placeholder="https://…">
+  <div class="acts"><button class="btn warn" id="cDel">Delete category</button><button class="btn sec">Cancel</button><button class="btn" id="cOk">Save</button></div></dialog>
 <dialog id="dSetup"><h2 style="margin-top:0">Save online (one time)</h2>
   <p class="hint">Your expenses are saved in your GitHub repository so every device shows the same list. If you already gave your key in the grocery app on this phone, you are already connected.<br>
   <b>1.</b> <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=Grocery%20Account" target="_blank" rel="noopener">Tap here to create the key</a>. Sign in if asked. Set “Expiration” to <b>No expiration</b>, scroll down and tap <b>Generate token</b>.<br>
@@ -156,7 +169,7 @@ const CE=[[/auto|rickshaw/,"🛺"],[/cab|taxi|uber|ola|rapido/,"🚕"],[/bus/,"�
 const ce=c=>{c=String(c).toLowerCase();for(const[r,e]of CE)if(r.test(c))return e;return"🏷️"};
 function toast(m,undo){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.appendChild(document.createTextNode(m));
   if(undo){const b=document.createElement("button");b.className="undo";b.textContent="Undo";b.onclick=()=>{undo();t.remove()};t.appendChild(b)}
-  (document.querySelector("dialog[open]")||document.body).appendChild(t);setTimeout(()=>t.remove(),undo?6000:Math.max(2400,m.length*70))}
+  ([...document.querySelectorAll("dialog[open]")].pop()||document.body).appendChild(t);setTimeout(()=>t.remove(),undo?6000:Math.max(2400,m.length*70))}
 
 /* ---------- data (shared through expenses.json in your repository) ---------- */
 const GH=(()=>{const m=location.hostname.match(/^(.+)\.github\.io$/);
@@ -164,13 +177,14 @@ const GH=(()=>{const m=location.hostname.match(/^(.+)\.github\.io$/);
     if(seg.length){const d=seg.slice(1).join("/");return{repo:m[1]+"/"+seg[0],dir:d?d+"/":""}}}
   return{repo:"faisalrasheedtest3-lgtm/tests",dir:"Account/"}})();
 const DATA=GH.dir+"expenses.json",TK="grocery-gh-key",KEY="grocery-expenses-v1",API="https://api.github.com/repos/"+GH.repo+"/contents/";
-let E={log:[],del:[],dirty:false,rev:0,sort:"used"},cat="All",tab="quick",per="month",saving=false,err="",saveT,hl=30,curL=[],xs={mode:"new",id:null};
-try{const l=JSON.parse(localStorage.getItem(KEY));if(l){E.log=l.log||[];E.del=l.del||[];E.dirty=!!l.dirty;E.sort=l.sort||"used"}}catch(e){}
-function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify({log:E.log,del:E.del,dirty:E.dirty,sort:E.sort}))}catch(x){toast("Phone storage is full")}}
+let E={log:[],del:[],cats:{},pics:{},dirty:false,rev:0,sort:"used"},cat="All",tab="quick",per="month",saving=false,err="",saveT,hl=30,curL=[],xs={mode:"new",id:null};
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l){E.log=l.log||[];E.del=l.del||[];E.dirty=!!l.dirty;E.sort=l.sort||"used";E.cats=l.cats||{};E.pics=l.pics||{}}}catch(e){}
+function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify({log:E.log,del:E.del,cats:E.cats,pics:E.pics,dirty:E.dirty,sort:E.sort}))}catch(x){toast("Phone storage is full")}}
 function mergeIn(r){const del=new Set([...E.del,...(r.del||[])]),m=new Map();
   [...(r.log||[]),...E.log].forEach(x=>{if(del.has(x.id))return;const o=m.get(x.id);if(!o||(x.m||0)>=(o.m||0))m.set(x.id,x)});
-  E.log=[...m.values()].sort((a,b)=>a.t.localeCompare(b.t));E.del=[...del]}
-const ser=()=>`{"updated":${JSON.stringify(nowT())},\n"del":${JSON.stringify(E.del)},\n"log":[\n${E.log.map(e=>" "+JSON.stringify(e)).join(",\n")}\n]}\n`;
+  E.log=[...m.values()].sort((a,b)=>a.t.localeCompare(b.t));E.del=[...del];E.cats=mm(r.cats||{},E.cats);E.pics=mm(r.pics||{},E.pics)}
+const mm=(a,b)=>{const o={...a};for(const k in b)if(!o[k]||(b[k].m||0)>=(o[k].m||0))o[k]=b[k];return o};
+const ser=()=>`{"updated":${JSON.stringify(nowT())},\n"del":${JSON.stringify(E.del)},\n"cats":${JSON.stringify(E.cats)},\n"pics":${JSON.stringify(E.pics)},\n"log":[\n${E.log.map(e=>" "+JSON.stringify(e)).join(",\n")}\n]}\n`;
 const tok=()=>localStorage.getItem(TK)||"";
 const enc=x=>btoa(unescape(encodeURIComponent(x))),dec=x=>decodeURIComponent(escape(atob(x.replace(/\s/g,""))));
 const GHH=()=>({Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"});
@@ -196,7 +210,7 @@ async function loadRemote(manual){
     persistLocal();renderAll();if(E.dirty)autoSave();if(manual)toast("Up to date")}
   catch(e){if(manual)toast("Could not load: "+(e.message||"no internet"))}}
 function touch(){E.rev++;E.dirty=true;persistLocal();renderAll();autoSave();setSync()}
-function canonCat(c){c=cl(c);const f=E.log.find(e=>e.cat.toLowerCase()===c.toLowerCase());return f?f.cat:c.charAt(0).toUpperCase()+c.slice(1)}
+function canonCat(c){c=cl(c);const f=catList().find(x=>x.toLowerCase()===c.toLowerCase());return f||c.charAt(0).toUpperCase()+c.slice(1)}
 function addEntry(c,n,a,t,note){const e={id:uid(),t,cat:canonCat(c),name:cl(n)||canonCat(c),amount:Math.round(a*100)/100,note:cl(note||""),m:Date.now()};E.log.push(e);touch();return e}
 function delEntry(id){E.log=E.log.filter(x=>x.id!==id);if(!E.del.includes(id))E.del.push(id);touch()}
 
@@ -204,28 +218,28 @@ function delEntry(id){E.log=E.log.filter(x=>x.id!==id);if(!E.del.includes(id))E.
 function quick(){const m=new Map();
   E.log.forEach(e=>{const k=key(e.cat,e.name);let q=m.get(k);if(!q)m.set(k,q={cat:e.cat,name:e.name,n:0,total:0,last:"",amt:0});q.n++;q.total+=e.amount;if(e.t>=q.last){q.last=e.t;q.amt=e.amount;q.cat=e.cat;q.name=e.name}});
   const by={used:(a,b)=>b.n-a.n||b.last.localeCompare(a.last),recent:(a,b)=>b.last.localeCompare(a.last)};return[...m.values()].sort(by[E.sort])}
-function catList(){const c={};E.log.forEach(e=>{c[e.cat]=(c[e.cat]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b))}
+function catList(){const c={};Object.keys(E.cats).forEach(k=>{if(!E.cats[k].x)c[k]=0});E.log.forEach(e=>{c[e.cat]=(c[e.cat]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b))}
 const sum=a=>a.reduce((s,e)=>s+e.amount,0);
 
 /* ---------- screens ---------- */
 function renderChips(){const cs=catList();if(cat!=="All"&&!cs.includes(cat))cat="All";
-  $("chips").innerHTML=["All",...cs].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${esc(c)}">${c==="All"?"All":esc(ce(c)+" "+c)}</button>`).join("");
+  $("chips").innerHTML=["All",...cs].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${esc(c)}">${c==="All"?"All":esc(cemo(c)+" "+c)}</button>`).join("");
   $("sortU").classList.toggle("on",E.sort==="used");$("sortR").classList.toggle("on",E.sort==="recent");
   $("catl").innerHTML=cs.map(c=>`<option value="${esc(c)}">`).join("")}
 function renderQuick(){curL=quick().filter(q=>cat==="All"||q.cat===cat);
   $("grid").innerHTML=curL.length?curL.map((q,i)=>`<div class="item xq" data-i="${i}"><button class="edit" data-ch="${i}" aria-label="Change amount">✎ change</button>
-    <div class="pic"><span class="em">${ce(q.cat)}</span></div><div class="nm">${esc(q.name)}</div><div class="hint">${esc(q.cat)}</div>
+    <div class="pic">${imgTag(cardImg(q))}<span class="em">${cemo(q.cat)}</span></div><div class="nm">${esc(q.name)}</div><div class="hint">${esc(q.cat)}</div>
     <div class="amt">${inr(q.amt)}</div><div class="hint">used ${q.n}× · ${inr0(q.total)} total</div><div class="hint">${ago(q.last)}</div></div>`).join(""):
-    `<div class="empty" style="grid-column:1/-1">No expenses yet.<br>Tap <b>+ New expense</b>, for example Category <b>Auto</b>, What <b>Apartment → College</b>, Amount <b>40</b>.<br>It becomes a card you can tap next time.</div>`}
+    cat!=="All"?`<div class="empty" style="grid-column:1/-1">Nothing in <b>${esc(cat)}</b> yet. Tap <b>+ New expense</b> to add the first one.</div>`:`<div class="empty" style="grid-column:1/-1">No expenses yet.<br>Tap <b>+ New expense</b>, for example Category <b>Auto</b>, What <b>Apartment → College</b>, Amount <b>40</b>.<br>It becomes a card you can tap next time.</div>`}
 function renderHist(){const L=E.log.filter(e=>cat==="All"||e.cat===cat).sort((a,b)=>b.t.localeCompare(a.t)),days=[...new Set(L.map(e=>e.t.slice(0,10)))];
   $("histList").innerHTML=days.length?days.slice(0,hl).map(d=>{const D=L.filter(e=>e.t.startsWith(d));
-    return`<h3 class="day"><span>${fd(d)}</span><span>${inr(sum(D))}</span></h3>`+D.map(e=>`<div class="entry" data-id="${e.id}"><span class="et">${e.t.slice(11)}</span><span class="en">${ce(e.cat)} ${esc(e.name)}<small>${esc(e.cat)}${e.note?" · "+esc(e.note):""}</small></span><span class="ea">${inr(e.amount)}</span></div>`).join("")}).join("")+(days.length>hl?`<button class="btn sec more" id="hMore">Show older days</button>`:""):`<div class="empty">Nothing here yet.</div>`}
+    return`<h3 class="day"><span>${fd(d)}</span><span>${inr(sum(D))}</span></h3>`+D.map(e=>`<div class="entry" data-id="${e.id}"><span class="et">${e.t.slice(11)}</span><span class="en">${cemo(e.cat)} ${esc(e.name)}<small>${esc(e.cat)}${e.note?" · "+esc(e.note):""}</small></span><span class="ea">${inr(e.amount)}</span></div>`).join("")}).join("")+(days.length>hl?`<button class="btn sec more" id="hMore">Show older days</button>`:""):`<div class="empty">Nothing here yet.</div>`}
 function bars(rows,mxv){return rows.map(r=>`<div class="row"><span class="l" style="width:130px">${esc(r[0])}</span><span class="t"><i style="width:${r[1]/mxv*100}%"></i></span><span class="v" style="width:104px">${inr0(r[1])}<small class="hint"> ${r[2]}×</small></span></div>`).join("")}
 function renderSum(){const t=today(),ym=t.slice(0,7),pd=new Date(t+"T00:00");pd.setDate(1);pd.setMonth(pd.getMonth()-1);const pm=pd.getFullYear()+"-"+pad(pd.getMonth()+1);
   const P={today:e=>e.t.startsWith(t),week:e=>e.t.slice(0,10)>=addDays(t,-6),month:e=>e.t.startsWith(ym),all:()=>true};
   const L=E.log.filter(P[per]),tot=sum(L),first=E.log.length?E.log.reduce((m,e)=>e.t<m?e.t:m,E.log[0].t).slice(0,10):t;
   const days=per==="today"?1:per==="week"?7:per==="month"?+t.slice(8):Math.max(1,dayDiff(first)+1);
-  const bc={},bi={};L.forEach(e=>{const c=bc[e.cat]||(bc[e.cat]=[e.cat,0,0]);c[1]+=e.amount;c[2]++;const k=key(e.cat,e.name),i=bi[k]||(bi[k]=[ce(e.cat)+" "+e.name,0,0]);i[1]+=e.amount;i[2]++});
+  const bc={},bi={};L.forEach(e=>{const c=bc[e.cat]||(bc[e.cat]=[e.cat,0,0]);c[1]+=e.amount;c[2]++;const k=key(e.cat,e.name),i=bi[k]||(bi[k]=[cemo(e.cat)+" "+e.name,0,0]);i[1]+=e.amount;i[2]++});
   const cr=Object.values(bc).sort((a,b)=>b[1]-a[1]),ir=Object.values(bi).sort((a,b)=>b[1]-a[1]).slice(0,8);
   const lastM=sum(E.log.filter(e=>e.t.startsWith(pm))),d14=[...Array(14)].map((_,i)=>{const d=addDays(t,i-13);return[d,sum(E.log.filter(e=>e.t.startsWith(d)))]}),mx14=Math.max(1,...d14.map(x=>x[1]));
   const dl=per==="month"?(lastM?`<span class="${tot>lastM?"up":"down"}">${tot>lastM?"▲":"▼"} ${Math.abs((tot-lastM)/lastM*100).toFixed(0)}% vs last month (${inr0(lastM)})</span>`:`<span class="hint">no data last month</span>`):"";
@@ -235,7 +249,7 @@ function renderSum(){const t=today(),ym=t.slice(0,7),pd=new Date(t+"T00:00");pd.
    <div class="kpi"><small>Total spent</small><b>${inr0(tot)}</b>${dl}</div>
    <div class="kpi"><small>Entries</small><b>${L.length}</b><span class="hint">${L.length?"avg "+inr0(tot/L.length)+" each":"nothing yet"}</span></div>
    <div class="kpi"><small>Per day</small><b>${inr0(tot/days)}</b><span class="hint">over ${days} day${days>1?"s":""}</span></div>
-   <div class="kpi"><small>Biggest category</small><b style="font-size:1.4rem">${cr[0]?esc(ce(cr[0][0])+" "+cr[0][0]):"–"}</b><span class="hint">${cr[0]?inr0(cr[0][1])+" · "+Math.round(cr[0][1]/Math.max(1,tot)*100)+"%":""}</span></div>
+   <div class="kpi"><small>Biggest category</small><b style="font-size:1.4rem">${cr[0]?esc(cemo(cr[0][0])+" "+cr[0][0]):"–"}</b><span class="hint">${cr[0]?inr0(cr[0][1])+" · "+Math.round(cr[0][1]/Math.max(1,tot)*100)+"%":""}</span></div>
   </div>
   <div class="two" style="margin-top:14px">
    <div class="panel"><b>By category</b>${cr.length?bars(cr,Math.max(1,cr[0][1])):`<p class="hint">No data in this period.</p>`}</div>
@@ -261,18 +275,58 @@ $("sum").addEventListener("click",e=>{if(e.target.dataset.p){per=e.target.datase
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="expenses-"+today()+".csv";a.click();toast("CSV downloaded")}});
 $("addNew").onclick=()=>openX("new");
 document.querySelectorAll("dialog .acts .sec").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-function openX(mode,d){xs={mode,id:mode==="edit"?d.id:null};
+const PRESETS=[["Auto","🛺"],["Bus","🚌"],["Metro / Train","🚇"],["Cab","🚕"],["Fuel","⛽"],["Parking","🅿️"],["Food","🍽️"],["Tea & Snacks","☕"],["Groceries","🛒"],["Vegetables & Fruits","🥬"],["Milk","🥛"],["Water can","🚰"],["Gas cylinder","🔥"],["Electricity bill","💡"],["Mobile recharge","📱"],["Internet / WiFi","📶"],["Rent","🏠"],["Medical","🩺"],["Medicine","💊"],["Stationery","✏️"],["Books","📚"],["College fees","🎓"],["Printing / Xerox","🖨️"],["Clothes","👕"],["Laundry","🧺"],["Salon / Haircut","💈"],["Entertainment","🎬"],["Gifts","🎁"],["Donation","🤲"],["Repairs","🔧"],["Courier / Delivery","📦"],["Subscriptions","🔁"],["Pocket money","👛"],["Other","💸"]];
+let UP={},xFile=null,xPic0="",cFile=null,cEdit=null;
+const cemo=c=>(E.cats[c]&&E.cats[c].e)||ce(c),src=u=>UP[u]||u;
+const picOf=(c,n)=>{const p=E.pics["q:"+key(c,n)];return p&&p.u||""};
+const cardImg=q=>picOf(q.cat,q.name)||(E.cats[q.cat]&&E.cats[q.cat].u)||"";
+const imgTag=u=>u?`<img src="${esc(src(u))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+const readPic=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.75))};im.onerror=()=>no(new Error("Could not read that picture"));im.src=URL.createObjectURL(f)});
+async function uploadPic(d,label){if(!tok())throw new Error("To upload a picture, connect GitHub with the cloud button. Or paste a picture link instead.");
+  const fn="expense-pics/"+((label.toLowerCase().replace(/[^a-z0-9]+/g,"")||"pic")+"-"+Date.now().toString(36)+".jpg");
+  await ghPut(GH.dir+fn,{message:"Add picture "+fn,content:d.split(",")[1]});UP[fn]=d;return fn}
+function renderPre(){const cur=cl($("xC").value).toLowerCase();
+  $("xPre").innerHTML=catList().map(c=>`<button type="button" class="chip ${c.toLowerCase()===cur?"on":""}" data-pc="${esc(c)}">${esc(cemo(c)+" "+c)}</button>`).join("")||`<span class="hint">No categories yet. Type one above, or use 🗂 Categories.</span>`}
+$("xPre").addEventListener("click",e=>{const c=e.target.dataset.pc;if(c){$("xC").value=c;renderPre();suggest()}});
+$("xC").addEventListener("input",renderPre);
+$("xF").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{xFile=await readPic(f);toast("Picture ready – tap Add / Save")}catch(x){toast(x.message)}};
+function openX(mode,d){xs={mode,id:mode==="edit"?d.id:null};xFile=null;
   $("xT").textContent=mode==="new"?"New expense":mode==="again"?"Add again":"Edit entry";
-  $("xC").value=mode==="new"?(cat!=="All"?cat:""):d.cat;$("xN").value=d?d.name:"";
-  $("xA").value=mode==="again"?d.amt:mode==="edit"?d.amount:"";$("xW").value=mode==="edit"?d.t:nowT();$("xNote").value=mode==="edit"?d.note||"":"";
+  const c0=mode==="new"?(cat!=="All"?cat:""):d.cat,n0=d?d.name:"";
+  $("xC").value=c0;$("xN").value=n0;$("xA").value=mode==="again"?d.amt:mode==="edit"?d.amount:"";$("xW").value=mode==="edit"?d.t:nowT();$("xNote").value=mode==="edit"?d.note||"":"";
+  xPic0=mode==="new"?"":picOf(c0,n0);$("xU").value=xPic0;$("xF").value="";renderPre();
   $("xDel").hidden=mode!=="edit";delete $("xDel").dataset.sure;$("xDel").textContent="Delete";$("xOk").textContent=mode==="edit"?"Save":"Add";
   $("dX").showModal();setTimeout(()=>$(mode==="new"?(cat!=="All"?"xN":"xC"):"xA").focus(),60)}
 function suggest(){if(xs.mode!=="new"||$("xA").value)return;const q=quick().find(q=>key(q.cat,q.name)===key($("xC").value,$("xN").value));if(q)$("xA").value=q.amt}
 $("xC").addEventListener("change",suggest);$("xN").addEventListener("input",suggest);
-$("xOk").onclick=()=>{const c=cl($("xC").value),a=parseFloat($("xA").value),t=$("xW").value||nowT();
+$("xOk").onclick=async()=>{const c=cl($("xC").value),a=parseFloat($("xA").value),t=$("xW").value||nowT();
   if(!c){toast("Choose or type a category");return}if(!(a>0)){toast("Enter the amount");return}
-  if(xs.mode==="edit"){const e=E.log.find(x=>x.id===xs.id);if(!e)return;Object.assign(e,{cat:canonCat(c),name:cl($("xN").value)||canonCat(c),amount:Math.round(a*100)/100,t,note:cl($("xNote").value),m:Date.now()});$("dX").close();touch();toast("Saved")}
+  const cc=canonCat(c),nm=cl($("xN").value)||cc;let pic=null;
+  if(xFile){try{toast("Uploading picture…");pic=await uploadPic(xFile,nm)}catch(e){toast(e.message);return}}
+  else{const u=cl($("xU").value);if(u!==xPic0)pic=u}
+  if(pic!==null)E.pics["q:"+key(cc,nm)]={u:pic,m:Date.now()};
+  if(xs.mode==="edit"){const e=E.log.find(x=>x.id===xs.id);if(!e)return;Object.assign(e,{cat:cc,name:nm,amount:Math.round(a*100)/100,t,note:cl($("xNote").value),m:Date.now()});$("dX").close();touch();toast("Saved")}
   else{const en=addEntry(c,$("xN").value,a,t,$("xNote").value);$("dX").close();toast("Added "+inr(a),()=>delEntry(en.id))}};
+/* ---- categories (add several, set emoji / picture) ---- */
+function renderCats(){const cs=catList(),have=new Set(cs.map(c=>c.toLowerCase()));
+  $("catRows").innerHTML=cs.map(c=>{const n=E.log.filter(e=>e.cat===c).length;return`<div class="cr"><span class="th">${imgTag((E.cats[c]||{}).u)}<span>${esc(cemo(c))}</span></span><span class="nm">${esc(c)}<small class="hint" style="display:block">${n} entr${n===1?"y":"ies"}</small></span><button class="btn sec cb" data-ec="${esc(c)}" aria-label="Edit ${esc(c)}">✎</button></div>`}).join("")||`<p class="hint">No categories yet. Add one above or tap a suggestion.</p>`;
+  $("preList").innerHTML=PRESETS.filter(p=>!have.has(p[0].toLowerCase())).map(p=>`<button type="button" class="chip" data-pn="${esc(p[0])}" data-pe="${p[1]}">${p[1]} ${esc(p[0])}</button>`).join("")||`<span class="hint">All suggestions are added.</span>`}
+function addCategory(name,emoji){name=cl(name);if(!name)return false;if(catList().some(c=>c.toLowerCase()===name.toLowerCase())){toast("That category already exists");return false}
+  E.cats[name]={e:emoji||ce(name),u:"",m:Date.now()};touch();return true}
+$("manCats").onclick=()=>{renderCats();$("dCats").showModal()};
+$("addCat").onclick=()=>{if(addCategory($("newCat").value))$("newCat").value="";renderCats()};
+$("newCat").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("addCat").click()}});
+$("preList").addEventListener("click",e=>{const n=e.target.dataset.pn;if(n){addCategory(n,e.target.dataset.pe);renderCats()}});
+$("catRows").addEventListener("click",e=>{const c=e.target.dataset.ec;if(c)openCat(c)});
+function openCat(c){cEdit=c;cFile=null;const r=E.cats[c]||{},n=E.log.filter(e=>e.cat===c).length;
+  $("cT").textContent=cemo(c)+" "+c;$("cE").value=r.e||ce(c);$("cU").value=r.u||"";$("cF").value="";
+  $("cDel").hidden=n>0;delete $("cDel").dataset.sure;$("cDel").textContent="Delete category";$("dCat").showModal()}
+$("cF").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{cFile=await readPic(f);toast("Picture ready – tap Save")}catch(x){toast(x.message)}};
+$("cOk").onclick=async()=>{let u=cl($("cU").value);
+  if(cFile){try{toast("Uploading picture…");u=await uploadPic(cFile,cEdit)}catch(e){toast(e.message);return}}
+  E.cats[cEdit]={e:cl($("cE").value)||ce(cEdit),u,m:Date.now()};$("dCat").close();touch();renderCats();toast("Saved")};
+$("cDel").onclick=()=>{if(!$("cDel").dataset.sure){$("cDel").dataset.sure=1;$("cDel").textContent="Tap again to delete";return}
+  E.cats[cEdit]={x:1,m:Date.now()};$("dCat").close();touch();renderCats();toast("Category deleted")};
 $("xDel").onclick=()=>{if(!$("xDel").dataset.sure){$("xDel").dataset.sure=1;$("xDel").textContent="Tap again to delete";return}
   const id=xs.id;$("dX").close();delEntry(id);toast("Deleted")};
 $("dX").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("xOk").click()}});
