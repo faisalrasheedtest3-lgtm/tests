@@ -1,5 +1,5 @@
-{"updated":"2026-12-12T17:29",
-"del":[],
+{"updated":"2026-12-12T17:30",
+"del":["emxkd2m8cznl9"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629}},
 "pics":{},
 "log":[
@@ -10,6 +10,5 @@
  {"id":"emxkcwe0odb1b","t":"2026-12-11T17:23","cat":"Auto","name":"Apartment to Christian College I","amount":15,"note":"","m":1797076794199},
  {"id":"emxkcxnuacpm9","t":"2026-12-12T17:24","cat":"Phone Deposit","name":"Phone Deposit","amount":10,"note":"","m":1797076476658},
  {"id":"emxkd073aecpa","t":"2026-12-12T17:26","cat":"Photo Frame","name":"Photo Frame","amount":400,"note":"","m":1797076594918},
- {"id":"emxkd1zvafqwy","t":"2026-12-12T17:27","cat":"Tea","name":"Tea","amount":64,"note":"","m":1797076678870},
- {"id":"emxkd2m8cznl9","t":"2026-12-12T17:28","cat":"Auto","name":"Apartment to Christian College I","amount":15,"note":"","m":1797076707853}
+ {"id":"emxkd1zvafqwy","t":"2026-12-12T17:27","cat":"Tea","name":"Tea","amount":64,"note":"","m":1797076678870}
 ]}
