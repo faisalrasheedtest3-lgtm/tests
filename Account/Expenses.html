@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expense Tracker</title>
+<meta name="theme-color" content="#1d4e89">
+<style>
+:root{--bg:#f3f6f1;--card:#fff;--ink:#16241b;--mute:#66756b;--line:#dfe6dc;--g:#14532d;--g2:#e3f1e6;--y:#f5b800;--r:#c2410c;--r2:#fdeadf;--rad:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+header{background:var(--g);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 14px;position:sticky;top:0;z-index:5}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
+h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:22px 0 10px}
+nav{display:flex;gap:6px}
+nav button{background:transparent;color:#cfe5d5;border:0;padding:10px 16px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:#fff;color:var(--g)}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.bar input{flex:1 1 220px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;white-space:nowrap;font-weight:600;color:var(--mute)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.item{background:var(--card);border:2px solid transparent;border-radius:var(--rad);padding:14px 12px 12px;text-align:center;position:relative;cursor:pointer;user-select:none;box-shadow:0 1px 0 var(--line)}
+.item:active{transform:scale(.98)}
+.item.in{border-color:var(--g);background:var(--g2)}
+.pic{position:relative;height:124px;border-radius:12px;background:var(--g2);overflow:hidden;display:grid;place-items:center;margin-top:20px}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.em{font-size:52px;line-height:1}.nm{margin-top:8px}.edit,.badge{z-index:2}
+.nm{font-weight:700}
+.pr{color:var(--mute);font-size:.92rem}
+.edit{position:absolute;top:8px;right:8px;border:0;background:var(--y);color:#3a2d00;border-radius:10px;padding:5px 9px;font-weight:700;font-size:.8rem}
+.badge{position:absolute;top:8px;left:8px;background:var(--g);color:#fff;border-radius:10px;padding:3px 10px;font-weight:700;font-size:.9rem}
+.step{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.step button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--g);background:#fff;color:var(--g);font-size:1.3rem;font-weight:700}
+.step input{width:76px;text-align:center;padding:9px 4px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.dock .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:0}
+.tot{flex:1 1 140px}
+.tot b{font-size:1.6rem;display:block;line-height:1.1}
+.tot span{color:var(--mute);font-size:.9rem}
+.btn{background:var(--g);color:#fff;border:0;border-radius:14px;padding:14px 24px;font-weight:700}
+.btn.sec{background:var(--g2);color:var(--g)}
+.btn.warn{background:var(--r2);color:var(--r)}
+.btn:disabled{opacity:.4}
+.panel{background:var(--card);border-radius:var(--rad);padding:18px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kpi{background:var(--card);border-radius:var(--rad);padding:18px}
+.kpi small{color:var(--mute)}
+.kpi b{display:block;font-size:2rem;letter-spacing:-.02em;margin:2px 0}
+.up{color:var(--r);font-weight:700}.down{color:var(--g);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.days{display:flex;align-items:flex-end;gap:3px;height:170px;margin-top:8px}
+.days div{flex:1;background:var(--g);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}
+.days div.z{background:var(--line)}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:.8rem;margin-top:4px}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0}
+.row .l{width:112px;font-weight:600;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t{flex:1;display:flex;flex-direction:column;gap:3px}
+.row .t i{display:block;height:9px;border-radius:5px;background:var(--g)}
+.row .t i.p{background:#b9c9bd}
+.row .v{width:84px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.leg{color:var(--mute);font-size:.85rem;display:flex;gap:14px;margin-bottom:4px}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.bill{background:var(--card);border-radius:var(--rad);padding:14px 18px;margin-bottom:10px}
+.bill summary{display:flex;justify-content:space-between;gap:10px;font-weight:700;cursor:pointer}
+.bill table{width:100%;border-collapse:collapse;margin-top:10px}
+.bill td{padding:6px 0;border-top:1px solid var(--line)}
+.bill td:last-child{text-align:right}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+dialog{border:0;border-radius:22px;padding:22px;width:min(440px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,25,15,.5)}
+dialog label{display:block;font-weight:600;margin:12px 0 4px}
+dialog input,dialog select{width:100%}
+.acts{display:flex;gap:10px;margin-top:18px;justify-content:flex-end}
+.hint{color:var(--mute);font-size:.88rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;z-index:9;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:560px){h1{font-size:1.1rem}nav button{padding:9px 10px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.pic{height:100px}}
+.crow{display:flex;align-items:center;gap:8px;margin:8px 0}.crow input{flex:1;width:auto}.cb{padding:10px 14px}.acts{flex-wrap:wrap}
+.pe{margin-top:6px;font-weight:600;color:var(--ink)}.pin{width:92px;text-align:center;font-weight:700;font-size:1.15rem;padding:9px 6px;border-radius:10px}.item.done .pin{border-color:var(--g);background:var(--g2)}
+.toast{max-width:92vw;text-align:center;border-radius:20px;line-height:1.3}#tkMsg{color:var(--r);font-weight:600;margin:10px 0 0}
+.day{display:flex;justify-content:space-between;gap:10px;margin:20px 4px 8px;font-size:1.02rem}.day small{color:var(--mute);font-weight:500}.xcard .em{font-size:48px}
+:root{--g:#1d4e89;--g2:#e1ecf8}
+.topline{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0 4px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.xq .amt{font-weight:800;font-size:1.3rem;margin:4px 0 2px}.xq .hint{font-size:.85rem}
+.xq .pic{margin-top:22px}
+.entry{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.et{color:var(--mute);font-variant-numeric:tabular-nums;width:46px;flex:none}.en{flex:1;min-width:0}.en small{display:block;color:var(--mute)}.ea{font-weight:700;flex:none}
+.day{display:flex;justify-content:space-between;gap:10px;margin:20px 4px 8px;font-size:1.02rem}
+.undo{margin-left:12px;background:#fff;color:var(--ink);border:0;border-radius:10px;padding:6px 12px;font-weight:700}
+.toast{max-width:92vw;text-align:center;border-radius:20px;line-height:1.3;display:flex;align-items:center}
+#tkMsg{color:var(--r);font-weight:600;margin:10px 0 0}
+.more{width:100%;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🧾 Expense Tracker</h1>
+<nav id="nav"><button data-t="quick" class="on">Quick</button><button data-t="hist">History</button><button data-t="sum">Summary</button></nav></div></header>
+
+<main class="wrap">
+  <div class="topline"><a class="btn sec" href="index.html">🛒 Groceries</a><button class="btn sec" id="sync"></button></div>
+  <div class="hint" id="syncMsg" style="color:var(--r);font-weight:600"></div>
+  <div id="chipsBox">
+    <div class="chips" id="sorts" style="margin-top:10px"><button class="chip" id="sortU">⭐ Most used</button><button class="chip" id="sortR">🕒 Recent</button></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <section id="quick"><div class="grid" id="grid"></div></section>
+  <section id="hist" hidden><div id="histList"></div></section>
+  <section id="sum" hidden></section>
+</main>
+
+<div class="dock"><div class="wrap">
+  <div class="tot"><b id="dToday">₹0</b><span>spent today</span></div>
+  <button class="btn" id="addNew">+ New expense</button>
+</div></div>
+
+<datalist id="catl"></datalist>
+<dialog id="dX"><h2 style="margin-top:0" id="xT"></h2>
+  <label for="xC">Category</label><input id="xC" list="catl" autocomplete="off" placeholder="e.g. Auto, Food, Bus">
+  <label for="xN">What / route</label><input id="xN" autocomplete="off" placeholder="e.g. Apartment → College">
+  <label for="xA">Amount (₹)</label><input id="xA" type="number" inputmode="decimal" min="0" step="1">
+  <label for="xW">When</label><input id="xW" type="datetime-local">
+  <label for="xNote">Note (optional)</label><input id="xNote" autocomplete="off">
+  <div class="acts"><button class="btn warn" id="xDel">Delete</button><button class="btn sec">Cancel</button><button class="btn" id="xOk">Add</button></div></dialog>
+<dialog id="dSetup"><h2 style="margin-top:0">Save online (one time)</h2>
+  <p class="hint">Your expenses are saved in your GitHub repository so every device shows the same list. If you already gave your key in the grocery app on this phone, you are already connected.<br>
+  <b>1.</b> <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=Grocery%20Account" target="_blank" rel="noopener">Tap here to create the key</a>. Sign in if asked. Set “Expiration” to <b>No expiration</b>, scroll down and tap <b>Generate token</b>.<br>
+  <b>2.</b> Copy the long code that starts with <b>ghp_</b>.<br>
+  <b>3.</b> Paste it below and tap Save key.</p>
+  <label for="tkIn">Key</label><input id="tkIn" type="password" autocomplete="off" placeholder="ghp_…">
+  <p class="hint">Keep this key private and use it only on your own phone. It can be deleted any time at github.com/settings/tokens.</p>
+  <p class="hint" id="tkWhere"></p><p class="hint" id="tkMsg"></p>
+  <div class="acts"><button class="btn warn" id="tkRm">Remove key from this phone</button><button class="btn sec">Cancel</button><button class="btn" id="tkOk">Save key</button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+(Math.round(n*100)/100).toLocaleString("en-IN"),inr0=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const pad=n=>String(n).padStart(2,"0");
+const nowT=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())};
+const today=()=>nowT().slice(0,10);
+const uid=()=>"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const key=(c,n)=>(c+"|"+n).toLowerCase().replace(/\s+/g," ").trim();
+const cl=x=>String(x).replace(/[\r\n]+/g," ").trim();
+const dayDiff=d=>Math.round((new Date(today()+"T00:00")-new Date(d+"T00:00"))/864e5);
+const fd=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+function addDays(d,n){const x=new Date(d+"T00:00");x.setDate(x.getDate()+n);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())}
+function ago(t){const n=dayDiff(t.slice(0,10));return n<=0?"today "+t.slice(11):n===1?"yesterday":n<7?n+" days ago":fd(t.slice(0,10))}
+const CE=[[/auto|rickshaw/,"🛺"],[/cab|taxi|uber|ola|rapido/,"🚕"],[/bus/,"🚌"],[/metro|train|rail/,"🚇"],[/fuel|petrol|diesel|bike|scooter/,"⛽"],[/food|lunch|dinner|meal|breakfast|mess|canteen|restaurant/,"🍽️"],[/tea|coffee|snack|juice/,"☕"],[/recharge|mobile|data|phone|wifi|internet/,"📱"],[/medic|pharma|doctor|hospital/,"💊"],[/book|stationer|print|xerox|college|tuition/,"📚"],[/rent|home|apartment/,"🏠"],[/travel|trip|ticket/,"🧳"],[/groc|vegetable|fruit/,"🛒"],[/cloth|shop|dress/,"🛍️"],[/movie|game|fun|entertain/,"🎬"]];
+const ce=c=>{c=String(c).toLowerCase();for(const[r,e]of CE)if(r.test(c))return e;return"🏷️"};
+function toast(m,undo){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.appendChild(document.createTextNode(m));
+  if(undo){const b=document.createElement("button");b.className="undo";b.textContent="Undo";b.onclick=()=>{undo();t.remove()};t.appendChild(b)}
+  (document.querySelector("dialog[open]")||document.body).appendChild(t);setTimeout(()=>t.remove(),undo?6000:Math.max(2400,m.length*70))}
+
+/* ---------- data (shared through expenses.json in your repository) ---------- */
+const GH=(()=>{const m=location.hostname.match(/^(.+)\.github\.io$/);
+  if(m){const seg=decodeURIComponent(location.pathname).split("/").filter(Boolean);if(seg.length&&seg[seg.length-1].includes("."))seg.pop();
+    if(seg.length){const d=seg.slice(1).join("/");return{repo:m[1]+"/"+seg[0],dir:d?d+"/":""}}}
+  return{repo:"faisalrasheedtest3-lgtm/tests",dir:"Account/"}})();
+const DATA=GH.dir+"expenses.json",TK="grocery-gh-key",KEY="grocery-expenses-v1",API="https://api.github.com/repos/"+GH.repo+"/contents/";
+let E={log:[],del:[],dirty:false,rev:0,sort:"used"},cat="All",tab="quick",per="month",saving=false,err="",saveT,hl=30,curL=[],xs={mode:"new",id:null};
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l){E.log=l.log||[];E.del=l.del||[];E.dirty=!!l.dirty;E.sort=l.sort||"used"}}catch(e){}
+function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify({log:E.log,del:E.del,dirty:E.dirty,sort:E.sort}))}catch(x){toast("Phone storage is full")}}
+function mergeIn(r){const del=new Set([...E.del,...(r.del||[])]),m=new Map();
+  [...(r.log||[]),...E.log].forEach(x=>{if(del.has(x.id))return;const o=m.get(x.id);if(!o||(x.m||0)>=(o.m||0))m.set(x.id,x)});
+  E.log=[...m.values()].sort((a,b)=>a.t.localeCompare(b.t));E.del=[...del]}
+const ser=()=>`{"updated":${JSON.stringify(nowT())},\n"del":${JSON.stringify(E.del)},\n"log":[\n${E.log.map(e=>" "+JSON.stringify(e)).join(",\n")}\n]}\n`;
+const tok=()=>localStorage.getItem(TK)||"";
+const enc=x=>btoa(unescape(encodeURIComponent(x))),dec=x=>decodeURIComponent(escape(atob(x.replace(/\s/g,""))));
+const GHH=()=>({Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"});
+const mkErr=(s,j)=>{const e=new Error(s===401?"The key is wrong or expired. Tap the cloud button to enter a new key.":(s===403||s===404)?"This key cannot save to "+GH.repo+". Check the key (public_repo box) and the repository name.":(j&&j.message)||"GitHub error "+s);e.status=s;return e};
+async function ghGet(path){const r=await fetch(API+path+"?t="+Date.now(),{headers:GHH()});if(r.status===404)return null;const j=await r.json().catch(()=>({}));if(!r.ok)throw mkErr(r.status,j);return j}
+async function ghPut(path,body){const r=await fetch(API+path,{method:"PUT",headers:{...GHH(),"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw mkErr(r.status,j);return j}
+function setSync(){const b=$("sync");let t;
+  if(!tok())t="☁ Connect to save online";else if(saving)t="☁ Saving…";else if(err)t="⚠ Not saved – tap to retry";else if(E.dirty)t="☁ Saving soon…";else t="☁ Saved online ✓";
+  b.textContent=t;$("syncMsg").textContent=err}
+async function saveNow(){if(saving||!E.dirty||!tok())return;saving=true;err="";const rev=E.rev;setSync();
+  try{for(let k=0;k<3;k++){const f=await ghGet(DATA);if(f)mergeIn(JSON.parse(dec(f.content)));
+      try{await ghPut(DATA,{message:"Update expenses "+today(),content:enc(ser()),...(f?{sha:f.sha}:{})});break}
+      catch(e){if((e.status===409||e.status===422)&&k<2)continue;throw e}}
+    if(E.rev===rev)E.dirty=false;persistLocal();renderAll();toast("Saved online ✓")}
+  catch(e){err=e instanceof TypeError?"Could not reach GitHub. Check your internet.":e.message}
+  saving=false;setSync();if(E.dirty&&!err)autoSave()}
+function autoSave(){clearTimeout(saveT);if(tok())saveT=setTimeout(saveNow,1200)}
+async function loadRemote(manual){
+  try{let r=null;
+    if(tok()){const f=await ghGet(DATA);r=f?JSON.parse(dec(f.content)):null}
+    else{const x=await fetch("expenses.json?t="+Date.now(),{cache:"no-store"});r=x.ok?await x.json():null}
+    if(r)mergeIn(r);else if(tok()&&E.log.length)E.dirty=true;
+    persistLocal();renderAll();if(E.dirty)autoSave();if(manual)toast("Up to date")}
+  catch(e){if(manual)toast("Could not load: "+(e.message||"no internet"))}}
+function touch(){E.rev++;E.dirty=true;persistLocal();renderAll();autoSave();setSync()}
+function canonCat(c){c=cl(c);const f=E.log.find(e=>e.cat.toLowerCase()===c.toLowerCase());return f?f.cat:c.charAt(0).toUpperCase()+c.slice(1)}
+function addEntry(c,n,a,t,note){const e={id:uid(),t,cat:canonCat(c),name:cl(n)||canonCat(c),amount:Math.round(a*100)/100,note:cl(note||""),m:Date.now()};E.log.push(e);touch();return e}
+function delEntry(id){E.log=E.log.filter(x=>x.id!==id);if(!E.del.includes(id))E.del.push(id);touch()}
+
+/* ---------- derived lists ---------- */
+function quick(){const m=new Map();
+  E.log.forEach(e=>{const k=key(e.cat,e.name);let q=m.get(k);if(!q)m.set(k,q={cat:e.cat,name:e.name,n:0,total:0,last:"",amt:0});q.n++;q.total+=e.amount;if(e.t>=q.last){q.last=e.t;q.amt=e.amount;q.cat=e.cat;q.name=e.name}});
+  const by={used:(a,b)=>b.n-a.n||b.last.localeCompare(a.last),recent:(a,b)=>b.last.localeCompare(a.last)};return[...m.values()].sort(by[E.sort])}
+function catList(){const c={};E.log.forEach(e=>{c[e.cat]=(c[e.cat]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b))}
+const sum=a=>a.reduce((s,e)=>s+e.amount,0);
+
+/* ---------- screens ---------- */
+function renderChips(){const cs=catList();if(cat!=="All"&&!cs.includes(cat))cat="All";
+  $("chips").innerHTML=["All",...cs].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${esc(c)}">${c==="All"?"All":esc(ce(c)+" "+c)}</button>`).join("");
+  $("sortU").classList.toggle("on",E.sort==="used");$("sortR").classList.toggle("on",E.sort==="recent");
+  $("catl").innerHTML=cs.map(c=>`<option value="${esc(c)}">`).join("")}
+function renderQuick(){curL=quick().filter(q=>cat==="All"||q.cat===cat);
+  $("grid").innerHTML=curL.length?curL.map((q,i)=>`<div class="item xq" data-i="${i}"><button class="edit" data-ch="${i}" aria-label="Change amount">✎ change</button>
+    <div class="pic"><span class="em">${ce(q.cat)}</span></div><div class="nm">${esc(q.name)}</div><div class="hint">${esc(q.cat)}</div>
+    <div class="amt">${inr(q.amt)}</div><div class="hint">used ${q.n}× · ${inr0(q.total)} total</div><div class="hint">${ago(q.last)}</div></div>`).join(""):
+    `<div class="empty" style="grid-column:1/-1">No expenses yet.<br>Tap <b>+ New expense</b>, for example Category <b>Auto</b>, What <b>Apartment → College</b>, Amount <b>40</b>.<br>It becomes a card you can tap next time.</div>`}
+function renderHist(){const L=E.log.filter(e=>cat==="All"||e.cat===cat).sort((a,b)=>b.t.localeCompare(a.t)),days=[...new Set(L.map(e=>e.t.slice(0,10)))];
+  $("histList").innerHTML=days.length?days.slice(0,hl).map(d=>{const D=L.filter(e=>e.t.startsWith(d));
+    return`<h3 class="day"><span>${fd(d)}</span><span>${inr(sum(D))}</span></h3>`+D.map(e=>`<div class="entry" data-id="${e.id}"><span class="et">${e.t.slice(11)}</span><span class="en">${ce(e.cat)} ${esc(e.name)}<small>${esc(e.cat)}${e.note?" · "+esc(e.note):""}</small></span><span class="ea">${inr(e.amount)}</span></div>`).join("")}).join("")+(days.length>hl?`<button class="btn sec more" id="hMore">Show older days</button>`:""):`<div class="empty">Nothing here yet.</div>`}
+function bars(rows,mxv){return rows.map(r=>`<div class="row"><span class="l" style="width:130px">${esc(r[0])}</span><span class="t"><i style="width:${r[1]/mxv*100}%"></i></span><span class="v" style="width:104px">${inr0(r[1])}<small class="hint"> ${r[2]}×</small></span></div>`).join("")}
+function renderSum(){const t=today(),ym=t.slice(0,7),pd=new Date(t+"T00:00");pd.setDate(1);pd.setMonth(pd.getMonth()-1);const pm=pd.getFullYear()+"-"+pad(pd.getMonth()+1);
+  const P={today:e=>e.t.startsWith(t),week:e=>e.t.slice(0,10)>=addDays(t,-6),month:e=>e.t.startsWith(ym),all:()=>true};
+  const L=E.log.filter(P[per]),tot=sum(L),first=E.log.length?E.log.reduce((m,e)=>e.t<m?e.t:m,E.log[0].t).slice(0,10):t;
+  const days=per==="today"?1:per==="week"?7:per==="month"?+t.slice(8):Math.max(1,dayDiff(first)+1);
+  const bc={},bi={};L.forEach(e=>{const c=bc[e.cat]||(bc[e.cat]=[e.cat,0,0]);c[1]+=e.amount;c[2]++;const k=key(e.cat,e.name),i=bi[k]||(bi[k]=[ce(e.cat)+" "+e.name,0,0]);i[1]+=e.amount;i[2]++});
+  const cr=Object.values(bc).sort((a,b)=>b[1]-a[1]),ir=Object.values(bi).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const lastM=sum(E.log.filter(e=>e.t.startsWith(pm))),d14=[...Array(14)].map((_,i)=>{const d=addDays(t,i-13);return[d,sum(E.log.filter(e=>e.t.startsWith(d)))]}),mx14=Math.max(1,...d14.map(x=>x[1]));
+  const dl=per==="month"?(lastM?`<span class="${tot>lastM?"up":"down"}">${tot>lastM?"▲":"▼"} ${Math.abs((tot-lastM)/lastM*100).toFixed(0)}% vs last month (${inr0(lastM)})</span>`:`<span class="hint">no data last month</span>`):"";
+  const labs={today:"Today",week:"Last 7 days",month:"This month",all:"All time"};
+  $("sum").innerHTML=`<div class="chips" style="margin-top:12px">${Object.keys(labs).map(k=>`<button class="chip ${k===per?"on":""}" data-p="${k}">${labs[k]}</button>`).join("")}</div>
+  <div class="kpis">
+   <div class="kpi"><small>Total spent</small><b>${inr0(tot)}</b>${dl}</div>
+   <div class="kpi"><small>Entries</small><b>${L.length}</b><span class="hint">${L.length?"avg "+inr0(tot/L.length)+" each":"nothing yet"}</span></div>
+   <div class="kpi"><small>Per day</small><b>${inr0(tot/days)}</b><span class="hint">over ${days} day${days>1?"s":""}</span></div>
+   <div class="kpi"><small>Biggest category</small><b style="font-size:1.4rem">${cr[0]?esc(ce(cr[0][0])+" "+cr[0][0]):"–"}</b><span class="hint">${cr[0]?inr0(cr[0][1])+" · "+Math.round(cr[0][1]/Math.max(1,tot)*100)+"%":""}</span></div>
+  </div>
+  <div class="two" style="margin-top:14px">
+   <div class="panel"><b>By category</b>${cr.length?bars(cr,Math.max(1,cr[0][1])):`<p class="hint">No data in this period.</p>`}</div>
+   <div class="panel"><b>Most expensive routes / items</b>${ir.length?bars(ir,Math.max(1,ir[0][1])):`<p class="hint">No data in this period.</p>`}</div>
+  </div>
+  <div class="panel"><b>Last 14 days</b><div class="days">${d14.map(x=>`<div class="${x[1]?"":"z"}" style="height:${x[1]/mx14*100}%" title="${fd(x[0])}: ${inr0(x[1])}"></div>`).join("")}</div><div class="axis"><span>${fd(d14[0][0])}</span><span>${fd(d14[13][0])}</span></div></div>
+  <div class="panel"><b>All time</b><p class="hint" style="margin:6px 0 12px">${E.log.length} entries · ${inr0(sum(E.log))} total · saved in ${esc(GH.repo)}/${esc(DATA)}</p><button class="btn sec" id="csv">Download CSV</button></div>`}
+function renderAll(){renderChips();$("chipsBox").hidden=tab==="sum";$("sorts").hidden=tab!=="quick";
+  if(tab==="quick")renderQuick();else if(tab==="hist")renderHist();else renderSum();
+  $("dToday").textContent=inr(sum(E.log.filter(e=>e.t.startsWith(today()))));setSync()}
+function show(t){tab=t;["quick","hist","sum"].forEach(k=>$(k).hidden=k!==t);document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));renderAll();scrollTo(0,0)}
+
+/* ---------- events ---------- */
+$("nav").addEventListener("click",e=>{if(e.target.dataset.t)show(e.target.dataset.t)});
+$("chips").addEventListener("click",e=>{if(e.target.dataset.c){cat=e.target.dataset.c;hl=30;renderAll()}});
+$("sortU").onclick=()=>{E.sort="used";persistLocal();renderAll()};$("sortR").onclick=()=>{E.sort="recent";persistLocal();renderAll()};
+$("grid").addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.ch!==undefined){e.stopPropagation();const q=curL[+t.dataset.ch];openX("again",q);return}
+  const c=t.closest(".xq");if(c){const q=curL[+c.dataset.i],en=addEntry(q.cat,q.name,q.amt,nowT(),"");toast("Added "+inr(q.amt)+" · "+q.name,()=>delEntry(en.id))}});
+$("histList").addEventListener("click",e=>{if(e.target.id==="hMore"){hl+=30;renderHist();return}const r=e.target.closest(".entry");if(r)openX("edit",E.log.find(x=>x.id===r.dataset.id))});
+$("sum").addEventListener("click",e=>{if(e.target.dataset.p){per=e.target.dataset.p;renderSum();return}
+  if(e.target.id==="csv"){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=[["Date","Time","Category","Name","Amount","Note"],...[...E.log].sort((a,b)=>a.t.localeCompare(b.t)).map(x=>[x.t.slice(0,10),x.t.slice(11),x.cat,x.name,x.amount,x.note||""])];
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="expenses-"+today()+".csv";a.click();toast("CSV downloaded")}});
+$("addNew").onclick=()=>openX("new");
+document.querySelectorAll("dialog .acts .sec").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+function openX(mode,d){xs={mode,id:mode==="edit"?d.id:null};
+  $("xT").textContent=mode==="new"?"New expense":mode==="again"?"Add again":"Edit entry";
+  $("xC").value=mode==="new"?(cat!=="All"?cat:""):d.cat;$("xN").value=d?d.name:"";
+  $("xA").value=mode==="again"?d.amt:mode==="edit"?d.amount:"";$("xW").value=mode==="edit"?d.t:nowT();$("xNote").value=mode==="edit"?d.note||"":"";
+  $("xDel").hidden=mode!=="edit";delete $("xDel").dataset.sure;$("xDel").textContent="Delete";$("xOk").textContent=mode==="edit"?"Save":"Add";
+  $("dX").showModal();setTimeout(()=>$(mode==="new"?(cat!=="All"?"xN":"xC"):"xA").focus(),60)}
+function suggest(){if(xs.mode!=="new"||$("xA").value)return;const q=quick().find(q=>key(q.cat,q.name)===key($("xC").value,$("xN").value));if(q)$("xA").value=q.amt}
+$("xC").addEventListener("change",suggest);$("xN").addEventListener("input",suggest);
+$("xOk").onclick=()=>{const c=cl($("xC").value),a=parseFloat($("xA").value),t=$("xW").value||nowT();
+  if(!c){toast("Choose or type a category");return}if(!(a>0)){toast("Enter the amount");return}
+  if(xs.mode==="edit"){const e=E.log.find(x=>x.id===xs.id);if(!e)return;Object.assign(e,{cat:canonCat(c),name:cl($("xN").value)||canonCat(c),amount:Math.round(a*100)/100,t,note:cl($("xNote").value),m:Date.now()});$("dX").close();touch();toast("Saved")}
+  else{const en=addEntry(c,$("xN").value,a,t,$("xNote").value);$("dX").close();toast("Added "+inr(a),()=>delEntry(en.id))}};
+$("xDel").onclick=()=>{if(!$("xDel").dataset.sure){$("xDel").dataset.sure=1;$("xDel").textContent="Tap again to delete";return}
+  const id=xs.id;$("dX").close();delEntry(id);toast("Deleted")};
+$("dX").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("xOk").click()}});
+
+/* ---------- connect to GitHub ---------- */
+function openSetup(msg){$("tkWhere").textContent="Expenses will be saved to: "+GH.repo+"/"+DATA;$("tkIn").value="";$("tkMsg").style.color="var(--r)";$("tkMsg").textContent=msg||"";$("dSetup").showModal()}
+async function checkKey(){const H=GHH(),U="https://api.github.com/";let r=await fetch(U+"user",{headers:H});
+  if(r.status===401)throw new Error("GitHub does not accept this key. Copy the whole code (it starts with ghp_) and paste it again.");
+  r=await fetch(U+"repos/"+GH.repo,{headers:H});
+  if(r.status===404)throw new Error("This key cannot see the repository "+GH.repo+". Create the key while signed in to that GitHub account and tick the public_repo box.");
+  const j=await r.json();if(j.permissions&&!j.permissions.push)throw new Error("This key can read but not change "+GH.repo+". Create a new key and tick the public_repo box.")}
+$("tkOk").onclick=async()=>{const v=$("tkIn").value.trim(),m=$("tkMsg");
+  if(!v){m.style.color="var(--r)";m.textContent="Paste the key first (the long code that starts with ghp_).";return}
+  localStorage.setItem(TK,v);m.style.color="var(--mute)";m.textContent="Checking the key…";
+  try{await checkKey();m.textContent="";$("dSetup").close();toast("Connected ✓");if(E.log.length)E.dirty=true;persistLocal();await loadRemote();saveNow()}
+  catch(e){localStorage.removeItem(TK);m.style.color="var(--r)";m.textContent=e instanceof TypeError?"Could not reach GitHub. Check your internet and try again.":e.message}};
+$("tkRm").onclick=()=>{localStorage.removeItem(TK);$("dSetup").close();setSync();toast("Key removed from this phone")};
+$("sync").onclick=()=>{if(!tok()){openSetup();return}if(err||E.dirty){err="";saveNow();return}loadRemote(true)};
+
+renderAll();loadRemote();if(E.dirty&&tok())autoSave();
+</script>
+</body>
+</html>
