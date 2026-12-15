@@ -1,4 +1,4 @@
-{"updated":"2026-12-14T22:57",
+{"updated":"2026-12-15T15:01",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -8,5 +8,6 @@
  {"id":"emxmps2f8juys","t":"2026-12-14T08:59","cat":"Recharge","name":"Mobile Recharge","amount":351,"note":"","m":1797218982980},
  {"id":"emxn8k59pz3w4","t":"2026-12-14T17:45","cat":"Stitching","name":"Stitching","amount":700,"note":"","m":1797250526125},
  {"id":"emxn8knu7187k","t":"2026-12-14T17:45","cat":"Snacks","name":"Frech Fries","amount":60,"note":"","m":1797250550191},
- {"id":"emxnjpb02j09f","t":"2026-12-14T22:56","cat":"Meat","name":"Keema","amount":180,"note":"","m":1797269242610}
+ {"id":"emxnjpb02j09f","t":"2026-12-14T22:56","cat":"Meat","name":"Keema","amount":180,"note":"","m":1797269242610},
+ {"id":"emxoi4p6t3jnh","t":"2026-12-15T15:00","cat":"Auto","name":"Auto","amount":15,"note":"","m":1797327067782}
 ]}
