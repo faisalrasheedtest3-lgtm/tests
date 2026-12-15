@@ -11,5 +11,6 @@
  {"id":"emxnjpb02j09f","t":"2026-12-14T22:56","cat":"Meat","name":"Keema","amount":180,"note":"","m":1797269242610},
  {"id":"emxoi4p6t3jnh","t":"2026-12-15T15:00","cat":"Auto","name":"Auto","amount":15,"note":"","m":1797327067782},
  {"id":"emxoi56zj33sy","t":"2026-12-15T15:01","cat":"Mobile Deposit","name":"Mobile Deposit","amount":10,"note":"","m":1797327090847},
- {"id":"emxorpbtgy6c6","t":"2026-12-15T19:28","cat":"Jar","name":"Jar","amount":180,"note":"","m":1797343146772}
+ {"id":"emxorpbtgy6c6","t":"2026-12-15T19:28","cat":"Jar","name":"Jar","amount":180,"note":"","m":1797343146772},
+ {"id":"emxorpkdg70va","t":"2026-12-15T19:29","cat":"Vegetables","name":"Vegetables","amount":30,"note":"","m":1797343157861}
 ]}
