@@ -1,4 +1,4 @@
-{"updated":"2026-12-15T19:29",
+{"updated":"2026-12-16T21:02",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -14,5 +14,6 @@
  {"id":"emxorpbtgy6c6","t":"2026-12-15T19:28","cat":"Jar","name":"Jar","amount":180,"note":"","m":1797343146772},
  {"id":"emxorpkdg70va","t":"2026-12-15T19:29","cat":"Vegetables","name":"Vegetables","amount":30,"note":"","m":1797343157861},
  {"id":"emxorpvxeud2h","t":"2026-12-15T19:29","cat":"Scrub Bars","name":"Scrub Bars","amount":50,"note":"","m":1797343172834},
- {"id":"emxorq4yamfb4","t":"2026-12-15T19:29","cat":"Chips","name":"Chips","amount":20,"note":"","m":1797343184530}
+ {"id":"emxorq4yamfb4","t":"2026-12-15T19:29","cat":"Chips","name":"Chips","amount":20,"note":"","m":1797343184530},
+ {"id":"emxqah2j8ndh4","t":"2026-12-16T21:02","cat":"Rapido","name":"Rapido","amount":65,"note":"","m":1797435140372}
 ]}
