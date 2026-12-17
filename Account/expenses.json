@@ -26,5 +26,6 @@
  {"id":"emxrttzrl9rfm","t":"2026-12-17T22:51","cat":"Tea","name":"Tea","amount":36,"note":"","m":1797528122194},
  {"id":"emxrtu88ddr5b","t":"2026-12-17T22:52","cat":"Auto","name":"Auto","amount":10,"note":"","m":1797528133165},
  {"id":"emxrtug57vcb8","t":"2026-12-17T22:52","cat":"Milk","name":"Milk","amount":80,"note":"","m":1797528143420},
- {"id":"emxrtusx0ixt9","t":"2026-12-17T22:52","cat":"Car","name":"Car","amount":30,"note":"","m":1797528159972}
+ {"id":"emxrtusx0ixt9","t":"2026-12-17T22:52","cat":"Car","name":"Car","amount":30,"note":"","m":1797528159972},
+ {"id":"emxrtv2enf4lh","t":"2026-12-17T22:52","cat":"Car","name":"Car","amount":10,"note":"","m":1797528172271}
 ]}
