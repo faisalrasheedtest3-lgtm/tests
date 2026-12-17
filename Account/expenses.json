@@ -21,5 +21,6 @@
  {"id":"emxqai6ejwiev","t":"2026-12-16T21:02","cat":"Milk","name":"Milk","amount":80,"note":"","m":1797435192043},
  {"id":"emxqaictz9sl3","t":"2026-12-16T21:03","cat":"Chips","name":"Chips","amount":20,"note":"","m":1797435200375},
  {"id":"emxqajlp5vn28","t":"2026-12-16T21:04","cat":"Brush","name":"Brush","amount":65,"note":"","m":1797435258521},
- {"id":"emxrttknvevmg","t":"2026-12-17T22:51","cat":"Auto","name":"Auto","amount":10,"note":"","m":1797528102620}
+ {"id":"emxrttknvevmg","t":"2026-12-17T22:51","cat":"Auto","name":"Auto","amount":10,"note":"","m":1797528102620},
+ {"id":"emxrttqn0xibu","t":"2026-12-17T22:51","cat":"Pen","name":"Pen","amount":10,"note":"","m":1797528110364}
 ]}
