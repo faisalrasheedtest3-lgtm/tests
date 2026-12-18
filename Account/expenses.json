@@ -1,4 +1,4 @@
-{"updated":"2026-12-18T16:31",
+{"updated":"2026-12-18T16:34",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -33,5 +33,6 @@
  {"id":"emxsnqp6d9tre","t":"2026-12-18T12:49","cat":"Recharge","name":"Recharge","amount":1001,"note":"","m":1797578356982},
  {"id":"emxsvmmazik0k","t":"2026-12-18T16:29","cat":"Football","name":"Football","amount":365,"note":"","m":1797591603563},
  {"id":"emxsvn7darg6f","t":"2026-12-18T16:30","cat":"Doctor","name":"Dr. Ansari","amount":1500,"note":"","m":1797591630863},
- {"id":"emxsvnxl5dgel","t":"2026-12-18T16:30","cat":"Clothes Stitching","name":"Clothes Stitching","amount":800,"note":"","m":1797591664842}
+ {"id":"emxsvnxl5dgel","t":"2026-12-18T16:30","cat":"Clothes Stitching","name":"Clothes Stitching","amount":800,"note":"","m":1797591664842},
+ {"id":"emxsvro5ks1cy","t":"2026-12-18T16:33","cat":"Shoes","name":"Babu","amount":150,"note":"","m":1797591839240}
 ]}
