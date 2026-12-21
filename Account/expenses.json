@@ -49,5 +49,6 @@
  {"id":"emxukzccvu3de","t":"2026-12-19T21:07","cat":"Milk","name":"Milk","amount":80,"note":"","m":1797694653775},
  {"id":"emxum2ip4m6eq","t":"2026-12-19T21:37","cat":"Pani Batasha","name":"Pani Batasha","amount":50,"note":"","m":1797696481577},
  {"id":"emxxbfv2gohn9","t":"2026-12-21T19:03","cat":"Milk","name":"Milk","amount":80,"note":"","m":1797860026888},
- {"id":"emxxbgfddkntn","t":"2026-12-21T19:04","cat":"Vegetables","name":"Vegetables","amount":180,"note":"","m":1797860053201}
+ {"id":"emxxbgfddkntn","t":"2026-12-21T19:04","cat":"Vegetables","name":"Vegetables","amount":180,"note":"","m":1797860053201},
+ {"id":"emxxbgmnqoidc","t":"2026-12-21T19:04","cat":"Chicken","name":"Chicken","amount":250,"note":"","m":1797860062646}
 ]}
