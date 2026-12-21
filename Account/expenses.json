@@ -1,4 +1,4 @@
-{"updated":"2026-12-21T19:03",
+{"updated":"2026-12-21T19:04",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -48,5 +48,6 @@
  {"id":"emxukyl21003f","t":"2026-12-19T21:06","cat":"Pani Batasa","name":"Pani Batasa","amount":115,"note":"","m":1797694618393},
  {"id":"emxukzccvu3de","t":"2026-12-19T21:07","cat":"Milk","name":"Milk","amount":80,"note":"","m":1797694653775},
  {"id":"emxum2ip4m6eq","t":"2026-12-19T21:37","cat":"Pani Batasha","name":"Pani Batasha","amount":50,"note":"","m":1797696481577},
- {"id":"emxxbfv2gohn9","t":"2026-12-21T19:03","cat":"Milk","name":"Milk","amount":80,"note":"","m":1797860026888}
+ {"id":"emxxbfv2gohn9","t":"2026-12-21T19:03","cat":"Milk","name":"Milk","amount":80,"note":"","m":1797860026888},
+ {"id":"emxxbgfddkntn","t":"2026-12-21T19:04","cat":"Vegetables","name":"Vegetables","amount":180,"note":"","m":1797860053201}
 ]}
