@@ -1,4 +1,4 @@
-{"updated":"2026-12-24T20:31",
+{"updated":"2026-12-24T20:32",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -63,5 +63,6 @@
  {"id":"emy1k2t0owj8z","t":"2026-12-24T18:15","cat":"Sana","name":"Sana","amount":100,"note":"","m":1798116398953},
  {"id":"emy1k31m62d6u","t":"2026-12-24T18:16","cat":"Suhal","name":"Suhal","amount":20,"note":"","m":1798116410094},
  {"id":"emy1owgis14ws","t":"2026-12-24T20:31","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798124500901},
- {"id":"emy1owq8batxv","t":"2026-12-24T20:31","cat":"Pean","name":"Pean","amount":50,"note":"","m":1798124513484}
+ {"id":"emy1owq8batxv","t":"2026-12-24T20:31","cat":"Pean","name":"Pean","amount":50,"note":"","m":1798124513484},
+ {"id":"emy1ox1rig7vl","t":"2026-12-24T20:31","cat":"Acid","name":"Acid","amount":50,"note":"","m":1798124528432}
 ]}
