@@ -70,5 +70,6 @@
  {"id":"emy2ydslguq59","t":"2026-12-25T17:44","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798200892423},
  {"id":"emy2ydz4qvcpe","t":"2026-12-25T17:44","cat":"Eggs","name":"Eggs","amount":250,"note":"","m":1798200900891},
  {"id":"emy2ye6d2o3oj","t":"2026-12-25T17:45","cat":"Sugar","name":"Sugar","amount":60,"note":"","m":1798200910263},
- {"id":"emy2yed83lnk4","t":"2026-12-25T17:45","cat":"Tea","name":"Tea","amount":70,"note":"","m":1798200919156}
+ {"id":"emy2yed83lnk4","t":"2026-12-25T17:45","cat":"Tea","name":"Tea","amount":70,"note":"","m":1798200919156},
+ {"id":"emy2yepx45f8i","t":"2026-12-25T17:45","cat":"Veg","name":"Veg","amount":40,"note":"","m":1798200935609}
 ]}
