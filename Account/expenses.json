@@ -1,7 +1,9 @@
-{"updated":"2026-12-25T20:11",
+{"updated":"2026-12-25T20:48",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
+"wishDel":[],
+"wish":[],
 "log":[
  {"id":"emxkd5zdjfudg","t":"2026-12-12T12:30","cat":"Milk","name":"Milk","amount":40,"note":"","m":1797076864855},
  {"id":"emxkdaoabvxsi","t":"2026-12-12T17:34","cat":"Salon / Haircut","name":"Salon / Haircut","amount":25,"note":"","m":1797077083763},
@@ -75,5 +77,6 @@
  {"id":"emy2yezw2w0ek","t":"2026-12-25T17:45","cat":"Peanut","name":"Peanut","amount":50,"note":"","m":1798200948531},
  {"id":"emy2yfhy6owpf","t":"2026-12-25T17:46","cat":"Vim","name":"Vim","amount":30,"note":"","m":1798200971934},
  {"id":"emy2z3u5whhp9","t":"2026-12-25T18:05","cat":"Rice","name":"Rice","amount":50,"note":"","m":1798202107509},
- {"id":"emy33m89rcctn","t":"2026-12-25T20:11","cat":"Sweets","name":"Sweets","amount":40,"note":"","m":1798209684063}
+ {"id":"emy33m89rcctn","t":"2026-12-25T20:11","cat":"Sweets","name":"Sweets","amount":40,"note":"","m":1798209684063},
+ {"id":"emy34xwqylnea","t":"2026-12-25T20:48","cat":"Vim","name":"Vim","amount":30,"note":"","m":1798211908620}
 ]}
