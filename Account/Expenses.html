@@ -351,16 +351,52 @@ a.btn{text-decoration:none}
 
 /* Dialogs */
 dialog{
-  border:0;border-radius:22px;padding:22px;width:min(490px,94vw);
-  max-height:90vh;overflow:auto;
+  border:0;border-radius:20px;padding:16px 18px;width:min(480px,95vw);
+  max-height:94dvh;overflow:auto;
   box-shadow:0 24px 64px rgba(10,25,45,.34);color:var(--ink);
 }
 dialog::backdrop{background:rgba(10,25,45,.52);backdrop-filter:blur(2px)}
-dialog h2{margin:0 0 12px;font-size:1.18rem;display:flex;align-items:center;gap:8px}
-dialog label{display:block;font-weight:650;font-size:.88rem;margin:12px 0 5px;color:var(--ink2)}
-dialog input,dialog select{width:100%}
-.acts{display:flex;gap:8px;margin-top:18px;justify-content:flex-end;flex-wrap:wrap}
-.hint{color:var(--mute);font-size:.85rem}
+dialog h2{margin:0 0 10px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+dialog label{display:block;font-weight:650;font-size:.82rem;margin:9px 0 3px;color:var(--ink2)}
+dialog input,dialog select{width:100%;padding:9px 12px;font-size:.94rem;border-radius:10px}
+.acts{display:flex;gap:8px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:.83rem}
+
+/* Compact zero-scroll Add/Edit expense dialog */
+#dX{padding:14px 16px 12px;width:min(470px,96vw);overflow:hidden}
+#dX .dx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#dX .dx-head h2{margin:0}
+#dX .dx-x{border:0;background:var(--bg);color:var(--ink2);width:32px;height:32px;border-radius:10px;font-size:1.25rem;line-height:1;display:grid;place-items:center}
+#dX .dx-x:hover{background:var(--line)}
+#dX label{margin:7px 0 3px;font-size:.77rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+#dX .dx-grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;align-items:end}
+#dX .dx-grid2 input{width:100%}
+#dX .amt-row{display:flex;gap:6px;align-items:center}
+#dX .amt-row input{font-size:1.18rem;font-weight:800;font-variant-numeric:tabular-nums;padding:8px 10px}
+#dX .dx-strip{
+  display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;
+  padding:4px 0 2px;margin:0;scrollbar-width:none;
+}
+#dX .dx-strip::-webkit-scrollbar{display:none}
+#dX .dx-strip .chip{padding:4px 9px;font-size:.78rem;flex:none}
+#dX .dx-strip button[data-add],#dX .dx-strip button[data-set],#dX .dx-strip button[data-tag]{
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);
+  border-radius:8px;padding:4px 8px;font-size:.76rem;font-weight:700;flex:none;white-space:nowrap;
+}
+#dX .dx-strip button:hover{background:var(--g2);color:var(--g);border-color:#a8c6e8}
+#dX details.dx-more{margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:6px 10px}
+#dX details.dx-more summary{font-size:.82rem;font-weight:650;color:var(--ink2);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+#dX details.dx-more summary::-webkit-details-marker{display:none}
+#dX details.dx-more[open]{padding-bottom:9px}
+#dX details.dx-more input{margin-top:6px;padding:7px 9px;font-size:.84rem;background:#fff}
+#dX .acts{margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}
+#dX .acts .btn{padding:10px 18px}
+#dX .acts .btn.main-ok{flex:1 1 120px}
+@media(max-width:460px){
+  #dX .dx-grid2{grid-template-columns:1fr 1fr}
+  #dX input[type="datetime-local"]{font-size:.8rem;padding:9px 6px}
+}
+
 .pick{flex-wrap:wrap;overflow:auto;max-height:132px;margin:7px 0 0;gap:6px}
 .pick .chip{padding:5px 10px;font-size:.82rem}
 .amt-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
@@ -398,6 +434,67 @@ dialog input,dialog select{width:100%}
   border-radius:14px;padding:9px 13px;margin:8px 0;font-size:.86rem;font-weight:600;
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
+/* Wishlist */
+nav button{position:relative}
+.nav-badge{
+  position:absolute;top:2px;right:2px;min-width:16px;height:16px;
+  border-radius:99px;background:var(--r);color:#fff;font-size:.64rem;font-weight:800;
+  display:grid;place-items:center;padding:0 4px;line-height:1;box-shadow:0 0 0 2px var(--g);
+}
+.wish-remind{
+  background:linear-gradient(135deg,#fff5e8,#ffe8d6);border:1.5px solid #f6be98;color:#7c2d12;
+  border-radius:15px;padding:10px 14px;margin:8px 0 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:.88rem;font-weight:650;
+}
+.wish-remind .wr-l{display:flex;align-items:center;gap:8px}
+.wish-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.wish-list{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.wrow{
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+  padding:11px 13px;display:flex;align-items:center;gap:11px;box-shadow:var(--sh);
+  transition:.14s ease;
+}
+.wrow:hover{border-color:#bdd3ec;box-shadow:var(--sh2)}
+.wrow.done{opacity:.68;background:#f8fafc}
+.wrow.due{border-color:#f5b48a;background:#fffaf6}
+.wrow .th{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden}
+.wrow .th svg{width:21px;height:21px}
+.wrow .winfo{flex:1;min-width:0;cursor:pointer}
+.wrow .winfo b{display:block;font-size:.97rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow.done .winfo b{text-decoration:line-through;color:var(--mute)}
+.wmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:.77rem;color:var(--mute)}
+.pri{border-radius:99px;padding:1px 7px;font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.02em}
+.pri.high{background:#fee2e2;color:#b91c1c}
+.pri.med{background:#fef3c7;color:#92400e}
+.pri.low{background:#e2e8f0;color:#475569}
+.due-tag{border-radius:99px;padding:1px 7px;font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;gap:3px}
+.due-tag.over{background:#fee2e2;color:#b91c1c}
+.due-tag.today{background:#fef3c7;color:#92400e}
+.due-tag.soon{background:#e0f2fe;color:#0369a1}
+.wprice{text-align:right;flex:none;font-weight:800;font-size:1.03rem;color:var(--g);font-variant-numeric:tabular-nums}
+.wacts{display:flex;gap:6px;flex:none}
+.buy-btn{
+  background:var(--ok2);color:var(--ok);border:1.5px solid #a9e2da;
+  border-radius:10px;padding:7px 11px;font-weight:700;font-size:.82rem;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.buy-btn:hover{background:var(--ok);color:#fff;border-color:var(--ok)}
+#dW{padding:14px 16px 12px;width:min(460px,96vw);overflow:hidden}
+#dW .dx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#dW .dx-head h2{margin:0}
+#dW .dx-x{border:0;background:var(--bg);color:var(--ink2);width:32px;height:32px;border-radius:10px;font-size:1.25rem;line-height:1;display:grid;place-items:center}
+#dW label{margin:7px 0 3px;font-size:.77rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+#dW .dx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+#dW .dx-strip{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 2px;margin:0;scrollbar-width:none}
+#dW .dx-strip::-webkit-scrollbar{display:none}
+#dW .dx-strip .chip{padding:4px 9px;font-size:.78rem;flex:none}
+#dW .dx-strip button[data-wset]{
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);
+  border-radius:8px;padding:4px 8px;font-size:.76rem;font-weight:700;flex:none;white-space:nowrap;
+}
+#dW .acts{margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}
+#dW .acts .btn.main-ok{flex:1 1 120px}
 [hidden]{display:none!important}
 @media(max-width:640px){
   h1{font-size:1.06rem}
@@ -434,6 +531,7 @@ dialog input,dialog select{width:100%}
   <nav id="nav" aria-label="Views">
     <button data-t="quick" class="on" aria-label="Quick"></button>
     <button data-t="hist" aria-label="History"></button>
+    <button data-t="wish" aria-label="Wishlist"></button>
     <button data-t="sum" aria-label="Summary"></button>
   </nav>
 </div></header>
@@ -454,6 +552,7 @@ dialog input,dialog select{width:100%}
     <span>Previewing sample expenses (not saved to GitHub)</span>
     <button class="btn sm warn" id="exitSample">Clear preview</button>
   </div>
+  <div id="wishRemind" class="wish-remind" hidden></div>
 
   <div class="snap" id="snap"></div>
 
@@ -481,6 +580,7 @@ dialog input,dialog select{width:100%}
 
   <section id="quick"><div id="quickBox"></div></section>
   <section id="hist" hidden><div id="histList"></div></section>
+  <section id="wish" hidden><div id="wishBox"></div></section>
   <section id="sum" hidden></section>
 </main>
 
@@ -493,21 +593,25 @@ dialog input,dialog select{width:100%}
 <datalist id="catl"></datalist>
 
 <dialog id="dX">
-  <h2 id="xT"></h2>
-  <label for="xC">Category</label>
-  <input id="xC" list="catl" autocomplete="off" placeholder="Pick below or type a new one">
-  <div class="chips pick" id="xPre"></div>
-
-  <label for="xN">What / route</label>
-  <input id="xN" autocomplete="off" placeholder="e.g. Apartment → College">
-  <div class="chips pick" id="xNames" style="max-height:74px"></div>
-
-  <label for="xA">Amount (₹)</label>
-  <div class="amt-row">
-    <input id="xA" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
-    <button type="button" class="btn sec sm" id="xAClr">Clear</button>
+  <div class="dx-head">
+    <h2 id="xT"></h2>
+    <button type="button" class="dx-x" data-close aria-label="Close">×</button>
   </div>
-  <div class="amt-chips" id="amtQuick">
+
+  <div class="dx-grid2">
+    <div>
+      <label for="xA">Amount (₹)</label>
+      <div class="amt-row">
+        <input id="xA" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+        <button type="button" class="btn sec sm" id="xAClr" style="padding:8px 9px" aria-label="Clear amount">×</button>
+      </div>
+    </div>
+    <div>
+      <label for="xW">When</label>
+      <input id="xW" type="datetime-local">
+    </div>
+  </div>
+  <div class="dx-strip" id="amtQuick">
     <button type="button" data-add="10">+10</button>
     <button type="button" data-add="20">+20</button>
     <button type="button" data-add="50">+50</button>
@@ -519,12 +623,17 @@ dialog input,dialog select{width:100%}
     <button type="button" data-set="500">₹500</button>
   </div>
 
-  <label for="xW">When</label>
-  <input id="xW" type="datetime-local">
+  <label for="xC">Category</label>
+  <input id="xC" list="catl" autocomplete="off" placeholder="Pick below or type a new one">
+  <div class="dx-strip" id="xPre"></div>
 
-  <label for="xNote">Note / payment mode (optional)</label>
+  <label for="xN">What / route</label>
+  <input id="xN" autocomplete="off" placeholder="e.g. Apartment → College">
+  <div class="dx-strip" id="xNames"></div>
+
+  <label for="xNote">Note / payment (optional)</label>
   <input id="xNote" autocomplete="off" placeholder="e.g. UPI, cash, shared">
-  <div class="amt-chips" id="noteTags">
+  <div class="dx-strip" id="noteTags">
     <button type="button" data-tag="UPI">UPI</button>
     <button type="button" data-tag="Cash">Cash</button>
     <button type="button" data-tag="Card">Card</button>
@@ -532,14 +641,64 @@ dialog input,dialog select{width:100%}
     <button type="button" data-tag="Split">Split</button>
   </div>
 
-  <label for="xF">Picture for this card (optional)</label>
-  <input id="xF" type="file" accept="image/*">
-  <input id="xU" placeholder="…or paste a picture link" style="margin-top:8px">
+  <details class="dx-more" id="xPicBox">
+    <summary><span>Picture (optional)</span><span class="hint">Tap to add</span></summary>
+    <input id="xF" type="file" accept="image/*">
+    <input id="xU" placeholder="…or paste a picture link">
+  </details>
 
   <div class="acts">
     <button type="button" class="btn warn" id="xDel">Delete</button>
     <button type="button" class="btn sec" data-close>Cancel</button>
-    <button type="button" class="btn" id="xOk">Add</button>
+    <button type="button" class="btn main-ok" id="xOk">Add</button>
+  </div>
+</dialog>
+
+<dialog id="dW">
+  <div class="dx-head">
+    <h2 id="wT"></h2>
+    <button type="button" class="dx-x" data-close aria-label="Close">×</button>
+  </div>
+  <label for="wN">Thing to buy</label>
+  <input id="wN" autocomplete="off" placeholder="e.g. Running shoes, USB-C cable">
+  <div class="dx-grid2">
+    <div>
+      <label for="wA">Est. price (₹)</label>
+      <input id="wA" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+    </div>
+    <div>
+      <label for="wDue">Remind on</label>
+      <input id="wDue" type="date">
+    </div>
+  </div>
+  <div class="dx-strip" id="wAmtQuick">
+    <button type="button" data-wset="200">₹200</button>
+    <button type="button" data-wset="500">₹500</button>
+    <button type="button" data-wset="1000">₹1k</button>
+    <button type="button" data-wset="2000">₹2k</button>
+    <button type="button" data-wset="5000">₹5k</button>
+  </div>
+  <div class="dx-grid2">
+    <div>
+      <label for="wC">Category</label>
+      <input id="wC" list="catl" autocomplete="off" placeholder="Optional">
+    </div>
+    <div>
+      <label for="wP">Priority</label>
+      <select id="wP">
+        <option value="high">High</option>
+        <option value="med" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+  </div>
+  <div class="dx-strip" id="wPre"></div>
+  <label for="wNote">Note / link (optional)</label>
+  <input id="wNote" autocomplete="off" placeholder="Store, size, or link">
+  <div class="acts">
+    <button type="button" class="btn warn" id="wDel">Delete</button>
+    <button type="button" class="btn sec" data-close>Cancel</button>
+    <button type="button" class="btn main-ok" id="wOk">Save wish</button>
   </div>
 </dialog>
 
@@ -675,6 +834,9 @@ const ICONS = {
   wrench:`<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/>`,
   box:`<path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>`,
   scissors:`<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>`,
+  bookmark:`<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>`,
+  bell:`<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>`,
+  check:`<path d="m5 12 5 5L20 7"/>`,
   tag:`<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/>`
 };
 const ico = (k,cls="") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||ICONS.tag}</svg>`;
@@ -779,21 +941,21 @@ const GH=(()=>{
 })();
 const DATA=GH.dir+"expenses.json",TK="grocery-gh-key",KEY="grocery-expenses-v1",BUD_KEY="grocery-expenses-budget",VIEW_KEY="grocery-expenses-view",API="https://api.github.com/repos/"+GH.repo+"/contents/";
 
-let E={log:[],del:[],cats:{},pics:{},dirty:false,rev:0,sort:"used"};
+let E={log:[],del:[],cats:{},pics:{},wish:[],wishDel:[],dirty:false,rev:0,sort:"used"};
 let sampleMode=false,realBackup=null;
-let cat="All",tab="quick",per="month",dFilt="all",qSearch="",viewMode="grid",saving=false,err="",saveT,hl=30,curL=[],xs={mode:"new",id:null};
+let cat="All",tab="quick",per="month",dFilt="all",wFilt="todo",wSort="pri",qSearch="",viewMode="grid",saving=false,err="",saveT,hl=30,curL=[],xs={mode:"new",id:null},ws={mode:"new",id:null};
 let budget=0;
 
 try{
   const l=JSON.parse(localStorage.getItem(KEY));
-  if(l){E.log=l.log||[];E.del=l.del||[];E.dirty=!!l.dirty;E.sort=l.sort||"used";E.cats=l.cats||{};E.pics=l.pics||{}}
+  if(l){E.log=l.log||[];E.del=l.del||[];E.dirty=!!l.dirty;E.sort=l.sort||"used";E.cats=l.cats||{};E.pics=l.pics||{};E.wish=l.wish||[];E.wishDel=l.wishDel||[]}
   budget=parseFloat(localStorage.getItem(BUD_KEY))||0;
   viewMode=localStorage.getItem(VIEW_KEY)||"grid";
 }catch(e){}
 
 function persistLocal(){
   if(sampleMode)return;
-  try{localStorage.setItem(KEY,JSON.stringify({log:E.log,del:E.del,cats:E.cats,pics:E.pics,dirty:E.dirty,sort:E.sort}))}
+  try{localStorage.setItem(KEY,JSON.stringify({log:E.log,del:E.del,cats:E.cats,pics:E.pics,wish:E.wish,wishDel:E.wishDel,dirty:E.dirty,sort:E.sort}))}
   catch(x){toast("Phone storage is full")}
 }
 const mm=(a,b)=>{const o={...a};for(const k in b)if(!o[k]||(b[k].m||0)>=(o[k].m||0))o[k]=b[k];return o};
@@ -802,8 +964,11 @@ function mergeIn(r){
   [...(r.log||[]),...E.log].forEach(x=>{if(del.has(x.id))return;const o=m.get(x.id);if(!o||(x.m||0)>=(o.m||0))m.set(x.id,x)});
   E.log=[...m.values()].sort((a,b)=>a.t.localeCompare(b.t));
   E.del=[...del];E.cats=mm(r.cats||{},E.cats);E.pics=mm(r.pics||{},E.pics);
+  const wdel=new Set([...E.wishDel,...(r.wishDel||[])]),wm=new Map();
+  [...(r.wish||[]),...E.wish].forEach(x=>{if(wdel.has(x.id))return;const o=wm.get(x.id);if(!o||(x.m||0)>=(o.m||0))wm.set(x.id,x)});
+  E.wish=[...wm.values()];E.wishDel=[...wdel];
 }
-const ser=()=>`{"updated":${JSON.stringify(nowT())},\n"del":${JSON.stringify(E.del)},\n"cats":${JSON.stringify(E.cats)},\n"pics":${JSON.stringify(E.pics)},\n"log":[\n${E.log.map(e=>" "+JSON.stringify(e)).join(",\n")}\n]}\n`;
+const ser=()=>`{"updated":${JSON.stringify(nowT())},\n"del":${JSON.stringify(E.del)},\n"cats":${JSON.stringify(E.cats)},\n"pics":${JSON.stringify(E.pics)},\n"wishDel":${JSON.stringify(E.wishDel)},\n"wish":${JSON.stringify(E.wish)},\n"log":[\n${E.log.map(e=>" "+JSON.stringify(e)).join(",\n")}\n]}\n`;
 const tok=()=>localStorage.getItem(TK)||"";
 const enc=x=>btoa(unescape(encodeURIComponent(x))),dec=x=>decodeURIComponent(escape(atob(x.replace(/\s/g,""))));
 const GHH=()=>({Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"});
@@ -954,7 +1119,7 @@ function exitSample(){
 /* ---------- Static UI Icon Wiring ---------- */
 function wireStaticIcons(){
   const nb = document.querySelectorAll("#nav button");
-  const nl = [["quick","bolt","Quick"],["hist","clock","History"],["sum","chart","Summary"]];
+  const nl = [["quick","bolt","Quick"],["hist","clock","History"],["wish","bookmark","Wishlist"],["sum","chart","Summary"]];
   nb.forEach((b,i)=>{b.innerHTML=ico(nl[i][1],"sm")+`<span class="lbl">${nl[i][2]}</span>`});
   $("grocLink").innerHTML=ico("cart","sm")+" Groceries";
   $("manCats").innerHTML=ico("layers","sm")+" Categories";
@@ -1278,21 +1443,136 @@ function renderSum(){
   const ss=$("sumSample");if(ss)ss.onclick=loadSample;
 }
 
+/* ---------- Wishlist (Remind things to buy) ---------- */
+const PRI_RANK={high:0,med:1,low:2};
+function wishDueStatus(w){
+  if(w.done||!w.due)return null;
+  const diff=dayDiff(w.due);
+  if(diff>0)return{cls:"over",lbl:diff===1?"Overdue 1d":`Overdue ${diff}d`,isDue:true};
+  if(diff===0)return{cls:"today",lbl:"Due today",isDue:true};
+  if(diff>=-3)return{cls:"soon",lbl:`In ${-diff}d`,isDue:false};
+  return{cls:"soon",lbl:fd(w.due),isDue:false};
+}
+function renderWishRemind(){
+  const due=E.wish.filter(w=>{const s=wishDueStatus(w);return s&&s.isDue});
+  const wb=document.querySelector('#nav button[data-t="wish"]');
+  if(wb){
+    const old=wb.querySelector(".nav-badge");if(old)old.remove();
+    if(due.length){const sp=document.createElement("span");sp.className="nav-badge";sp.textContent=due.length;wb.appendChild(sp)}
+  }
+  const el=$("wishRemind");
+  if(!due.length||tab==="wish"){el.hidden=true;return}
+  const names=due.slice(0,2).map(w=>esc(w.name)).join(", ")+(due.length>2?` +${due.length-2} more`:"");
+  el.hidden=false;
+  el.innerHTML=`<span class="wr-l">${ico("bell","sm")}<span><b>${due.length} to buy today/overdue:</b> ${names}</span></span><button class="btn sm soft" id="wrGo">View list</button>`;
+  $("wrGo").onclick=()=>show("wish");
+}
+function renderWish(){
+  const all=E.wish.slice();
+  const todo=all.filter(w=>!w.done);
+  const dueList=todo.filter(w=>{const s=wishDueStatus(w);return s&&s.isDue});
+  const doneList=all.filter(w=>w.done);
+  const estTotal=todo.reduce((s,w)=>s+(+w.price||0),0);
+
+  let L=all.filter(w=>{
+    if(wFilt==="todo"&&w.done)return false;
+    if(wFilt==="due"){const s=wishDueStatus(w);if(!s||!s.isDue)return false}
+    if(wFilt==="done"&&!w.done)return false;
+    if(cat!=="All"&&(w.cat||"Other")!==cat)return false;
+    return matchSearch(qSearch,w.cat||"",w.name,w.note||"");
+  });
+  const by={
+    pri:(a,b)=>(a.done?1:0)-(b.done?1:0)||PRI_RANK[a.pri||"med"]-PRI_RANK[b.pri||"med"]||(a.due||"9999").localeCompare(b.due||"9999"),
+    due:(a,b)=>(a.done?1:0)-(b.done?1:0)||(a.due||"9999").localeCompare(b.due||"9999"),
+    price:(a,b)=>(+b.price||0)-(+a.price||0),
+    recent:(a,b)=>(b.m||0)-(a.m||0)
+  };
+  L.sort(by[wSort]||by.pri);
+
+  const fChips=[["todo",`To buy (${todo.length})`],["due",`Due (${dueList.length})`],["done",`Bought (${doneList.length})`],["all",`All (${all.length})`]];
+  const sChips=[["pri","Priority"],["due","Due date"],["price","Price"],["recent","Recent"]];
+  $("wishBox").innerHTML=`
+    <div class="wish-head">
+      <div class="chips" style="margin:0">${fChips.map(([k,l])=>`<button class="chip ${wFilt===k?"on":""}" data-wf="${k}">${l}</button>`).join("")}</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="wSortSel" aria-label="Sort wishlist" style="padding:7px 10px;font-size:.84rem;border-radius:10px">${sChips.map(([k,l])=>`<option value="${k}" ${wSort===k?"selected":""}>Sort: ${l}</option>`).join("")}</select>
+        <button class="btn sm" id="wAddBtn">${ico("plus","sm")} Add item</button>
+      </div>
+    </div>
+    <div class="snap" style="margin-top:2px">
+      <div class="snap-card"><div class="snap-ico">${ico("bookmark")}</div><div class="snap-txt"><small>To buy</small><b>${todo.length} item${todo.length===1?"":"s"}</b></div></div>
+      <div class="snap-card"><div class="snap-ico ok">${ico("wallet")}</div><div class="snap-txt"><small>Est. cost</small><b>${inr0(estTotal)}</b></div></div>
+      <div class="snap-card"><div class="snap-ico ${dueList.length?"r":"y"}">${ico("bell")}</div><div class="snap-txt"><small>Due / overdue</small><b>${dueList.length}</b></div></div>
+    </div>
+    <div class="wish-list">${L.length?L.map(w=>{
+      const st=wishDueStatus(w),c=w.cat||"Other",m=catMeta(c);
+      const pLbl=w.pri==="high"?"High":w.pri==="low"?"Low":"Med";
+      return `<div class="wrow ${w.done?"done":st&&st.isDue?"due":""}" data-wid="${w.id}">
+        <span class="th" style="background:${m.bg}">${catIconHtml(c,"sm")}</span>
+        <div class="winfo" data-wedit="${w.id}">
+          <b>${esc(w.name)}</b>
+          <div class="wmeta">
+            <span class="pri ${w.pri||"med"}">${pLbl}</span>
+            <span class="pill-mini">${esc(c)}</span>
+            ${st?`<span class="due-tag ${st.cls}">${ico("bell","sm")} ${esc(st.lbl)}</span>`:""}
+            ${w.note?`<span>${esc(w.note)}</span>`:""}
+          </div>
+        </div>
+        ${w.price?`<span class="wprice">${inr0(w.price)}</span>`:""}
+        <div class="wacts">
+          ${w.done
+            ? `<button class="btn sec sm" data-wundo="${w.id}" title="Move back to list">Undo</button>`
+            : `<button class="buy-btn" data-wbuy="${w.id}" title="Mark bought & log expense">${ico("check","sm")} Bought</button>`}
+        </div>
+      </div>`;
+    }).join(""):`<div class="empty">${wFilt==="done"?"No bought items yet.":"Your wish list is empty.<br>Tap <b>+ Add item</b> to save things you want to buy and set a reminder date."}</div>`}</div>`;
+  $("wAddBtn").onclick=()=>openW("new");
+  $("wSortSel").onchange=e=>{wSort=e.target.value;renderWish()};
+}
+function renderWPre(){
+  const cur=cl($("wC").value).toLowerCase();
+  $("wPre").innerHTML=catList().map(c=>{
+    const m=catMeta(c);
+    return `<button type="button" class="chip ${c.toLowerCase()===cur?"on":""}" data-wpc="${esc(c)}"><span class="dot" style="background:${m.fg}"></span>${esc(c)}</button>`;
+  }).join("");
+}
+function openW(mode,w){
+  ws={mode,id:mode==="edit"?w.id:null};
+  $("wT").innerHTML=ico("bookmark")+" "+(mode==="edit"?"Edit wish":"Add to wish list");
+  $("wN").value=w?w.name:"";
+  $("wA").value=w&&w.price?w.price:"";
+  $("wDue").value=w&&w.due?w.due:"";
+  $("wC").value=w&&w.cat?w.cat:(cat!=="All"?cat:"");
+  $("wP").value=w&&w.pri?w.pri:"med";
+  $("wNote").value=w&&w.note?w.note:"";
+  $("wDel").hidden=mode!=="edit";delete $("wDel").dataset.sure;$("wDel").textContent="Delete";
+  renderWPre();$("dW").showModal();setTimeout(()=>$("wN").focus(),60);
+}
+function delWish(id){
+  E.wish=E.wish.filter(x=>x.id!==id);
+  if(!E.wishDel.includes(id))E.wishDel.push(id);
+  touch();
+}
+
 function renderAll(){
   renderSnap();
+  renderWishRemind();
   renderChips();
   $("filterBox").hidden=tab==="sum";
   $("sortSeg").hidden=tab!=="quick";
   $("viewSeg").hidden=tab!=="quick";
   $("dateChips").hidden=tab!=="hist";
+  $("snap").hidden=tab==="wish";
   if(tab==="quick")renderQuick();
   else if(tab==="hist")renderHist();
+  else if(tab==="wish")renderWish();
   else renderSum();
+  $("addNew").innerHTML=tab==="wish"?ico("plus")+" Add wish":ico("plus")+" New expense";
   setSync();
 }
 function show(t){
   tab=t;
-  ["quick","hist","sum"].forEach(k=>$(k).hidden=k!==t);
+  ["quick","hist","wish","sum"].forEach(k=>$(k).hidden=k!==t);
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   renderAll();scrollTo(0,0);
 }
@@ -1303,9 +1583,53 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(
 $("dateChips").addEventListener("click",e=>{const b=e.target.closest("[data-df]");if(b){dFilt=b.dataset.df;hl=30;renderHist();renderChips()}});
 $("sortSeg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){E.sort=b.dataset.s;persistLocal();renderAll()}});
 $("viewSeg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){viewMode=b.dataset.v;try{localStorage.setItem(VIEW_KEY,viewMode)}catch(x){}renderAll()}});
-$("search").addEventListener("input",e=>{qSearch=e.target.value.trim();$("searchClear").hidden=!qSearch;if(tab==="quick")renderQuick();else renderHist()});
-$("searchClear").onclick=()=>{$("search").value="";qSearch="";$("searchClear").hidden=true;if(tab==="quick")renderQuick();else renderHist()};
+$("search").addEventListener("input",e=>{qSearch=e.target.value.trim();$("searchClear").hidden=!qSearch;if(tab==="quick")renderQuick();else if(tab==="wish")renderWish();else renderHist()});
+$("searchClear").onclick=()=>{$("search").value="";qSearch="";$("searchClear").hidden=true;if(tab==="quick")renderQuick();else if(tab==="wish")renderWish();else renderHist()};
 $("exitSample").onclick=exitSample;
+
+$("wishBox").addEventListener("click",e=>{
+  const fb=e.target.closest("[data-wf]");if(fb){wFilt=fb.dataset.wf;renderWish();return}
+  const bb=e.target.closest("[data-wbuy]");
+  if(bb){
+    const w=E.wish.find(x=>x.id===bb.dataset.wbuy);if(!w)return;
+    w.done=true;w.m=Date.now();
+    if(+w.price>0){
+      const en=addEntry(w.cat||"Other",w.name,+w.price,nowT(),w.note||"");
+      toast("Bought & logged "+inr(+w.price),()=>{w.done=false;w.m=Date.now();delEntry(en.id)});
+    }else{
+      touch();
+      openX("again",{cat:w.cat||"Other",name:w.name,amt:""});
+      toast("Enter price to log expense");
+    }
+    return;
+  }
+  const ub=e.target.closest("[data-wundo]");
+  if(ub){const w=E.wish.find(x=>x.id===ub.dataset.wundo);if(w){w.done=false;w.m=Date.now();touch();toast("Moved back to To buy")}return}
+  const ed=e.target.closest("[data-wedit]");
+  if(ed){const w=E.wish.find(x=>x.id===ed.dataset.wedit);if(w)openW("edit",w)}
+});
+$("wPre").addEventListener("click",e=>{const b=e.target.closest("[data-wpc]");if(b){$("wC").value=b.dataset.wpc;renderWPre()}});
+$("wC").addEventListener("input",renderWPre);
+$("wAmtQuick").addEventListener("click",e=>{const b=e.target.closest("[data-wset]");if(b)$("wA").value=b.dataset.wset});
+$("wOk").onclick=()=>{
+  const n=cl($("wN").value);if(!n){toast("Enter what you want to buy");return}
+  const c=cl($("wC").value)?canonCat($("wC").value):"Other";
+  const price=Math.max(0,parseFloat($("wA").value)||0);
+  const due=$("wDue").value||"",pri=$("wP").value||"med",note=cl($("wNote").value);
+  if(ws.mode==="edit"){
+    const w=E.wish.find(x=>x.id===ws.id);if(!w)return;
+    Object.assign(w,{name:n,cat:c,price,due,pri,note,m:Date.now()});
+    $("dW").close();touch();toast("Wish updated");
+  }else{
+    E.wish.push({id:"w"+uid(),name:n,cat:c,price,due,pri,note,done:false,m:Date.now()});
+    $("dW").close();touch();toast("Added to wish list");
+  }
+};
+$("wDel").onclick=()=>{
+  if(!$("wDel").dataset.sure){$("wDel").dataset.sure=1;$("wDel").textContent="Tap again to delete";return}
+  const id=ws.id;$("dW").close();delWish(id);toast("Removed from wish list");
+};
+$("dW").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("wOk").click()}});
 
 $("quickBox").addEventListener("click",e=>{
   const tp=e.target.closest("[data-tpl]");
@@ -1357,7 +1681,7 @@ $("sum").addEventListener("click",e=>{
   }
 });
 
-$("addNew").onclick=()=>openX("new");
+$("addNew").onclick=()=>tab==="wish"?openW("new"):openX("new");
 $("quickAddTop").onclick=()=>{renderCats();$("dCats").showModal()};
 document.querySelectorAll("dialog [data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 
@@ -1371,6 +1695,7 @@ function renderPre(){
   }).join("")||`<span class="hint">No categories yet. Type one above, or tap Categories.</span>`;
   // Also show recent item names for selected category
   const matches=quick().filter(q=>!cur||q.cat.toLowerCase()===cur).slice(0,6);
+  $("xNames").hidden=!matches.length;
   $("xNames").innerHTML=matches.map(q=>`<button type="button" class="chip" data-pn="${esc(q.name)}" data-pa="${q.amt}" data-pcat="${esc(q.cat)}">${esc(q.name)} · ${inr0(q.amt)}</button>`).join("");
 }
 $("xPre").addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(b){$("xC").value=b.dataset.pc;renderPre();suggest()}});
@@ -1395,11 +1720,11 @@ function openX(mode,d){
   const c0=mode==="new"?(cat!=="All"?cat:""):d.cat,n0=d?d.name:"";
   $("xC").value=c0;$("xN").value=n0;$("xA").value=mode==="again"?d.amt:mode==="edit"?d.amount:"";
   $("xW").value=mode==="edit"?d.t:nowT();$("xNote").value=mode==="edit"?d.note||"":"";
-  xPic0=mode==="new"?"":picOf(c0,n0);$("xU").value=xPic0;$("xF").value="";renderPre();
+  xPic0=mode==="new"?"":picOf(c0,n0);$("xU").value=xPic0;$("xF").value="";$("xPicBox").open=false;renderPre();
   $("xDel").hidden=mode!=="edit";delete $("xDel").dataset.sure;$("xDel").textContent="Delete";
   $("xOk").textContent=mode==="edit"?"Save":"Add";
   $("dX").showModal();
-  setTimeout(()=>$(mode==="new"?(cat!=="All"?"xN":"xC"):"xA").focus(),60);
+  setTimeout(()=>$("xA").focus(),60);
 }
 function suggest(){if(xs.mode!=="new"||$("xA").value)return;const q=quick().find(q=>key(q.cat,q.name)===key($("xC").value,$("xN").value));if(q)$("xA").value=q.amt}
 $("xC").addEventListener("change",suggest);$("xN").addEventListener("input",suggest);
