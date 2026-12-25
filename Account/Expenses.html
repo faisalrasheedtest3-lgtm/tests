@@ -362,40 +362,38 @@ dialog input,dialog select{width:100%;padding:9px 12px;font-size:.94rem;border-r
 .acts{display:flex;gap:8px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
 .hint{color:var(--mute);font-size:.83rem}
 
-/* Compact zero-scroll Add/Edit expense dialog */
-#dX{padding:14px 16px 12px;width:min(470px,96vw);overflow:hidden}
+/* Zero-scroll quick-add expense dialog */
+#dX{padding:14px 16px 12px;width:min(450px,95vw);overflow:visible}
 #dX .dx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-#dX .dx-head h2{margin:0}
-#dX .dx-x{border:0;background:var(--bg);color:var(--ink2);width:32px;height:32px;border-radius:10px;font-size:1.25rem;line-height:1;display:grid;place-items:center}
+#dX .dx-head h2{margin:0;font-size:1.05rem}
+#dX .dx-x{border:0;background:var(--bg);color:var(--ink2);width:30px;height:30px;border-radius:9px;font-size:1.2rem;line-height:1;display:grid;place-items:center}
 #dX .dx-x:hover{background:var(--line)}
-#dX label{margin:7px 0 3px;font-size:.77rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
-#dX .dx-grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;align-items:end}
-#dX .dx-grid2 input{width:100%}
-#dX .amt-row{display:flex;gap:6px;align-items:center}
-#dX .amt-row input{font-size:1.18rem;font-weight:800;font-variant-numeric:tabular-nums;padding:8px 10px}
-#dX .dx-strip{
-  display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;
-  padding:4px 0 2px;margin:0;scrollbar-width:none;
-}
-#dX .dx-strip::-webkit-scrollbar{display:none}
-#dX .dx-strip .chip{padding:4px 9px;font-size:.78rem;flex:none}
-#dX .dx-strip button[data-add],#dX .dx-strip button[data-set],#dX .dx-strip button[data-tag]{
+#dX label{margin:7px 0 3px;font-size:.73rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+#dX .dx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+#dX .amt-row{display:flex;gap:4px;align-items:center}
+#dX .amt-row input{font-size:1.22rem;font-weight:800;font-variant-numeric:tabular-nums;padding:8px 10px}
+#dX .qbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+#dX .qbtns button{
   border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);
-  border-radius:8px;padding:4px 8px;font-size:.76rem;font-weight:700;flex:none;white-space:nowrap;
+  border-radius:9px;padding:7px 2px;font-size:.8rem;font-weight:750;text-align:center;
 }
-#dX .dx-strip button:hover{background:var(--g2);color:var(--g);border-color:#a8c6e8}
+#dX .qbtns button:hover,#dX .qbtns button:active{background:var(--g2);color:var(--g);border-color:#a8c6e8}
+#dX .qcats{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#dX .qcats .chip{padding:4px 9px;font-size:.78rem}
+#dX .qtags{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:7px}
+#dX .qtags button{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink2);
+  border-radius:9px;padding:5px 2px;font-size:.76rem;font-weight:700;text-align:center;
+}
+#dX .qtags button.on,#dX .qtags button:hover{background:var(--g2);color:var(--g);border-color:#a8c6e8}
 #dX details.dx-more{margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:6px 10px}
-#dX details.dx-more summary{font-size:.82rem;font-weight:650;color:var(--ink2);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+#dX details.dx-more summary{font-size:.8rem;font-weight:650;color:var(--ink2);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
 #dX details.dx-more summary::-webkit-details-marker{display:none}
 #dX details.dx-more[open]{padding-bottom:9px}
-#dX details.dx-more input{margin-top:6px;padding:7px 9px;font-size:.84rem;background:#fff}
-#dX .acts{margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}
-#dX .acts .btn{padding:10px 18px}
-#dX .acts .btn.main-ok{flex:1 1 120px}
-@media(max-width:460px){
-  #dX .dx-grid2{grid-template-columns:1fr 1fr}
-  #dX input[type="datetime-local"]{font-size:.8rem;padding:9px 6px}
-}
+#dX details.dx-more input{margin-top:5px;padding:7px 9px;font-size:.84rem;background:#fff}
+#dX .acts{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+#dX .acts .btn{padding:11px 16px}
+#dX .acts .btn.main-ok{flex:1 1 130px;font-size:1rem}
 
 .pick{flex-wrap:wrap;overflow:auto;max-height:132px;margin:7px 0 0;gap:6px}
 .pick .chip{padding:5px 10px;font-size:.82rem}
@@ -603,19 +601,21 @@ nav button{position:relative}
       <label for="xA">Amount (₹)</label>
       <div class="amt-row">
         <input id="xA" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
-        <button type="button" class="btn sec sm" id="xAClr" style="padding:8px 9px" aria-label="Clear amount">×</button>
+        <button type="button" class="btn sec sm" id="xAClr" style="padding:8px 8px" aria-label="Clear amount">×</button>
       </div>
     </div>
     <div>
-      <label for="xW">When</label>
-      <input id="xW" type="datetime-local">
+      <label for="xC">Category</label>
+      <input id="xC" list="catl" autocomplete="off" placeholder="Pick or type">
     </div>
   </div>
-  <div class="dx-strip" id="amtQuick">
+
+  <div class="qbtns" id="amtQuick">
     <button type="button" data-add="10">+10</button>
     <button type="button" data-add="20">+20</button>
     <button type="button" data-add="50">+50</button>
     <button type="button" data-add="100">+100</button>
+    <button type="button" data-add="200">+200</button>
     <button type="button" data-set="40">₹40</button>
     <button type="button" data-set="60">₹60</button>
     <button type="button" data-set="100">₹100</button>
@@ -623,17 +623,13 @@ nav button{position:relative}
     <button type="button" data-set="500">₹500</button>
   </div>
 
-  <label for="xC">Category</label>
-  <input id="xC" list="catl" autocomplete="off" placeholder="Pick below or type a new one">
-  <div class="dx-strip" id="xPre"></div>
+  <div class="qcats" id="xPre"></div>
 
   <label for="xN">What / route</label>
   <input id="xN" autocomplete="off" placeholder="e.g. Apartment → College">
-  <div class="dx-strip" id="xNames"></div>
+  <div class="qcats" id="xNames" hidden></div>
 
-  <label for="xNote">Note / payment (optional)</label>
-  <input id="xNote" autocomplete="off" placeholder="e.g. UPI, cash, shared">
-  <div class="dx-strip" id="noteTags">
+  <div class="qtags" id="noteTags">
     <button type="button" data-tag="UPI">UPI</button>
     <button type="button" data-tag="Cash">Cash</button>
     <button type="button" data-tag="Card">Card</button>
@@ -642,7 +638,12 @@ nav button{position:relative}
   </div>
 
   <details class="dx-more" id="xPicBox">
-    <summary><span>Picture (optional)</span><span class="hint">Tap to add</span></summary>
+    <summary><span>More options (Time, Note, Picture)</span><span class="hint">Optional</span></summary>
+    <label for="xW">When</label>
+    <input id="xW" type="datetime-local">
+    <label for="xNote">Note</label>
+    <input id="xNote" autocomplete="off" placeholder="e.g. UPI, shared with friend">
+    <label for="xF">Picture</label>
     <input id="xF" type="file" accept="image/*">
     <input id="xU" placeholder="…or paste a picture link">
   </details>
@@ -1688,19 +1689,25 @@ document.querySelectorAll("dialog [data-close]").forEach(b=>b.onclick=()=>b.clos
 /* ---------- Add / Edit Expense Dialog ---------- */
 function renderPre(){
   const cur=cl($("xC").value).toLowerCase();
-  const cs=catList();
+  const cs=catList().slice(0,6);
+  if(cur&&!cs.some(c=>c.toLowerCase()===cur))cs.unshift(cl($("xC").value));
   $("xPre").innerHTML=cs.map(c=>{
     const m=catMeta(c);
     return `<button type="button" class="chip ${c.toLowerCase()===cur?"on":""}" data-pc="${esc(c)}"><span class="dot" style="background:${m.fg}"></span>${esc(c)}</button>`;
-  }).join("")||`<span class="hint">No categories yet. Type one above, or tap Categories.</span>`;
-  // Also show recent item names for selected category
-  const matches=quick().filter(q=>!cur||q.cat.toLowerCase()===cur).slice(0,6);
+  }).join("");
+  const matches=quick().filter(q=>!cur||q.cat.toLowerCase()===cur).slice(0,4);
   $("xNames").hidden=!matches.length;
   $("xNames").innerHTML=matches.map(q=>`<button type="button" class="chip" data-pn="${esc(q.name)}" data-pa="${q.amt}" data-pcat="${esc(q.cat)}">${esc(q.name)} · ${inr0(q.amt)}</button>`).join("");
+  syncNoteTags();
+}
+function syncNoteTags(){
+  const cur=cl($("xNote").value).toLowerCase();
+  $("noteTags").querySelectorAll("button[data-tag]").forEach(b=>b.classList.toggle("on",cur.includes(b.dataset.tag.toLowerCase())));
 }
 $("xPre").addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(b){$("xC").value=b.dataset.pc;renderPre();suggest()}});
 $("xNames").addEventListener("click",e=>{const b=e.target.closest("[data-pn]");if(b){$("xC").value=b.dataset.pcat;$("xN").value=b.dataset.pn;$("xA").value=b.dataset.pa;renderPre()}});
 $("xC").addEventListener("input",renderPre);
+$("xNote").addEventListener("input",syncNoteTags);
 $("xAClr").onclick=()=>{$("xA").value="";$("xA").focus()};
 $("amtQuick").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -1710,7 +1717,12 @@ $("amtQuick").addEventListener("click",e=>{
 $("noteTags").addEventListener("click",e=>{
   const b=e.target.closest("[data-tag]");if(!b)return;
   const tag=b.dataset.tag,cur=cl($("xNote").value);
-  if(!cur.toLowerCase().includes(tag.toLowerCase()))$("xNote").value=cur?cur+" · "+tag:tag;
+  if(cur.toLowerCase().includes(tag.toLowerCase())){
+    $("xNote").value=cur.split(/\s*·\s*/).filter(p=>p.toLowerCase()!==tag.toLowerCase()).join(" · ");
+  }else{
+    $("xNote").value=cur?cur+" · "+tag:tag;
+  }
+  syncNoteTags();
 });
 $("xF").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{xFile=await readPic(f);toast("Picture ready – tap Add / Save")}catch(x){toast(x.message)}};
 
