@@ -1,4 +1,4 @@
-{"updated":"2026-12-26T19:44",
+{"updated":"2026-12-26T22:42",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -90,5 +90,6 @@
  {"id":"emy4i1z7lqula","t":"2026-12-26T19:43","cat":"Parley G","name":"Parley G","amount":10,"note":"","m":1798294399618},
  {"id":"emy4i2fmxyp75","t":"2026-12-26T19:43","cat":"Vaseline","name":"Vaseline","amount":125,"note":"","m":1798294420906},
  {"id":"emy4i2suveidi","t":"2026-12-26T19:43","cat":"Papaya","name":"Papaya","amount":90,"note":"","m":1798294438039},
- {"id":"emy4i30vr7q2b","t":"2026-12-26T19:43","cat":"Batasha","name":"Batasha","amount":50,"note":"","m":1798294448440}
+ {"id":"emy4i30vr7q2b","t":"2026-12-26T19:43","cat":"Batasha","name":"Batasha","amount":50,"note":"","m":1798294448440},
+ {"id":"emy4ogz3a9x7x","t":"2026-12-26T22:42","cat":"Katha","name":"Katha","amount":10,"note":"","m":1798305176999}
 ]}
