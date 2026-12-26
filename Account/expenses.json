@@ -81,5 +81,6 @@
  {"id":"emy34xwqylnea","t":"2026-12-25T20:48","cat":"Vim","name":"Vim","amount":30,"note":"","m":1798211908620},
  {"id":"emy4cusd5x2ts","t":"2026-12-26T17:17","cat":"Medicine","name":"Medicine","amount":25,"note":"","m":1798285666074},
  {"id":"emy4cv0scaxkb","t":"2026-12-26T17:17","cat":"Vegetables","name":"Vegetables","amount":80,"note":"","m":1798285676988},
- {"id":"emy4cvce7igu7","t":"2026-12-26T17:18","cat":"Chicken","name":"Chicken","amount":200,"note":"","m":1798285692032}
+ {"id":"emy4cvce7igu7","t":"2026-12-26T17:18","cat":"Chicken","name":"Chicken","amount":200,"note":"","m":1798285692032},
+ {"id":"emy4cvl07kljy","t":"2026-12-26T17:18","cat":"Med","name":"Med","amount":10,"note":"","m":1798285703191}
 ]}
