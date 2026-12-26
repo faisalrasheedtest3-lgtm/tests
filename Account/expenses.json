@@ -1,4 +1,4 @@
-{"updated":"2026-12-26T17:18",
+{"updated":"2026-12-26T18:36",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -82,5 +82,6 @@
  {"id":"emy4cusd5x2ts","t":"2026-12-26T17:17","cat":"Medicine","name":"Medicine","amount":25,"note":"","m":1798285666074},
  {"id":"emy4cv0scaxkb","t":"2026-12-26T17:17","cat":"Vegetables","name":"Vegetables","amount":80,"note":"","m":1798285676988},
  {"id":"emy4cvce7igu7","t":"2026-12-26T17:18","cat":"Chicken","name":"Chicken","amount":200,"note":"","m":1798285692032},
- {"id":"emy4cvl07kljy","t":"2026-12-26T17:18","cat":"Med","name":"Med","amount":10,"note":"","m":1798285703191}
+ {"id":"emy4cvl07kljy","t":"2026-12-26T17:18","cat":"Med","name":"Med","amount":10,"note":"","m":1798285703191},
+ {"id":"emy4fnwmqnbwk","t":"2026-12-26T18:36","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798290383858}
 ]}
