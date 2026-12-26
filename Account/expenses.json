@@ -83,5 +83,6 @@
  {"id":"emy4cv0scaxkb","t":"2026-12-26T17:17","cat":"Vegetables","name":"Vegetables","amount":80,"note":"","m":1798285676988},
  {"id":"emy4cvce7igu7","t":"2026-12-26T17:18","cat":"Chicken","name":"Chicken","amount":200,"note":"","m":1798285692032},
  {"id":"emy4cvl07kljy","t":"2026-12-26T17:18","cat":"Med","name":"Med","amount":10,"note":"","m":1798285703191},
- {"id":"emy4fnwmqnbwk","t":"2026-12-26T18:36","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798290383858}
+ {"id":"emy4fnwmqnbwk","t":"2026-12-26T18:36","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798290383858},
+ {"id":"emy4fo9vavbz2","t":"2026-12-26T18:36","cat":"Peanut","name":"Peanut","amount":50,"note":"","m":1798290401015}
 ]}
