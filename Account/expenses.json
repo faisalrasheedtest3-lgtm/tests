@@ -102,5 +102,6 @@
  {"id":"emy5uvfzmw57f","t":"2026-12-27T18:29","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798376395955},
  {"id":"emy5uvnt4scdj","t":"2026-12-27T18:29","cat":"Coffee","name":"Coffee","amount":30,"note":"","m":1798376406089},
  {"id":"emy5uw71fhay4","t":"2026-12-27T18:30","cat":"Boroline","name":"Boroline","amount":45,"note":"","m":1798376431012},
- {"id":"emy5uw7cgp3cf","t":"2026-12-27T18:30","cat":"Boroline","name":"Boroline","amount":45,"note":"","m":1798376431408}
+ {"id":"emy5uw7cgp3cf","t":"2026-12-27T18:30","cat":"Boroline","name":"Boroline","amount":45,"note":"","m":1798376431408},
+ {"id":"emy5uwihd9lqz","t":"2026-12-27T18:30","cat":"Peanut","name":"Peanut","amount":50,"note":"","m":1798376445842}
 ]}
