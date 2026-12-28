@@ -1,4 +1,4 @@
-{"updated":"2026-12-27T18:32",
+{"updated":"2026-12-28T18:31",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy","emy5uxewwvmlk","emy5uw71fhay4"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -102,5 +102,6 @@
  {"id":"emy5uvfzmw57f","t":"2026-12-27T18:29","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798376395955},
  {"id":"emy5uvnt4scdj","t":"2026-12-27T18:29","cat":"Coffee","name":"Coffee","amount":30,"note":"","m":1798376406089},
  {"id":"emy5uw7cgp3cf","t":"2026-12-27T18:30","cat":"Boroline","name":"Boroline","amount":45,"note":"","m":1798376431408},
- {"id":"emy5uwihd9lqz","t":"2026-12-27T18:30","cat":"Peanut","name":"Peanut","amount":50,"note":"","m":1798376445842}
+ {"id":"emy5uwihd9lqz","t":"2026-12-27T18:30","cat":"Peanut","name":"Peanut","amount":50,"note":"","m":1798376445842},
+ {"id":"emy7acx6jq0kq","t":"2026-12-28T18:31","cat":"Vegetables","name":"Vegetables","amount":140,"note":"","m":1798462871805}
 ]}
