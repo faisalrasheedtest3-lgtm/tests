@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSC Prelims 2027 — Day 1 Kit (Mobile)</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.45;
+    padding-bottom: 48px;
+  }
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(15,23,42,.18);
+  }
+  .top-row {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .top-title { font-size: 15px; font-weight: 800; }
+  .top-sub { font-size: 11px; opacity: 0.85; }
+  .pill {
+    background: rgba(255,255,255,.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 12px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .goal-box {
+    border-left: 4px solid var(--navy);
+    background: #eef2f6;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+  }
+  h2 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--navy);
+  }
+  .syl-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+  }
+  .syl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .syl-name { font-weight: 800; font-size: 13.5px; color: var(--text); }
+  .wt {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .syl-body { font-size: 13px; color: #1e293b; }
+  .trap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 640px) { .trap-grid { grid-template-columns: repeat(2, 1fr); } }
+  .trap {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 13px;
+    background: #fff;
+  }
+  .trap b { display: block; margin-bottom: 3px; color: var(--navy); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.mini {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 520px;
+  }
+  table.mini th {
+    background: #e2e8f0;
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  table.mini td {
+    padding: 6px 8px;
+    border: 1px solid #e2e8f0;
+  }
+  table.mini select, table.mini input[type="text"] {
+    width: 100%;
+    padding: 5px 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 12.5px;
+    background: #fff;
+  }
+  .chk-list { list-style: none; }
+  .chk-list li {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 2px;
+  }
+  .chk-list li:last-child { border-bottom: none; }
+  .chk-list label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+    font-size: 13.5px;
+  }
+  .chk-list input { width: 18px; height: 18px; margin-top: 2px; accent-color: #16a34a; flex: 0 0 auto; }
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .q-subj {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--navy);
+    background: #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+  }
+  .q-text { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; }
+  .opt-lbl {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    background: #f8fafc;
+  }
+  .opt-lbl input { accent-color: var(--navy); }
+  .opt-lbl.correct { background: #dcfce7; border-color: #16a34a; font-weight: 700; }
+  .opt-lbl.wrong { background: #fee2e2; border-color: #dc2626; }
+  .exp {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 12.5px;
+    color: #1e293b;
+    display: none;
+  }
+  .exp.show { display: block; }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+  }
+  .btn-sec {
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid var(--navy);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    width: 100%;
+  }
+  .score-box {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    display: none;
+  }
+  .score-box.show { display: block; }
+  .tag-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tg { background: #dcfce7; color: #166534; }
+  .ty { background: #fef3c7; color: #92400e; }
+  .tr { background: #fee2e2; color: #991b1b; }
+
+  .day-nav {
+    max-width: 860px; margin: 0 auto 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 7px 11px; border-radius: 8px; border: 1px solid #cbd5e1;
+    background: #ffffff; color: #1e3a5f; text-decoration: none;
+    font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  }
+  .nav-btn.home { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+  .nav-btn.disabled { opacity: .45; pointer-events: none; }
+  .done-sync {
+    display: flex; gap: 10px; align-items: center; justify-content: center;
+    margin-bottom: 10px; background: #fff; border: 1px solid #cbd5e1;
+    border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700;
+  }
+  .done-sync input { width: 17px; height: 17px; accent-color: #16a34a; }
+
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-row">
+      <div>
+        <div class="top-title">Day 1 — Syllabus &amp; Note Audit Kit</div>
+        <div class="top-sub">UPSC Prelims 2027 &bull; Mobile Interactive Edition</div>
+      </div>
+      <div class="pill" id="chkPill">0 / 6 Done</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="day-nav">
+      <a class="nav-btn disabled" href="#">← Start</a>
+      <a class="nav-btn home" href="index.html">📅 All Dates</a>
+      <a class="nav-btn" href="day.html?d=2">Day 2 · Dec 30 →</a>
+    </nav>
+    <div class="done-sync">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="syncDone1"> Mark Day 1 Done (syncs with Planner)</label>
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="syncRev1"> Revised</label>
+    </div>
+
+    <section class="card">
+      <div class="goal-box">
+        <strong>Today's Goal (~60–90 min):</strong> Know the exact Prelims syllabus boundary, sort every existing note by subject, and tag what is accurate vs. needs fixing. <strong>Zero new books today.</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Part 1 — Decoded GS Paper I Syllabus</h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">100 MCQs &bull; 200 Marks &bull; 2 hrs &bull; <strong>Cutoff Merit</strong> &bull; +2 correct / &minus;0.67 wrong</p>
+
+      <div class="syl-card">
+        <div class="syl-top"><div class="syl-name">1. Current Events (National &amp; Int'l)</div><span class="wt">12–18 Qs</span></div>
+        <div class="syl-body">Last 12–18 months: schemes, bills/acts, indices, summits, species &amp; places in news, space/defence launches, major SC verdicts.</div>
+      </div>
+      <div class="syl-card">
+        <div class="syl-top"><div class="syl-name">2. History &amp; National Movement</div><span class="wt">14–18 Qs</span></div>
+        <div class="syl-body"><strong>Ancient:</strong> IVC, Vedic, Buddhism &amp; Jainism (★), Mauryas, Guptas, Sangam.<br><strong>Medieval:</strong> Sultanate, Mughals, Vijayanagara, Bhakti &amp; Sufi.<br><strong>Art &amp; Culture:</strong> Temples, caves, dances, music, paintings, UNESCO.<br><strong>Modern (1757–1947):</strong> 1857, reforms, INC, Gandhian era, Acts (1909, 1919, 1935).</div>
+      </div>
+      <div class="syl-card">
+        <div class="syl-top"><div class="syl-name">3. Indian &amp; World Geography</div><span class="wt">10–14 Qs</span></div>
+        <div class="syl-body"><strong>Physical:</strong> Interior, tectonics, landforms, winds, cyclones, ocean currents.<br><strong>India:</strong> Himalayas, plateaus, rivers/dams, monsoon (El Niño/IOD), soils, vegetation, minerals, crops.<br><strong>Mapping (★):</strong> Places in news, straits, seas, peaks, borders.</div>
+      </div>
+      <div class="syl-card">
+        <div class="syl-top"><div class="syl-name">4. Indian Polity &amp; Governance</div><span class="wt">14–18 Qs</span></div>
+        <div class="syl-body">Acts (1773–1947), Preamble, Citizenship, <strong>Fundamental Rights (★)</strong>, DPSP, FD, Amendments &amp; Basic Structure, Federalism, Emergency, President/PM/Parliament, State Govt, Judiciary, 73rd/74th, Constitutional &amp; Non-Constitutional bodies.</div>
+      </div>
+      <div class="syl-card">
+        <div class="syl-top"><div class="syl-name">5. Economic &amp; Social Development</div><span class="wt">14–18 Qs</span></div>
+        <div class="syl-body">GDP/GNP/GVA, Inflation (CPI/WPI), <strong>Monetary Policy &amp; RBI (★)</strong>, Banking/UPI, Markets, Fiscal Policy &amp; Deficits, GST, BoP/Forex, IMF/WB/WTO, Agri/MSP/PDS, HDI/MPI, <strong>Budget 2027–28 &amp; Survey</strong>.</div>
+      </div>
+      <div class="syl-card">
+        <div class="syl-top"><div class="syl-name">6. Environment, Biodiversity &amp; Climate</div><span class="wt">12–16 Qs</span></div>
+        <div class="syl-body">Ecosystem, nutrient cycles, <strong>IUCN &amp; Species in news (★)</strong>, NP/WLS/Biosphere/Ramsar, Acts (WPA 1972, EPA 1986, FCA 1980), Pollution, Climate Change, Ozone, Conventions (UNFCCC, COP, Paris, CBD, CITES, Montreal/Kigali).</div>
+      </div>
+      <div class="syl-card">
+        <div class="syl-top"><div class="syl-name">7. General Science (Applied Sci-Tech)</div><span class="wt">8–12 Qs</span></div>
+        <div class="syl-body">Space/ISRO (orbits, launch vehicles), Biotech (DNA/RNA, CRISPR, GM, vaccines), AI/Quantum/5G/Blockchain, Defence, Nuclear energy, Diseases &amp; public health.</div>
+      </div>
+      <p style="font-size:12.5px; color:#1e293b; background:#eef2f6; padding:8px 10px; border-radius:8px; margin-top:6px;">
+        <strong>Key Insight:</strong> Polity + Economy + Environment + Modern History ≈ <strong>60–65%</strong> of GS-I. Master these 4 pillars first!
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>CSAT — Paper II (Qualifying: 33% / 66 Marks)</h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">80 Qs &bull; 200 Marks &bull; 2 hrs &bull; +2.5 / &minus;0.83 &bull; Safe target: 40–45 accurate attempts (85–100 marks).</p>
+      <div class="syl-card"><div class="syl-name">Reading Comprehension (~25–28 Qs)</div><div class="syl-body">Inference, main idea, assumption. Practice 3–4 passages, 2–3×/week.</div></div>
+      <div class="syl-card"><div class="syl-name">Basic Numeracy &amp; DI</div><div class="syl-body">Number system, %, ratios, averages, P&amp;C, probability, charts. Protect accuracy over speed.</div></div>
+      <div class="syl-card"><div class="syl-name">Logical Reasoning</div><div class="syl-body">Syllogisms, blood relations, puzzles, coding, directions, ranking. Great scoring buffer!</div></div>
+    </section>
+
+    <section class="card">
+      <h2>Part 2 — UPSC's 4 Classic Question Traps</h2>
+      <div class="trap-grid">
+        <div class="trap"><b>1. Extreme Words</b><em>“Only”, “All”, “Always”, “Never”, “Exclusively”</em> — pause and double-check twice!</div>
+        <div class="trap"><b>2. Swapped Bodies / Terms</b>Constitutional vs Statutory power, President vs Governor, or CPI vs WPI.</div>
+        <div class="trap"><b>3. Direction Reversal</b><em>Increases</em> vs <em>decreases</em>, east- vs west-flowing, in-situ vs ex-situ.</div>
+        <div class="trap"><b>4. “How Many Are Correct?”</b><em>Only one / Only two / All three / None</em> cuts blind elimination — clarity wins.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Part 3 — Note Audit Sorting Sheet (Auto-Saved)</h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">
+        <span class="tag-pill tg">GOOD</span> Keep &amp; use &nbsp;
+        <span class="tag-pill ty">NEEDS FIX</span> Paste in chat for audit &nbsp;
+        <span class="tag-pill tr">OUTDATED</span> Archive away
+      </p>
+      <div class="table-scroll">
+        <table class="mini">
+          <thead><tr><th>Subject</th><th>Have?</th><th>Tag</th><th>Core Book</th><th>Action Needed</th></tr></thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Part 4 — Day 1 Action Checklist</h2>
+      <ul class="chk-list" id="chkList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Part 5 — Interactive 5-Q Baseline Mini-Test</h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Leave blank to skip (0 marks). Real UPSC marking: <strong>+2 correct / &minus;0.67 wrong</strong>.</p>
+      <div id="quizWrap"></div>
+      <button class="btn-primary" id="gradeBtn">Check My Score &amp; Explain Traps</button>
+      <button class="btn-sec" id="clearQuizBtn">Clear Quiz</button>
+      <div class="score-box" id="scoreBox"></div>
+    </section>
+
+    <section class="card">
+      <h2>Error-Log Starter (Auto-Saved)</h2>
+      <div class="table-scroll">
+        <table class="mini">
+          <thead><tr><th style="width:20%;">Subject</th><th style="width:40%;">Mistake / Trap</th><th style="width:40%;">Correct Fact / Hook</th></tr></thead>
+          <tbody id="errBody"></tbody>
+        </table>
+      </div>
+    </section>
+  
+    <nav class="day-nav" style="margin-top:12px;">
+      <a class="nav-btn disabled" href="#">← Start</a>
+      <a class="nav-btn home" href="index.html">📅 All Dates</a>
+      <a class="nav-btn" href="day.html?d=2">Day 2 · Dec 30 →</a>
+    </nav>
+
+  </main>
+
+<script>
+const KEY = "upsc2027_day1_v1";
+let st = JSON.parse(localStorage.getItem(KEY) || "{}");
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+
+const SUBJECTS = [
+  ["Polity", "Cl. 11 NCERT + Laxmikanth"],
+  ["Geography", "Cl. 11 NCERTs (2) + Atlas"],
+  ["Modern History", "Spectrum (+ Cl. 12 Themes III)"],
+  ["Economy", "Cl. 11 & 12 NCERTs + Budget"],
+  ["Environment", "PMF IAS or Shankar IAS"],
+  ["Ancient/Med/Art", "Cl. 11 Fine Arts + TN Cl. 11"],
+  ["Sci & Tech + CA", "12–18 mo PT-365 style"],
+  ["CSAT", "Last 10 yrs Official PYQs"]
+];
+
+const CHECKS = [
+  "Read the decoded Prelims Syllabus (GS-I & CSAT) once.",
+  "Put ALL existing notes into 1 physical stack or 1 digital folder.",
+  "Tag every subject's notes above as GOOD / NEEDS FIX / OUTDATED.",
+  "Move duplicate or outdated PDFs into an Archive folder.",
+  "Start your 3-column Error-Log notebook (or use the table below).",
+  "Complete the 5-Question Baseline Mini-Test right below!"
+];
+
+const QUIZ = [
+  {
+    subj: "Polity",
+    q: "Consider the following statements about a Constitutional Amendment Bill under Article 368: (1) It requires the prior permission of the President before introduction. (2) The President is bound to give assent once duly passed. (3) There is a provision for a joint sitting in case of deadlock. How many statements are correct?",
+    opts: ["Only one", "Only two", "All three", "None"],
+    ans: 0,
+    exp: "<strong>Correct: (A) Only one (Statement 2 only).</strong> Under Art. 368, <em>no</em> prior presidential permission is needed, and there is <em>no</em> joint sitting. Under the 24th Amendment (1971), the President <strong>must</strong> give assent."
+  },
+  {
+    subj: "Modern History",
+    q: "Which Act abolished the East India Company and transferred powers of governance directly to the British Crown?",
+    opts: ["Charter Act of 1853", "Government of India Act, 1858", "Indian Councils Act, 1861", "Government of India Act, 1919"],
+    ans: 1,
+    exp: "<strong>Correct: (B) Government of India Act, 1858.</strong> Passed right after the Revolt of 1857, it ended Company rule and created the Secretary of State for India and the office of Viceroy."
+  },
+  {
+    subj: "Geography",
+    q: "Which of the following rivers flows through a rift valley and drains into the Arabian Sea?",
+    opts: ["Mahanadi", "Godavari", "Narmada", "Kaveri"],
+    ans: 2,
+    exp: "<strong>Correct: (C) Narmada.</strong> Narmada (and Tapi) flow westward through rift valleys into the Arabian Sea; Mahanadi, Godavari, and Kaveri are east-flowing rivers draining into the Bay of Bengal."
+  },
+  {
+    subj: "Economy",
+    q: "If the Reserve Bank of India (RBI) increases the Repo Rate, what is the most likely immediate effect?",
+    opts: ["Borrowing becomes cheaper for banks", "Money supply tends to tighten to curb inflation", "CRR automatically drops to zero", "Fiscal deficit is eliminated"],
+    ans: 1,
+    exp: "<strong>Correct: (B).</strong> Higher Repo Rate makes bank borrowing from RBI costlier, raising loan rates and tightening liquidity/money supply to cool inflation."
+  },
+  {
+    subj: "Environment",
+    q: "Consider the pairs: (1) In-situ conservation — National Park, (2) Ex-situ conservation — Botanical Garden, (3) In-situ conservation — Seed Bank. How many pairs are correctly matched?",
+    opts: ["Only one", "Only two", "All three", "None"],
+    ans: 1,
+    exp: "<strong>Correct: (B) Only two (Pairs 1 & 2).</strong> A <strong>Seed Bank</strong> stores seeds outside natural habitats, so it is <em>ex-situ</em> conservation (classic direction-swap trap!)."
+  }
+];
+
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+// Audit table
+document.getElementById("auditBody").innerHTML = SUBJECTS.map((s, i) => `
+  <tr>
+    <td><strong>${esc(s[0])}</strong></td>
+    <td><select data-k="h_${i}"><option value="">-</option><option value="Y" ${st["h_"+i]==="Y"?"selected":""}>Yes</option><option value="N" ${st["h_"+i]==="N"?"selected":""}>No</option></select></td>
+    <td><select data-k="t_${i}"><option value="">Tag</option><option value="G" ${st["t_"+i]==="G"?"selected":""}>GOOD</option><option value="Y" ${st["t_"+i]==="Y"?"selected":""}>FIX</option><option value="R" ${st["t_"+i]==="R"?"selected":""}>SCRAP</option></select></td>
+    <td>${esc(s[1])}</td>
+    <td><input type="text" placeholder="Notes..." data-k="n_${i}" value="${esc(st["n_"+i]||"")}"></td>
+  </tr>`).join("");
+
+// Checklist
+function updChk() {
+  let c = 0; CHECKS.forEach((_, i) => { if (st["c_"+i]) c++; });
+  document.getElementById("chkPill").textContent = `${c} / ${CHECKS.length} Done`;
+}
+document.getElementById("chkList").innerHTML = CHECKS.map((txt, i) => `
+  <li><label><input type="checkbox" data-k="c_${i}" ${st["c_"+i]?"checked":""}><span>${esc(txt)}</span></label></li>`).join("");
+
+// Error log
+document.getElementById("errBody").innerHTML = Array.from({length:5}, (_, i) => `
+  <tr>
+    <td><input type="text" placeholder="Subject" data-k="es_${i}" value="${esc(st["es_"+i]||"")}"></td>
+    <td><input type="text" placeholder="Trap / error..." data-k="em_${i}" value="${esc(st["em_"+i]||"")}"></td>
+    <td><input type="text" placeholder="Correct fact..." data-k="ec_${i}" value="${esc(st["ec_"+i]||"")}"></td>
+  </tr>`).join("");
+
+document.querySelectorAll("[data-k]").forEach(el => {
+  el.onchange = el.oninput = () => {
+    st[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value;
+    save();
+    updChk();
+  };
+});
+
+// Quiz
+function renderQuiz() {
+  document.getElementById("quizWrap").innerHTML = QUIZ.map((q, qi) => `
+    <div class="q-card" id="qc_${qi}">
+      <span class="q-subj">Q${qi+1} &bull; ${esc(q.subj)}</span>
+      <div class="q-text">${esc(q.q)}</div>
+      ${q.opts.map((opt, oi) => `
+        <label class="opt-lbl" id="opt_${qi}_${oi}">
+          <input type="radio" name="q_${qi}" value="${oi}">
+          <span>(${String.fromCharCode(65+oi)}) ${esc(opt)}</span>
+        </label>`).join("")}
+      <div class="exp" id="exp_${qi}">${q.exp}</div>
+    </div>`).join("");
+}
+
+document.getElementById("gradeBtn").onclick = () => {
+  let corr = 0, wrong = 0, skip = 0;
+  QUIZ.forEach((q, qi) => {
+    const sel = document.querySelector(`input[name="q_${qi}"]:checked`);
+    q.opts.forEach((_, oi) => {
+      const lbl = document.getElementById(`opt_${qi}_${oi}`);
+      lbl.classList.remove("correct", "wrong");
+      if (oi === q.ans) lbl.classList.add("correct");
+    });
+    if (!sel) { skip++; }
+    else if (Number(sel.value) === q.ans) { corr++; }
+    else {
+      wrong++;
+      document.getElementById(`opt_${qi}_${sel.value}`).classList.add("wrong");
+    }
+    document.getElementById(`exp_${qi}`).classList.add("show");
+  });
+  const score = (corr * 2 - wrong * (2/3)).toFixed(2);
+  const sb = document.getElementById("scoreBox");
+  sb.innerHTML = `Score: ${score} / 10 &nbsp;|&nbsp; Correct: ${corr} &bull; Wrong: ${wrong} &bull; Skipped: ${skip}`;
+  sb.classList.add("show");
+  sb.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+
+document.getElementById("clearQuizBtn").onclick = () => {
+  renderQuiz();
+  document.getElementById("scoreBox").classList.remove("show");
+};
+
+renderQuiz();
+updChk();
+</script>
+
+<script>
+(function(){
+  const PK = "upsc2027_planner_v1";
+  const ps = JSON.parse(localStorage.getItem(PK) || "{}");
+  const dEl = document.getElementById("syncDone1");
+  const rEl = document.getElementById("syncRev1");
+  dEl.checked = !!ps.d_1; rEl.checked = !!ps.r_1;
+  dEl.onchange = () => { ps.d_1 = dEl.checked; localStorage.setItem(PK, JSON.stringify(ps)); };
+  rEl.onchange = () => { ps.r_1 = rEl.checked; localStorage.setItem(PK, JSON.stringify(ps)); };
+})();
+</script>
+
+</body>
+</html>
