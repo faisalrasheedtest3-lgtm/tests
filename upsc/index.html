@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSC Prelims 2027 — Master Planner</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --sunday: #eff6ff;
+    --done-bg: #f0fdf4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+    font-size: 15px;
+    padding-bottom: 48px;
+  }
+  .top-bar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--navy); color: #fff;
+    padding: 12px 14px 10px;
+    box-shadow: 0 2px 8px rgba(15,23,42,.18);
+  }
+  .top-row {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; max-width: 980px; margin: 0 auto;
+  }
+  .top-title { font-size: 15px; font-weight: 800; }
+  .top-sub { font-size: 11px; opacity: .88; }
+  .progress-pill {
+    background: rgba(255,255,255,.16);
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .progress-track {
+    max-width: 980px; margin: 8px auto 0; height: 6px;
+    background: rgba(255,255,255,.22); border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; width: 0%; background: #4ade80; transition: width .2s ease; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; margin-bottom: 12px;
+  }
+  .quick-nav {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .q-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #eef2f6; color: var(--navy); text-decoration: none;
+    border: 1px solid #cbd5e1; padding: 7px 11px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 700;
+  }
+  .q-link.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .dates-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px;
+  }
+  @media (min-width: 640px) { .dates-grid { grid-template-columns: repeat(4, 1fr); } }
+  .date-tile {
+    border: 1px solid var(--border); border-left: 4px solid var(--navy);
+    border-radius: 8px; padding: 8px 10px; background: #f8fafc;
+  }
+  .date-tile .lbl { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .date-tile .val { font-size: 14px; font-weight: 800; margin-top: 1px; }
+  .date-tile .note { font-size: 11px; color: var(--muted); }
+  .controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .search-input {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 10px; font-size: 14px; background: #fff;
+  }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .chip {
+    flex: 0 0 auto; border: 1px solid var(--border); background: #fff;
+    color: var(--text); padding: 6px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  details.acc {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+  }
+  details.acc summary {
+    list-style: none; cursor: pointer; padding: 12px 14px;
+    font-weight: 700; font-size: 14px; background: #f8fafc;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc summary::after { content: "▾"; color: var(--muted); }
+  details.acc[open] summary::after { content: "▴"; }
+  .acc-body { padding: 12px 14px; border-top: 1px solid var(--border); font-size: 13.5px; }
+  .block-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 14px; overflow: hidden;
+  }
+  .block-head { background: var(--navy); color: #fff; padding: 11px 14px; }
+  .block-head h2 { font-size: 15px; font-weight: 800; }
+  .block-head .meta { font-size: 11.5px; opacity: .9; margin-top: 2px; }
+  .block-src {
+    background: #eef2f6; color: #1e293b; padding: 7px 14px;
+    font-size: 12px; border-bottom: 1px solid var(--border);
+  }
+  .day-list { display: flex; flex-direction: column; }
+  .day-item {
+    padding: 11px 12px; border-bottom: 1px solid #e2e8f0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .day-item:last-child { border-bottom: none; }
+  .day-item.sunday { background: var(--sunday); }
+  .day-item.is-done { background: var(--done-bg); }
+  .day-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .date-link {
+    font-size: 12.5px; font-weight: 800; color: var(--navy);
+    text-decoration: none; border-bottom: 1.5px dotted var(--navy);
+    padding-bottom: 1px;
+  }
+  .date-link:hover { color: #1d4ed8; border-bottom-style: solid; }
+  .ready-dot {
+    display: inline-block; background: #dcfce7; color: #166534;
+    font-size: 9.5px; font-weight: 800; padding: 1px 6px;
+    border-radius: 999px; margin-left: 5px; vertical-align: middle;
+  }
+  .sun-tag {
+    display: inline-block; background: #dbeafe; color: #1e40af;
+    font-size: 9.5px; font-weight: 700; padding: 1px 6px;
+    border-radius: 999px; margin-left: 4px; vertical-align: middle;
+  }
+  .day-checks { display: flex; gap: 8px; align-items: center; }
+  .chk-lbl {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11.5px; font-weight: 700; color: #334155;
+    cursor: pointer; padding: 3px 7px; border: 1px solid var(--border);
+    border-radius: 6px; background: #fff;
+  }
+  .chk-lbl input { width: 15px; height: 15px; accent-color: #16a34a; }
+  .day-primary { font-size: 13.8px; font-weight: 600; }
+  .day-sec { font-size: 12.5px; color: var(--muted); }
+  .day-target {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: var(--navy); background: #eef2f6; padding: 2px 8px;
+    border-radius: 6px; align-self: flex-start;
+  }
+  @media (min-width: 760px) {
+    .day-item {
+      display: grid; grid-template-columns: 165px 1fr 210px 125px 115px;
+      align-items: center; gap: 10px; padding: 8px 12px;
+    }
+    .day-top { display: contents; }
+    .day-checks { justify-content: flex-end; }
+    .day-target { justify-self: start; }
+  }
+  .table-scroll { overflow-x: auto; }
+  table.mini { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 500px; }
+  table.mini th { background: #e2e8f0; padding: 6px 8px; border: 1px solid var(--border); text-align: left; }
+  table.mini td { padding: 6px 8px; border: 1px solid #e2e8f0; }
+  table.mini input[type="text"] { width: 100%; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px; font-size: 12px; }
+  .btn {
+    border: 1px solid #b91c1c; background: #fff; color: #b91c1c;
+    padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-row">
+      <div>
+        <div class="top-title">UPSC Prelims 2027 — Master Planner</div>
+        <div class="top-sub">Tap any Date to open its day page &amp; move ← / →</div>
+      </div>
+      <div class="progress-pill" id="progPill">0 / 123 Done</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div style="font-size:12px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:.5px;">Quick Links &amp; Printable PDFs</div>
+      <div class="quick-nav">
+        <a class="q-link primary" href="day-001.html">▶ Open Day 1 Study Kit</a>
+        <a class="q-link" href="day.html?d=2">Day 2 →</a>
+        <a class="q-link" href="pdfs/UPSC_Prelims_2027_Master_Planner.pdf">📄 Planner PDF</a>
+        <a class="q-link" href="pdfs/UPSC_Prelims_2027_Day_1_Kit.pdf">📄 Day 1 PDF</a>
+      </div>
+      <div class="dates-grid">
+        <div class="date-tile"><div class="lbl">Notification</div><div class="val">12–13 Jan 2027</div><div class="note">Check upsc.gov.in</div></div>
+        <div class="date-tile"><div class="lbl">Apply Deadline</div><div class="val">~2 Feb 2027</div><div class="note">Apply early</div></div>
+        <div class="date-tile"><div class="lbl">Prelims Exam</div><div class="val">22–23 May 2027</div><div class="note">GS-I + CSAT (1 Day)</div></div>
+        <div class="date-tile"><div class="lbl">Daily Target</div><div class="val">5–6 hrs / day</div><div class="note">123 + 22 Days</div></div>
+      </div>
+    </section>
+
+    <details class="acc">
+      <summary>Minimal Booklist, Exam Pattern &amp; 5 Golden Rules</summary>
+      <div class="acc-body">
+        <p style="margin-bottom:8px;"><strong>GS-I:</strong> 100 Qs / 200 Marks (Merit) &bull; <strong>CSAT:</strong> 80 Qs / 200 Marks (Qualifying 33% / 66) &bull; Negative: <strong>&minus;1/3</strong></p>
+        <div class="table-scroll">
+          <table class="mini">
+            <thead><tr><th>Subject</th><th>1 Primary Source Only</th><th>Have</th><th>Read 1</th><th>Rev 1</th></tr></thead>
+            <tbody id="bookBody"></tbody>
+          </table>
+        </div>
+        <ol style="margin:10px 0 0 18px;">
+          <li><strong>One book, multiple revisions</strong> beats five books read once.</li>
+          <li><strong>Fix old notes, don't rewrite pretty pages.</strong></li>
+          <li><strong>Solve official PYQs</strong> right after every chapter.</li>
+          <li><strong>Never skip CSAT:</strong> 2–3 sessions every week.</li>
+          <li><strong>Missed a day?</strong> Absorb it into the upcoming <strong>Sunday buffer</strong>.</li>
+        </ol>
+      </div>
+    </details>
+
+    <section class="controls">
+      <input type="search" id="searchBox" class="search-input" placeholder="Search topic (e.g., Fundamental Rights, Monsoon, Budget, CSAT, Mock)...">
+      <div class="chips" id="chipBar"></div>
+    </section>
+
+    <div id="blocksContainer"></div>
+
+    <details class="acc">
+      <summary>Bonus: May 1 – May 22, 2027 Final 3-Week Sprint</summary>
+      <div class="acc-body">
+        <div class="table-scroll">
+          <table class="mini">
+            <thead><tr><th>Window</th><th>Rapid Revision Focus</th><th>Test / Drill</th><th>Done</th></tr></thead>
+            <tbody id="mayBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Mock Test &amp; CSAT Score Tracker (Auto-Saved)</summary>
+      <div class="acc-body">
+        <div class="table-scroll">
+          <table class="mini">
+            <thead><tr><th>Test</th><th>Date</th><th>Score / 200</th><th>Weak Area / Trap</th><th>Rev?</th></tr></thead>
+            <tbody id="mockBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Quick Error-Log Starter (Auto-Saved)</summary>
+      <div class="acc-body">
+        <div class="table-scroll">
+          <table class="mini">
+            <thead><tr><th style="width:18%;">Subject</th><th style="width:41%;">Mistake / Trap</th><th style="width:41%;">Correct Fact / Hook</th></tr></thead>
+            <tbody id="errBody"></tbody>
+          </table>
+        </div>
+        <button class="btn" id="resetBtn">Reset All Saved Data</button>
+      </div>
+    </details>
+  </main>
+
+<script>
+const BLOCKS = [{"title": "Warm-Up Phase — Setup, Note Audit & Baseline", "dates": "Dec 29 – Dec 31, 2026", "days": "3 Days", "source": "UPSC Prelims Syllabus + Last 3 Years' GS-I & CSAT Papers", "rows": [[1, "Tue, Dec 29", "Print/save Prelims syllabus; sort all existing notes by subject", "Tag old notes: Good / Needs Fix / Outdated", "Zero new books bought", false], [2, "Wed, Dec 30", "Skim last 3 years' Prelims GS-I papers (2024–2026)", "Diagnostic: 1 CSAT passage + 10 quant Qs (untimed)", "Spot weak subjects", false], [3, "Thu, Dec 31", "Gather core books only (Laxmikanth, Geo NCERTs, Spectrum, Eco)", "Set up 1 Error-Log notebook (physical or digital)", "Ready for Day 4 (Jan 1)", false]]}, {"title": "Block A — Indian Polity & Governance", "dates": "Jan 1 – Jan 20, 2027", "days": "20 Days", "source": "Class 11 NCERT (Indian Constitution at Work) + M. Laxmikanth", "rows": [[4, "Fri, Jan 1", "Historical background (1773–1947 Acts) + Making of Constitution", "Audit old Polity notes (Part 1)", "15 Polity PYQs", false], [5, "Sat, Jan 2", "Salient features, Preamble, Union & Territory, Citizenship", "CSAT: Reading Comprehension (3 passages)", "15 Polity PYQs", false], [6, "Sun, Jan 3", "WEEKLY REVISION: Jan 1–2 topics + Fix weak notes", "Current Affairs weekly recap", "25 MCQs + Error Log", true], [7, "Mon, Jan 4", "Fundamental Rights (Art. 12–22: Equality & Freedom)", "Recall Preamble keywords & key Amendments", "15 Polity PYQs", false], [8, "Tue, Jan 5", "Fundamental Rights (Art. 23–35: Writs) + DPSPs + Fundamental Duties", "CSAT: Number System basics", "20 Polity PYQs", false], [9, "Wed, Jan 6", "Amendment procedure & Basic Structure Doctrine (Kesavananda etc.)", "Revise FR vs. DPSP differences", "15 Polity PYQs", false], [10, "Thu, Jan 7", "Parliamentary System, Federal System, Centre-State Relations", "CSAT: Percentages & Ratios", "15 Polity PYQs", false], [11, "Fri, Jan 8", "Inter-State Relations & Emergency Provisions (Art. 352, 356, 360)", "Audit old notes: Federalism / Emergency", "15 Polity PYQs", false], [12, "Sat, Jan 9", "President, Vice-President, Prime Minister, Council of Ministers", "CSAT: Reading Comprehension (3 passages)", "20 Polity PYQs", false], [13, "Sun, Jan 10", "WEEKLY REVISION: Jan 4–9 topics + Update short notes", "Current Affairs weekly recap", "30 MCQs + Error Log", true], [14, "Mon, Jan 11", "Parliament: Structure, Sessions, Motions, Legislative Procedure", "Recall President vs. Governor powers", "20 Polity PYQs", false], [15, "Tue, Jan 12", "Parliament: Money/Financial Bills, Budget, Committees, Privileges", "CSAT: Averages & Mixtures", "20 Polity PYQs", false], [16, "Wed, Jan 13", "[CHECK NOTIFICATION] Governor, CM & State Legislature", "Revise Money Bill vs. Ordinary Bill", "15 Polity PYQs", false], [17, "Thu, Jan 14", "Supreme Court, High Courts, Judicial Review, PIL, Tribunals", "CSAT: Syllogisms & Blood Relations", "20 Polity PYQs", false], [18, "Fri, Jan 15", "Panchayati Raj (73rd), Municipalities (74th), 5th & 6th Schedules", "Revise Schedules 1–12 & key Parts", "20 Polity PYQs", false], [19, "Sat, Jan 16", "Constitutional Bodies: ECI, UPSC, FC, CAG, AG, NCSC/NCST/NCBC", "CSAT: Reading Comprehension (4 passages)", "20 Polity PYQs", false], [20, "Sun, Jan 17", "WEEKLY REVISION: Jan 11–16 topics", "Current Affairs weekly recap", "30 MCQs + Error Log", true], [21, "Mon, Jan 18", "Non-Constitutional Bodies: NITI, NHRC, CVC, CIC, Lokpal, CBI", "Audit remaining old Polity notes", "15 Polity PYQs", false], [22, "Tue, Jan 19", "Key Amendments: 42, 44, 52, 61, 73, 74, 86, 101st–106th", "CSAT: Speed-Time-Distance basics", "20 Polity PYQs", false], [23, "Wed, Jan 20", "POLITY CONSOLIDATION: Revise full Polity short notes + Error Log", "Sectional Test #1: Polity (100 Qs)", "Analyse all mistakes", false]]}, {"title": "Block B — Geography & Mapping", "dates": "Jan 21 – Feb 7, 2027", "days": "18 Days", "source": "Class 11 NCERTs (Physical Geo + India: Physical Env.) + School Atlas", "rows": [[24, "Thu, Jan 21", "Earth interior, Plate Tectonics, Earthquakes, Volcanoes, Rocks", "Audit old Geo notes + Atlas setup", "15 Geo PYQs", false], [25, "Fri, Jan 22", "Geomorphic processes & Landforms (River, Glacial, Wind, Coastal, Karst)", "CSAT: Reading Comprehension (3 passages)", "15 Geo PYQs", false], [26, "Sat, Jan 23", "Atmosphere composition, Insolation, Heat Budget, Temp. inversion", "Polity flashcard recall (20 min)", "15 Geo PYQs", false], [27, "Sun, Jan 24", "WEEKLY REVISION: Jan 21–23 + Submit UPSC 2027 Application", "Current Affairs weekly recap", "25 MCQs + Map quiz", true], [28, "Mon, Jan 25", "Pressure belts, Winds, Air Masses, Fronts, Cyclones (Trop. vs Temp.)", "Map: Straits & Seas (Middle East, SE Asia)", "15 Geo PYQs", false], [29, "Tue, Jan 26", "Humidity, Clouds, Precipitation & World Climatic Regions (Koeppen)", "CSAT: Data Interpretation basics", "15 Geo PYQs", false], [30, "Wed, Jan 27", "Oceanography: Relief, Temp., Salinity, Currents, Tides, Corals", "Map: Ocean currents & major ports", "20 Geo PYQs", false], [31, "Thu, Jan 28", "India: Location, Borders, Physiographic Divisions (Himalayas, Plains)", "CSAT: Permutation & Combination basics", "15 Geo PYQs", false], [32, "Fri, Jan 29", "India: Peninsular Plateau, Ghats, Coastal Plains, Islands, Passes", "Map: Peaks, Passes, Hills (N to S)", "20 Geo PYQs", false], [33, "Sat, Jan 30", "India: Drainage — Himalayan rivers (Indus, Ganga, Brahmaputra)", "CSAT: Reading Comprehension (3 passages)", "20 Geo PYQs", false], [34, "Sun, Jan 31", "WEEKLY REVISION: Jan 25–30 + River/Pass map drill", "Current Affairs monthly recap (Jan)", "30 MCQs + Error Log", true], [35, "Mon, Feb 1", "[APP DEADLINE TOMORROW] Peninsular rivers & major dams/projects", "Map: East- vs West-flowing rivers", "15 Geo PYQs", false], [36, "Tue, Feb 2", "Indian Monsoon mechanism, El Nino/La Nina/IOD, Seasons, Rainfall", "CSAT: Coding-Decoding & Series", "20 Geo PYQs", false], [37, "Wed, Feb 3", "Indian Soils (Alluvial, Black, Red, Laterite) & Natural Vegetation", "Polity flashcard recall (20 min)", "15 Geo PYQs", false], [38, "Thu, Feb 4", "Resources: Minerals, Energy (Coal/Oil/Gas/Solar/Wind), Cropping", "CSAT: Reading Comprehension (3 passages)", "15 Geo PYQs", false], [39, "Fri, Feb 5", "World Mapping: Places in news (Europe, Africa, Middle East, S. America)", "Map: Deserts, Plateaus, Lakes", "20 Mapping PYQs", false], [40, "Sat, Feb 6", "India Mapping: States, Tropic of Cancer, IST, Ramsar/BR overview", "Audit remaining old Geo notes", "20 Geo PYQs", false], [41, "Sun, Feb 7", "GEOGRAPHY CONSOLIDATION: Full Geo notes + Sectional Test #2 (100 Qs)", "Current Affairs weekly recap", "Analyse all mistakes", true]]}, {"title": "Block C — Modern Indian History", "dates": "Feb 8 – Feb 24, 2027", "days": "17 Days", "source": "Spectrum (A Brief History of Modern India) + Class 12 Themes Part III", "rows": [[42, "Mon, Feb 8", "Decline of Mughals, Europeans, Carnatic Wars, Plassey & Buxar", "Audit old Modern History notes", "15 History PYQs", false], [43, "Tue, Feb 9", "British Expansion (Subsidiary Alliance, Lapse), Land Revenue Systems", "CSAT: Ratio, Proportion & Ages", "15 History PYQs", false], [44, "Wed, Feb 10", "Economic impact of British rule; Tribal & Peasant movements", "Geography map recall (15 min)", "15 History PYQs", false], [45, "Thu, Feb 11", "Revolt of 1857 (causes, centres, leaders, impact) + 1858 Act", "CSAT: Reading Comprehension (3 passages)", "15 History PYQs", false], [46, "Fri, Feb 12", "Socio-Religious Reforms (Brahmo, Arya, Aligarh, Satyashodhak, etc.)", "Build 1-page Leader–Org–Book table", "20 History PYQs", false], [47, "Sat, Feb 13", "Pre-INC orgs, Formation of INC (1885), Moderate Phase (1885–1905)", "CSAT: Seating Arrangement & Puzzles", "15 History PYQs", false], [48, "Sun, Feb 14", "WEEKLY REVISION: Feb 8–13 topics + Chronology drill", "Current Affairs weekly recap", "30 MCQs + Error Log", true], [49, "Mon, Feb 15", "Bengal Partition (1905), Swadeshi, Surat Split, Rev. Phase I, Home Rule", "Polity quick recall (20 min)", "20 History PYQs", false], [50, "Tue, Feb 16", "Gandhi: Champaran, Kheda, Ahmedabad, Rowlatt, Jallianwala Bagh", "CSAT: Probability basics", "20 History PYQs", false], [51, "Wed, Feb 17", "NCM & Khilafat, Swarajists, Simon, Nehru Report, Lahore (1929)", "Timeline drill: 1905–1930", "20 History PYQs", false], [52, "Thu, Feb 18", "Civil Disobedience (Dandi), RTCs, Gandhi-Irwin, Poona Pact", "CSAT: Reading Comprehension (4 passages)", "20 History PYQs", false], [53, "Fri, Feb 19", "1935 Act, Ministries, Cripps, Quit India (1942), INA, Cabinet Mission", "Revise Acts: 1909, 1919, 1935", "20 History PYQs", false], [54, "Sat, Feb 20", "Mountbatten Plan, Independence (1947), Governor-Generals & Viceroys", "CSAT: Profit, Loss & Simple Interest", "15 History PYQs", false], [55, "Sun, Feb 21", "WEEKLY REVISION: Feb 15–20 topics + Revise 1-page tables", "Current Affairs weekly recap", "30 MCQs + Error Log", true], [56, "Mon, Feb 22", "Press, Education, Labour movements, Key INC Sessions (year/pres.)", "Audit remaining old History notes", "20 History PYQs", false], [57, "Tue, Feb 23", "Full chronology revision (1757–1947) + Personalities & Newspapers", "CSAT: Reading Comprehension (3 passages)", "20 History PYQs", false], [58, "Wed, Feb 24", "HISTORY CONSOLIDATION: Sectional Test #3 (Modern History, 100 Qs)", "Review Error Log", "Analyse all mistakes", false]]}, {"title": "Block D — Indian Economy + Union Budget 2027–28", "dates": "Feb 25 – Mar 14, 2027", "days": "18 Days", "source": "Class 11 & 12 Eco NCERTs + 1 concise ref + Budget & Eco Survey", "rows": [[59, "Thu, Feb 25", "National Income: GDP, GNP, NNP, GVA, Base Year, Nominal vs Real", "Audit old Economy notes", "15 Eco PYQs", false], [60, "Fri, Feb 26", "Growth vs Development, Inclusive Growth, FYPs, NITI Aayog", "CSAT: Compound Interest basics", "15 Eco PYQs", false], [61, "Sat, Feb 27", "Inflation: CPI, WPI, Core/Headline, Deflation, Stagflation, Phillips", "Modern History quick recall (20 min)", "20 Eco PYQs", false], [62, "Sun, Feb 28", "WEEKLY REVISION: Feb 25–27 topics", "Current Affairs monthly recap (Feb)", "25 MCQs + Error Log", true], [63, "Mon, Mar 1", "Monetary Policy: RBI, Repo, Reverse Repo, SDF, CRR, SLR, OMO, MPC", "CSAT: Reading Comprehension (3 passages)", "20 Eco PYQs", false], [64, "Tue, Mar 2", "Banking: Commercial Banks, NPAs, Basel, NBFCs, Payment Banks, UPI", "Revise Money Supply (M0–M3)", "20 Eco PYQs", false], [65, "Wed, Mar 3", "Financial Markets: Money (T-Bills, CP, CD) vs Capital (SEBI, Bonds)", "CSAT: Directions & Ranking", "15 Eco PYQs", false], [66, "Thu, Mar 4", "Fiscal Policy: Revenue vs Capital, Deficits (FD/RD/PD), FRBM Act", "Polity recall: Art. 112, Money Bill", "20 Eco PYQs", false], [67, "Fri, Mar 5", "Taxation: Direct vs Indirect, GST, Progressive/Regressive, Laffer", "CSAT: Reading Comprehension (4 passages)", "15 Eco PYQs", false], [68, "Sat, Mar 6", "BoP (Current vs Capital), Exchange Rate (NEER/REER), Forex", "Geography map recall (15 min)", "20 Eco PYQs", false], [69, "Sun, Mar 7", "WEEKLY REVISION: Mar 1–6 topics", "Current Affairs weekly recap", "30 MCQs + Error Log", true], [70, "Mon, Mar 8", "Int'l Orgs: IMF, World Bank, WTO (Subsidy boxes), ADB, AIIB, NDB", "CSAT: Data Sufficiency basics", "20 Eco PYQs", false], [71, "Tue, Mar 9", "Agriculture: MSP, Procurement, PDS, Subsidies, Cropping, Land Ref.", "Revise Eco terms glossary", "15 Eco PYQs", false], [72, "Wed, Mar 10", "Industry, Infrastructure (PPP: BOT, HAM), PLI, Services sector", "CSAT: Reading Comprehension (3 passages)", "15 Eco PYQs", false], [73, "Thu, Mar 11", "Poverty, Unemployment (LFPR, WPR), HDI, MPI, Gini Coefficient", "Audit remaining old Eco notes", "15 Eco PYQs", false], [74, "Fri, Mar 12", "Union Budget 2027–28 Highlights (schemes, deficit, allocations)", "CSAT: Timed 40-min Quant + RC set", "20 Current Eco Qs", false], [75, "Sat, Mar 13", "Economic Survey Highlights (macro trends, sectors, key themes)", "Revise graphs & trend direction only", "15 Current Eco Qs", false], [76, "Sun, Mar 14", "ECONOMY CONSOLIDATION: Sectional Test #4 (Economy, 100 Qs)", "Review Error Log", "Analyse all mistakes", true]]}, {"title": "Block E — Environment & Ecology", "dates": "Mar 15 – Mar 26, 2027", "days": "12 Days", "source": "1 concise standard book (PMF IAS / Shankar IAS) + Current Affairs", "rows": [[77, "Mon, Mar 15", "Ecology basics, Ecosystem, Food Chain/Web, Pyramids, Biomag.", "Audit old Environment notes", "15 Env PYQs", false], [78, "Tue, Mar 16", "Nutrient cycles (C, N, P, S), Succession, Ecotone, Niche, Biomes", "CSAT: Reading Comprehension (4 passages)", "15 Env PYQs", false], [79, "Wed, Mar 17", "Biodiversity: Levels, Hotspots, IUCN Red List, Invasive species", "Map: Biodiversity hotspots of India", "20 Env PYQs", false], [80, "Thu, Mar 18", "In-situ vs Ex-situ: National Parks, WLS, Biosphere Reserves, Tigers", "CSAT: Full-section RC (30 min)", "20 Env PYQs", false], [81, "Fri, Mar 19", "Wetlands, Ramsar Sites (India focus), Mangroves, Coral Bleaching", "Map: Major National Parks & Ramsar", "20 Env PYQs", false], [82, "Sat, Mar 20", "Env. Acts: EPA 1986, WPA 1972, FCA 1980, EIA, NGT, BDA", "Economy quick recall (20 min)", "20 Env PYQs", false], [83, "Sun, Mar 21", "WEEKLY REVISION: Mar 15–20 + Species-in-news list", "Current Affairs weekly recap", "30 MCQs + Error Log", true], [84, "Mon, Mar 22", "Pollution (Air, Water, Soil, E-waste, Plastic), AQI, Bioremediation", "CSAT: Timed 40-min Math set", "15 Env PYQs", false], [85, "Tue, Mar 23", "Climate Change: GHGs, GWP, Ocean Acidification, Ozone", "Revise Montreal & Kigali protocols", "20 Env PYQs", false], [86, "Wed, Mar 24", "Conventions: UNFCCC, COP, Paris, CBD, CITES, CMS, Basel/Rotterdam", "Make 1-page Convention table", "20 Env PYQs", false], [87, "Thu, Mar 25", "Renewable Energy, Hydrogen, Carbon Credit, Net-Zero, India NDCs", "Audit remaining old Env notes", "15 Env PYQs", false], [88, "Fri, Mar 26", "ENVIRONMENT CONSOLIDATION: Sectional Test #5 (100 Qs)", "Review Error Log", "Analyse all mistakes", false]]}, {"title": "Block F — Ancient, Medieval History & Art/Culture", "dates": "Mar 27 – Apr 7, 2027", "days": "12 Days", "source": "Class 11 Fine Arts NCERT + selective Ancient/Medieval (TN Class 11 / RS Sharma)", "rows": [[89, "Sat, Mar 27", "Prehistory & Indus Valley Civilization (sites, seals, planning, trade)", "Audit old Ancient/Culture notes", "15 History PYQs", false], [90, "Sun, Mar 28", "WEEKLY REVISION: Env error log + IVC summary", "Current Affairs weekly recap", "25 MCQs", true], [91, "Mon, Mar 29", "Vedic Period (Early vs Later), Terms, Society, Mahajanapadas", "CSAT: Reading Comprehension (4 passages)", "15 History PYQs", false], [92, "Tue, Mar 30", "BUDDHISM & JAINISM (teachings, councils, sects, texts, art) ★", "Build 1-page comparison chart", "25 History PYQs", false], [93, "Wed, Mar 31", "Mauryan Empire (Ashoka edicts, admin), Post-Mauryan (Satavahana/Kushana)", "Current Affairs monthly recap (Mar)", "20 History PYQs", false], [94, "Thu, Apr 1", "Gupta Period (lit., science, admin), Sangam Age, Pallavas & Cholas", "CSAT: Timed 45-min Reasoning set", "20 History PYQs", false], [95, "Fri, Apr 2", "Delhi Sultanate & Mughal Admin (terms, officers, revenue, mansabdari)", "Environment quick recall (20 min)", "20 History PYQs", false], [96, "Sat, Apr 3", "Vijayanagara Empire, Bhakti & Sufi Movements (saints, philosophies)", "CSAT: Reading Comprehension (4 passages)", "20 History PYQs", false], [97, "Sun, Apr 4", "WEEKLY REVISION: Ancient + Medieval key terms & texts", "Current Affairs weekly recap", "30 MCQs + Error Log", true], [98, "Mon, Apr 5", "Temple Architecture (Nagara, Dravida, Vesara), Caves, Indo-Islamic", "Class 11 Fine Arts NCERT notes", "20 Culture PYQs", false], [99, "Tue, Apr 6", "Classical Dances, Music (Hindustani vs Carnatic), Paintings, UNESCO", "Make 1-page Culture chart", "20 Culture PYQs", false], [100, "Wed, Apr 7", "CONSOLIDATION: Sectional Test #6 (Ancient/Medieval/Culture)", "Polity / Eco quick flashcards", "Analyse all mistakes", false]]}, {"title": "Block G — Science & Tech + Current Affairs Wrap-Up", "dates": "Apr 8 – Apr 12, 2027", "days": "5 Days", "source": "Concept Notes + Last 12–18 Months Current Affairs (PT-365 style)", "rows": [[101, "Thu, Apr 8", "Space Tech: Orbits, Launch Vehicles (PSLV/GSLV/LVM3/SSLV), ISRO", "CSAT: Timed 2-hr Full Paper #1", "Target: 90+ marks", false], [102, "Fri, Apr 9", "Biotech: DNA/RNA, CRISPR, GM crops, Vaccines, Stem cells, Genome", "Audit old Sci-Tech notes", "20 S&T PYQs", false], [103, "Sat, Apr 10", "IT & Emerging Tech: AI, Quantum, 5G/6G, Blockchain, Semicond.", "Revise Sci-Tech current affairs", "20 S&T PYQs", false], [104, "Sun, Apr 11", "Defence (missiles, subs, aircraft), Nuclear/Clean Energy, IPR", "Current Affairs weekly recap", "25 MCQs + Error Log", true], [105, "Mon, Apr 12", "Diseases, Nutrition, Health schemes + CA consolidation", "FIRST FULL READING COMPLETE", "Rest 1 hr & reset", false]]}, {"title": "Block H — Full Revision Round 1 + Full-Length Mock Sprint", "dates": "Apr 13 – Apr 30, 2027", "days": "18 Days", "source": "ZERO NEW BOOKS — Your Short Notes, 1-Page Tables, PYQs & Error Log Only", "rows": [[106, "Tue, Apr 13", "Polity Rev 1: Preamble, FR, DPSP, FD, Basic Structure, Federalism", "30 Polity PYQs (2015–2026)", "Fix weak Articles", false], [107, "Wed, Apr 14", "Polity Rev 2: Parliament, Judiciary, Bodies, Amendments, Local Govt", "FULL-LENGTH MOCK #1 (GS-I)", "90-min analysis", false], [108, "Thu, Apr 15", "Geo Rev 1: Physical Geo, Climate, Monsoon, Oceanography", "World & India Map drill (45 min)", "Log missed places", false], [109, "Fri, Apr 16", "Geo Rev 2: Indian Rivers, Soils, Vegetation, Minerals, Crops", "CSAT: Timed 2-hr Full Paper #2", "Track accuracy", false], [110, "Sat, Apr 17", "Modern Hist Rev 1: 1757–1905, Reforms, Tribal/Peasant, 1857", "Chronology & Orgs chart drill", "30 History PYQs", false], [111, "Sun, Apr 18", "Modern Hist Rev 2: 1905–1947, Acts, INC Sessions", "FULL-LENGTH MOCK #2 (GS-I)", "90-min analysis", true], [112, "Mon, Apr 19", "Economy Rev 1: GDP, Inflation, RBI/Monetary, Banking, Markets", "Revise formula / curve triggers", "30 Eco PYQs", false], [113, "Tue, Apr 20", "Economy Rev 2: Fiscal, Budget 2027, Tax, BoP, Agri, Survey, Orgs", "Current Eco schemes recap", "25 Current Eco MCQs", false], [114, "Wed, Apr 21", "Env Rev 1: Ecology, Biodiversity, IUCN, Protected Areas", "FULL-LENGTH MOCK #3 (GS-I)", "90-min analysis", false], [115, "Thu, Apr 22", "Env Rev 2: Acts, Conventions, Climate, Pollution, Energy", "CSAT: Timed 2-hr Full Paper #3", "Review RC traps", false], [116, "Fri, Apr 23", "Ancient & Medieval Rev: IVC, Budd/Jain, Maurya, Gupta, Bhakti/Mughal", "Key terms glossary drill", "30 History PYQs", false], [117, "Sat, Apr 24", "Art & Culture Rev: Architecture, Dances, Music, Paintings, UNESCO", "High-yield Culture chart review", "25 Culture PYQs", false], [118, "Sun, Apr 25", "Science & Tech Rev: Space, Biotech, IT/AI, Defence, Energy, Health", "FULL-LENGTH MOCK #4 (GS-I)", "90-min analysis", true], [119, "Mon, Apr 26", "Current Affairs Sprint 1: Polity, Economy, Govt Schemes", "Revise monthly summaries", "40 CA MCQs", false], [120, "Tue, Apr 27", "Current Affairs Sprint 2: Env, Species, Places in News, S&T", "Map + Species rapid fire", "40 CA MCQs", false], [121, "Wed, Apr 28", "ERROR-LOG DAY: Re-read every mistake logged since Jan 1", "FULL-LENGTH MOCK #5 (GS-I)", "Check score trend", false], [122, "Thu, Apr 29", "WEAK-AREA PATCH: Target bottom 2 subjects from Mocks #1–5", "CSAT: Revise weak Quant topics", "Confidence check", false], [123, "Fri, Apr 30", "APRIL WRAP-UP: Finalise May 1–22 rapid revision checklist", "Score sheet & Error Log check", "Rest & reset", false]]}];
+const STORE_KEY = "upsc2027_planner_v1";
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const dayHref = d => d === 1 ? "day-001.html" : `day.html?d=${d}`;
+
+const BOOKS = [
+  ["Polity","Cl. 11 NCERT + M. Laxmikanth"],
+  ["Geography","Cl. 11 NCERTs (2) + Atlas"],
+  ["Modern History","Spectrum (+ Cl. 12 Themes III)"],
+  ["Economy","Cl. 11 & 12 NCERTs + Budget/Survey"],
+  ["Environment","PMF IAS or Shankar IAS"],
+  ["Ancient/Med/Art","Cl. 11 Fine Arts + TN Cl. 11"],
+  ["Sci & Tech + CA","12–18 mo PT-365 compilation"],
+  ["CSAT & PYQs","Last 10–12 yrs Official Papers"]
+];
+const MAY_ROWS = [
+  ["May 1–3","Polity + Amendments + Bodies","Full-Length Mock #6 (GS-I)"],
+  ["May 4–6","Economy + Budget 2027 + RBI/BoP","Mock #7 + CSAT #4"],
+  ["May 7–9","Environment + Species + Parks/Ramsar","Full-Length Mock #8 (GS-I)"],
+  ["May 10–12","Geography + Places in News","Map Rapid-Fire + CSAT #5"],
+  ["May 13–15","Modern + Ancient + Med + Culture","Full-Length Mock #9 (GS-I)"],
+  ["May 16–18","Sci-Tech + 12–18 mo CA Highlights","Full-Length Mock #10 (GS-I)"],
+  ["May 19–21","Error Log + Flashcards + Calm Sleep","Check Admit Card & Kit"],
+  ["May 22/23","EXAM DAY — Trust your prep!","GS-I (AM) • CSAT (PM)"]
+];
+const MOCKS = [
+  ...Array.from({length:10}, (_,i) => `GS-I Mock #${i+1}`),
+  ...Array.from({length:5}, (_,i) => `CSAT Paper #${i+1}`),
+  "Sec #1 Polity","Sec #2 Geography","Sec #3 Modern Hist",
+  "Sec #4 Economy","Sec #5 Environment","Sec #6 Anc/Med/Cult"
+];
+
+let activeFilter = "ALL";
+let searchQuery = "";
+const chipLabels = [
+  ["ALL","All Days"],["Warm-Up","Warm-Up"],["Block A","Polity"],
+  ["Block B","Geography"],["Block C","Modern Hist"],["Block D","Economy"],
+  ["Block E","Environment"],["Block F","Ancient/Art"],["Block G","Sci-Tech"],["Block H","Apr Revision"]
+];
+
+function updateProgress() {
+  let done = 0;
+  BLOCKS.forEach(b => b.rows.forEach(r => { if (state["d_" + r[0]]) done++; }));
+  document.getElementById("progPill").textContent = `${done} / 123 Done`;
+  document.getElementById("progFill").style.width = `${Math.round(done / 123 * 100)}%`;
+}
+function renderChips() {
+  const bar = document.getElementById("chipBar");
+  bar.innerHTML = chipLabels.map(([k,lbl]) => `<button class="chip ${activeFilter===k?'active':''}" data-k="${k}">${lbl}</button>`).join("");
+  bar.querySelectorAll(".chip").forEach(btn => btn.onclick = () => { activeFilter = btn.dataset.k; renderChips(); renderBlocks(); });
+}
+function renderBlocks() {
+  const q = searchQuery.trim().toLowerCase();
+  const cont = document.getElementById("blocksContainer");
+  let out = "";
+  BLOCKS.forEach(b => {
+    if (activeFilter !== "ALL" && !b.title.startsWith(activeFilter)) return;
+    const rows = b.rows.filter(r => !q || (`day ${r[0]} ${r[1]} ${r[2]} ${r[3]} ${r[4]}`).toLowerCase().includes(q));
+    if (!rows.length) return;
+    out += `<section class="block-card">
+      <div class="block-head"><h2>${esc(b.title)}</h2><div class="meta">${esc(b.dates)} | ${esc(b.days)}</div></div>
+      <div class="block-src"><strong>Source:</strong> ${esc(b.source)}</div>
+      <div class="day-list">
+        ${rows.map(r => {
+          const [day,date,primary,sec,target,isSun] = r;
+          const dChk = state["d_"+day] ? "checked" : "";
+          const rChk = state["r_"+day] ? "checked" : "";
+          return `<div class="day-item ${isSun?'sunday':''} ${dChk?'is-done':''}">
+            <div class="day-top">
+              <div><a class="date-link" href="${dayHref(day)}">Day ${day} &bull; ${esc(date)}</a>${day===1?'<span class="ready-dot">KIT</span>':''}${isSun?'<span class="sun-tag">SUN</span>':''}</div>
+              <div class="day-checks">
+                <label class="chk-lbl"><input type="checkbox" data-key="d_${day}" ${dChk}>Done</label>
+                <label class="chk-lbl"><input type="checkbox" data-key="r_${day}" ${rChk}>Rev</label>
+              </div>
+            </div>
+            <div class="day-primary">${esc(primary)}</div>
+            <div class="day-sec">${esc(sec)}</div>
+            <div class="day-target">${esc(target)}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </section>`;
+  });
+  cont.innerHTML = out || `<div class="card" style="text-align:center;color:var(--muted);">No matching days found.</div>`;
+  cont.querySelectorAll("input[type=checkbox]").forEach(cb => {
+    cb.onchange = () => {
+      state[cb.dataset.key] = cb.checked; save();
+      if (cb.dataset.key.startsWith("d_")) cb.closest(".day-item").classList.toggle("is-done", cb.checked);
+      updateProgress();
+    };
+  });
+}
+function renderExtras() {
+  document.getElementById("bookBody").innerHTML = BOOKS.map((b,i)=>`<tr><td><strong>${esc(b[0])}</strong></td><td>${esc(b[1])}</td><td style="text-align:center;"><input type="checkbox" data-k="bk_h_${i}" ${state["bk_h_"+i]?'checked':''}></td><td style="text-align:center;"><input type="checkbox" data-k="bk_r1_${i}" ${state["bk_r1_"+i]?'checked':''}></td><td style="text-align:center;"><input type="checkbox" data-k="bk_rv_${i}" ${state["bk_rv_"+i]?'checked':''}></td></tr>`).join("");
+  document.getElementById("mayBody").innerHTML = MAY_ROWS.map((m,i)=>`<tr><td><strong>${esc(m[0])}</strong></td><td>${esc(m[1])}</td><td>${esc(m[2])}</td><td style="text-align:center;"><input type="checkbox" data-k="may_${i}" ${state["may_"+i]?'checked':''}></td></tr>`).join("");
+  document.getElementById("mockBody").innerHTML = MOCKS.map((name,i)=>`<tr><td><strong>${esc(name)}</strong></td><td><input type="text" placeholder="Date" data-k="mk_d_${i}" value="${esc(state["mk_d_"+i]||'')}"></td><td><input type="text" placeholder="Score" data-k="mk_s_${i}" value="${esc(state["mk_s_"+i]||'')}"></td><td><input type="text" placeholder="Weak area..." data-k="mk_w_${i}" value="${esc(state["mk_w_"+i]||'')}"></td><td style="text-align:center;"><input type="checkbox" data-k="mk_r_${i}" ${state["mk_r_"+i]?'checked':''}></td></tr>`).join("");
+  document.getElementById("errBody").innerHTML = Array.from({length:8},(_,i)=>`<tr><td><input type="text" placeholder="Subject" data-k="el_s_${i}" value="${esc(state["el_s_"+i]||'')}"></td><td><input type="text" placeholder="Trap / error..." data-k="el_m_${i}" value="${esc(state["el_m_"+i]||'')}"></td><td><input type="text" placeholder="Correct fact..." data-k="el_c_${i}" value="${esc(state["el_c_"+i]||'')}"></td></tr>`).join("");
+  document.querySelectorAll("[data-k]").forEach(el => { el.onchange = el.oninput = () => { state[el.dataset.k] = el.type==="checkbox"?el.checked:el.value; save(); }; });
+}
+document.getElementById("searchBox").oninput = e => { searchQuery = e.target.value; renderBlocks(); };
+document.getElementById("resetBtn").onclick = () => { if (confirm("Clear all saved checkboxes, mock scores & notes?")) { state = {}; save(); renderBlocks(); renderExtras(); updateProgress(); } };
+renderChips(); renderBlocks(); renderExtras(); updateProgress();
+</script>
+</body>
+</html>
