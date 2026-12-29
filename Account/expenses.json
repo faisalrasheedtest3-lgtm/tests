@@ -1,4 +1,4 @@
-{"updated":"2026-12-29T17:28",
+{"updated":"2026-12-29T17:29",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy","emy5uxewwvmlk","emy5uw71fhay4","emy7isgoikmuj","emy7ae2o0efz9"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -111,5 +111,6 @@
  {"id":"emy7ito62iznj","t":"2026-12-28T22:28","cat":"Dr. Ishtiyaq","name":"Dr. Ishtiyaq","amount":100,"note":"","m":1798477090203},
  {"id":"emy8nk64p82rh","t":"2026-12-29T17:28","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798545511178},
  {"id":"emy8nkcb5yjv4","t":"2026-12-29T17:28","cat":"Kala Namak","name":"Kala Namak","amount":10,"note":"","m":1798545519186},
- {"id":"emy8nkj7f4oma","t":"2026-12-29T17:28","cat":"Onion","name":"Onion","amount":80,"note":"","m":1798545528123}
+ {"id":"emy8nkj7f4oma","t":"2026-12-29T17:28","cat":"Onion","name":"Onion","amount":80,"note":"","m":1798545528123},
+ {"id":"emy8nkspr6cet","t":"2026-12-29T17:28","cat":"Beets","name":"Beets","amount":50,"note":"","m":1798545540447}
 ]}
