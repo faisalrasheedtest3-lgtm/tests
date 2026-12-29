@@ -114,5 +114,6 @@
  {"id":"emy8nkj7f4oma","t":"2026-12-29T17:28","cat":"Onion","name":"Onion","amount":80,"note":"","m":1798545528123},
  {"id":"emy8nkspr6cet","t":"2026-12-29T17:28","cat":"Beets","name":"Beets","amount":50,"note":"","m":1798545540447},
  {"id":"emy8nl45dkame","t":"2026-12-29T17:29","cat":"Cabbage","name":"Cabbage","amount":30,"note":"","m":1798545555265},
- {"id":"emy8nlhffc5mt","t":"2026-12-29T17:29","cat":"Shimla Mirch","name":"Shimla Mirch","amount":10,"note":"","m":1798545572476}
+ {"id":"emy8nlhffc5mt","t":"2026-12-29T17:29","cat":"Shimla Mirch","name":"Shimla Mirch","amount":10,"note":"","m":1798545572476},
+ {"id":"emy8nlscw29j2","t":"2026-12-29T17:29","cat":"Refined Oil","name":"Refined Oil","amount":150,"note":"","m":1798545586641}
 ]}
