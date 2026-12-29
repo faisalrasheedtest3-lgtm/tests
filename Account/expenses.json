@@ -1,5 +1,5 @@
 {"updated":"2026-12-29T17:59",
-"del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy","emy5uxewwvmlk","emy5uw71fhay4","emy7isgoikmuj","emy7ae2o0efz9"],
+"del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy","emy5uxewwvmlk","emy5uw71fhay4","emy7isgoikmuj","emy7ae2o0efz9","emy8onap9len5"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
 "wishDel":[],
@@ -117,6 +117,5 @@
  {"id":"emy8nlhffc5mt","t":"2026-12-29T17:29","cat":"Shimla Mirch","name":"Shimla Mirch","amount":10,"note":"","m":1798545572476},
  {"id":"emy8nlscw29j2","t":"2026-12-29T17:29","cat":"Refined Oil","name":"Refined Oil","amount":150,"note":"","m":1798545586641},
  {"id":"emy8nm7gtqg05","t":"2026-12-29T17:29","cat":"Peanut","name":"Peanut","amount":50,"note":"","m":1798545606222},
- {"id":"emy8on327emxb","t":"2026-12-29T17:58","cat":"Refined Oil","name":"Refined Oil","amount":170,"note":"","m":1798547326784},
- {"id":"emy8onap9len5","t":"2026-12-29T17:58","cat":"Refined Oil","name":"Refined Oil","amount":150,"note":"","m":1798547367205}
+ {"id":"emy8on327emxb","t":"2026-12-29T17:58","cat":"Refined Oil","name":"Refined Oil","amount":170,"note":"","m":1798547326784}
 ]}
