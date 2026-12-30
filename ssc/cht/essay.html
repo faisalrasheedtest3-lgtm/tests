@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC CHT Paper-II — Solved Essay PYQs</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .essay-prose p {
+      margin-bottom: 1.05rem;
+      line-height: 1.78;
+    }
+    .essay-prose-lg p { font-size: 1.08rem; line-height: 1.85; }
+    .essay-prose-sm p { font-size: 0.9rem; line-height: 1.68; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] mb-1">
+          <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-medium text-[var(--foreground)]">SSC CHT / JHT Paper-II</span>
+          <span>Exam Date: 20 Jan 2027</span>
+          <span>•</span>
+          <span>50 Marks / Essay (~500 words)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Solved Essay PYQs Reader</h1>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <div class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center gap-2.5">
+          <span class="text-[var(--muted-foreground)]">Progress</span>
+          <div class="w-24 h-2 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+            <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progressText" class="font-semibold tabular-nums">0/8</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+      <!-- Sidebar / List Pane -->
+      <aside id="listPane" class="lg:col-span-4 space-y-3 min-w-0">
+        <!-- Controls -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search topic or year..."
+            class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          />
+          <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+            <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">All (8)</button>
+            <button data-filter="en" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85">English (4)</button>
+            <button data-filter="hi" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85">हिन्दी (4)</button>
+          </div>
+        </div>
+
+        <!-- Essay Cards -->
+        <div id="essayList" class="space-y-2"></div>
+      </aside>
+
+      <!-- Detail / Reader Pane -->
+      <main id="readerPane" class="lg:col-span-8 min-w-0 hidden lg:block">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <!-- Reader Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-[var(--border)] bg-[var(--background)]/40">
+            <div class="flex items-center gap-2">
+              <button id="backBtn" class="lg:hidden px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)]">← Topics</button>
+              <span id="metaBadges" class="flex items-center gap-1.5 text-xs"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center rounded-md border border-[var(--border)] overflow-hidden text-xs">
+                <button data-size="sm" class="size-btn px-2 py-1 bg-[var(--card)] hover:opacity-80">A-</button>
+                <button data-size="md" class="size-btn px-2 py-1 bg-[var(--primary)] text-[var(--primary-foreground)]">A</button>
+                <button data-size="lg" class="size-btn px-2 py-1 bg-[var(--card)] hover:opacity-80">A+</button>
+              </div>
+              <button id="toggleReadBtn" class="px-3 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-85 transition">
+                Mark Read
+              </button>
+            </div>
+          </div>
+
+          <!-- Article Body -->
+          <article class="px-5 sm:px-8 py-6 max-w-3xl">
+            <h2 id="essayTitle" class="text-xl sm:text-2xl font-bold leading-snug mb-2"></h2>
+            <div id="essayStats" class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)] pb-4 mb-5 border-b border-[var(--border)]"></div>
+
+            <!-- Essay Content -->
+            <div id="essayBody" class="essay-prose text-[var(--foreground)]"></div>
+
+            <!-- Structure Blueprint -->
+            <section class="mt-7 pt-5 border-t border-[var(--border)]">
+              <h3 class="text-sm font-semibold mb-3">Exam Structure Blueprint (How This Scores 35+/50)</h3>
+              <div id="essayOutline" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+            </section>
+
+            <!-- Key Vocabulary / Phrases -->
+            <section class="mt-5 pt-5 border-t border-[var(--border)]">
+              <h3 class="text-sm font-semibold mb-2.5">High-Scoring Vocabulary &amp; Key Phrases</h3>
+              <div id="essayVocab" class="flex flex-wrap gap-2 text-xs"></div>
+            </section>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const ESSAYS = [
+      {
+        id: 'en-global-warming',
+        lang: 'en',
+        year: '2023',
+        category: 'Environment',
+        title: 'Global Warming and Greenhouse Gas Emissions',
+        paragraphs: [
+          'Global warming has evolved from a distant scientific warning into the defining crisis of the twenty-first century. Driven predominantly by the rapid rise in greenhouse gas (GHG) emissions since the Industrial Revolution, the steady increase in Earth\'s average surface temperature is reshaping weather patterns, disrupting ecosystems, and threatening human livelihoods across every continent.',
+          'Greenhouse gases—principally carbon dioxide (CO₂), methane (CH₄), nitrous oxide (N₂O), and fluorinated gases—act like a thermal blanket around the planet. While a natural greenhouse effect is essential to sustain life, human activities have dramatically thickened this blanket. The combustion of fossil fuels such as coal, oil, and natural gas for electricity, industry, and transportation accounts for the largest share of emissions. Simultaneously, widespread deforestation reduces the Earth\'s capacity to absorb carbon dioxide, while intensive agriculture, livestock farming, and improper waste management release potent volumes of methane and nitrous oxide.',
+          'The consequences of unchecked warming are already visible worldwide. Melting polar ice caps and glaciers are accelerating sea-level rise, endangering coastal cities and low-lying island nations. Extreme weather events—prolonged heatwaves, devastating cyclones, erratic monsoons, and severe droughts—have grown both more frequent and more intense. For an agrarian economy like India, altered rainfall patterns directly threaten crop yields, water security, and rural incomes. Moreover, rising temperatures strain public health systems by intensifying heat stress and expanding the reach of vector-borne diseases.',
+          'Addressing this challenge requires coordinated action at global, national, and individual levels. Internationally, the Paris Agreement provides a framework to limit global warming to well below 2°C—ideally 1.5°C—above pre-industrial levels. However, climate equity remains vital: developed nations, responsible for the bulk of historical emissions, must honor commitments on climate finance and clean technology transfer to support developing countries. Domestically, India has demonstrated strong leadership through its Panchamrit pledge—aiming for net-zero emissions by 2070—alongside rapid expansion in solar and wind energy, promotion of electric vehicles, the National Green Hydrogen Mission, and afforestation drives.',
+          'Technology and policy alone, however, cannot solve a crisis rooted in unsustainable consumption. Citizens and businesses must adopt energy-efficient practices, shift toward public transport, minimize food and plastic waste, and embrace circular economy principles. Initiatives like Mission LiFE (Lifestyle for Environment) rightly emphasize that mindful everyday choices can generate measurable global impact when multiplied across billions of people.',
+          'In conclusion, global warming and greenhouse gas emissions present an urgent test of human foresight and cooperation. Transitioning away from fossil fuels is not merely an environmental necessity; it is an investment in economic resilience, public health, and intergenerational justice. The window to act is narrowing, yet with decisive policy, green innovation, and shared responsibility, humanity still holds the power to secure a cooler, safer, and more sustainable future for generations to come.'
+        ],
+        outline: [
+          { part: 'Introduction', desc: 'Defines global warming as a 21st-century crisis linked to GHG rise.' },
+          { part: 'Causes', desc: 'Fossil fuels, deforestation, intensive agriculture, and waste.' },
+          { part: 'Impacts', desc: 'Sea-level rise, extreme weather, Indian agriculture & public health.' },
+          { part: 'Policy & Conclusion', desc: 'Paris Agreement, climate equity, Panchamrit 2070, Mission LiFE.' }
+        ],
+        vocab: ['intergenerational justice', 'climate equity', 'thermal blanket', 'agrarian economy', 'vector-borne diseases', 'circular economy', 'net-zero emissions', 'economic resilience']
+      },
+      {
+        id: 'en-make-in-india',
+        lang: 'en',
+        year: '2023',
+        category: 'Economy & Policy',
+        title: 'Advantages of Make-in-India',
+        paragraphs: [
+          'Launched in September 2014, the Make-in-India initiative represents a landmark policy shift aimed at transforming India into a global hub for design, manufacturing, and innovation. Designed to boost the share of manufacturing in India\'s Gross Domestic Product (GDP), generate large-scale employment, and strengthen self-reliance, the programme rests on four foundational pillars: new processes, new infrastructure, new sectors, and a new mindset toward business.',
+          'The foremost advantage of Make-in-India lies in job creation. As one of the world\'s youngest nations, India adds millions of aspirants to its workforce every year. While the services sector has driven much of India\'s post-liberalisation growth, it alone cannot absorb the entire demographic dividend. Revitalising labour-intensive manufacturing—such as textiles, electronics assembly, automobiles, food processing, and pharmaceuticals—creates broad-based employment opportunities for both skilled and semi-skilled workers, particularly in tier-2 and tier-3 cities.',
+          'Second, the initiative reduces India\'s dependence on imports and strengthens economic sovereignty. Disruptions during the global pandemic and geopolitical tensions exposed the fragility of over-concentrated supply chains. By encouraging domestic production of semiconductors, defence equipment, medical devices, and renewable energy components through Production Linked Incentive (PLI) schemes, Make-in-India helps narrow the trade deficit, conserve foreign exchange reserves, and position India as a credible alternative manufacturing destination.',
+          'Third, the programme has significantly improved the ease of doing business. Digitisation of licensing approvals, simplification of compliance rules, tax reforms such as the Goods and Services Tax (GST), and heavy public investment in freight corridors, expressways, and ports have reduced logistics costs and boosted investor confidence. Consequently, India has attracted record inflows of Foreign Direct Investment (FDI) across electronics, digital infrastructure, and green energy.',
+          'Furthermore, Make-in-India fosters indigenous innovation and technological upgrading. Global firms setting up plants in India bring modern production standards, management expertise, and research collaboration. Meanwhile, domestic startups and MSMEs gain access to larger supply chains, turning India from a mere consumer market into a creator of high-value products—ranging from smartphones and electric vehicles to space satellites and indigenous defence platforms.',
+          'To sustain these gains, challenges such as skill mismatches, high power costs, and complex land acquisition norms must be addressed steadily. Yet, there is little doubt that Make-in-India has laid a strong foundation for Atmanirbhar Bharat. By combining domestic entrepreneurship with global partnerships, the initiative serves as a vital catalyst for inclusive growth, resilience, and India\'s long-term ambition of becoming a developed nation by 2047.'
+        ],
+        outline: [
+          { part: 'Introduction', desc: 'Launch context (2014), GDP goal, and the four core pillars.' },
+          { part: 'Jobs & Self-Reliance', desc: 'Demographic dividend, PLI schemes, reducing import dependence.' },
+          { part: 'Business & Innovation', desc: 'Ease of doing business, FDI inflows, GST, logistics & MSMEs.' },
+          { part: 'Challenges & Conclusion', desc: 'Skill gaps & land norms; link to Atmanirbhar Bharat & 2047 vision.' }
+        ],
+        vocab: ['demographic dividend', 'economic sovereignty', 'fragile supply chains', 'trade deficit', 'labour-intensive', 'foreign exchange reserves', 'ease of doing business', 'inclusive growth']
+      },
+      {
+        id: 'en-wfh',
+        lang: 'en',
+        year: '2022',
+        category: 'Work & Society',
+        title: 'Work from Home: Opportunities and Challenges',
+        paragraphs: [
+          'What began as an emergency measure during the COVID-19 pandemic has evolved into a lasting transformation in the modern workplace. Work from Home (WFH)—once considered a rare perk reserved for select technology professionals—is now widely adopted across industries worldwide. By decoupling employment from physical office buildings, remote work has opened unprecedented opportunities while simultaneously introducing complex professional, economic, and psychological challenges.',
+          'On the positive side, WFH offers remarkable flexibility and work-life balance. Employees save valuable hours and money otherwise spent on exhausting daily commutes in congested cities. This reclaimed time can be devoted to family, health, personal hobbies, or upskilling. For organisations, remote work dramatically reduces overhead expenses such as office rent, electricity, and maintenance, while expanding the talent pool beyond geographical boundaries. Crucially, it enables greater workforce participation among women with caregiving responsibilities, persons with disabilities, and professionals residing in smaller towns.',
+          'Beyond individual and corporate benefits, WFH also carries broader environmental and regional advantages. Fewer daily commuters mean lower vehicular emissions, reduced traffic congestion, and decreased urban strain. At the same time, allowing skilled professionals to work from tier-2 and tier-3 cities decentralises economic growth, stimulates local markets, and curbs forced migration to overburdened metros.',
+          'However, remote work is not without significant drawbacks. First, it blurs the boundary between professional and personal life, often leading to longer working hours, burnout, and digital fatigue. Second, prolonged isolation weakens informal collaboration, mentorship, and team bonding—elements that often spark spontaneous creativity in physical offices. New entrants and young employees frequently struggle to learn organisational culture without face-to-face guidance.',
+          'Third, WFH heightens inequality and cybersecurity risks. In a developing country like India, not every household has reliable high-speed broadband, uninterrupted electricity, or a quiet workspace. Moreover, remote work is largely inaccessible to blue-collar, agricultural, healthcare, and manufacturing workers, widening the divide between white-collar and essential frontline labour. From an employer\'s perspective, accessing sensitive company data over home networks increases vulnerability to cyberattacks and data breaches.',
+          'In conclusion, Work from Home is neither a complete replacement for traditional offices nor a passing trend. The most sustainable path forward lies in a well-designed hybrid model that combines the flexibility and efficiency of remote work with the collaboration and social connection of in-person workplaces. Supported by strong digital infrastructure, clear "right to disconnect" policies, and empathetic leadership, flexible work can create a healthier, more inclusive, and more productive future.'
+        ],
+        outline: [
+          { part: 'Introduction', desc: 'Shift from pandemic compulsion to a structural workplace change.' },
+          { part: 'Opportunities', desc: 'Commute savings, wider talent pool, women & small-town inclusion, lower emissions.' },
+          { part: 'Challenges', desc: 'Blurring boundaries, isolation, broadband divide, cybersecurity.' },
+          { part: 'Way Forward', desc: 'Hybrid model + right to disconnect + strong digital infrastructure.' }
+        ],
+        vocab: ['overhead expenses', 'decentralises economic growth', 'digital fatigue', 'blurring boundaries', 'cybersecurity vulnerability', 'hybrid model', 'workforce participation', 'empathetic leadership']
+      },
+      {
+        id: 'en-censorship',
+        lang: 'en',
+        year: '2020',
+        category: 'Polity & Rights',
+        title: 'Censorship and the Right to Freedom of Speech',
+        paragraphs: [
+          'The right to freedom of speech and expression is the cornerstone of any vibrant democracy. It empowers citizens to voice dissent, exchange diverse ideas, question authority, and hold governments accountable. In India, Article 19(1)(a) of the Constitution guarantees this fundamental freedom to all citizens. Yet no freedom exists in an absolute vacuum; censorship—whether imposed by the state, regulators, or digital platforms—emerges precisely where free expression intersects with public order, morality, security, and individual dignity.',
+          'Supporters of measured regulation argue that unrestricted speech can inflict serious social harm. In an interconnected digital age, hate speech, deliberate disinformation, incitement to violence, defamation, and obscene content can spread within seconds and ignite communal tensions or public panic. Recognising these realities, Article 19(2) of the Indian Constitution permits "reasonable restrictions" in the interest of India\'s sovereignty and integrity, state security, friendly relations with foreign states, public order, decency, morality, or prevention of defamation and incitement to an offence.',
+          'However, excessive or arbitrary censorship poses an equally grave threat to democracy. History demonstrates that unchecked restrictions on literature, journalism, cinema, and political commentary stifle creativity, weaken independent inquiry, and breed conformity. When dissent is unfairly labelled as disruption, society loses its most effective mechanism for peaceful self-correction. Investigative journalism, satire, and academic debate may occasionally be uncomfortable, yet they are vital for transparency and responsive governance.',
+          'In the twenty-first century, the debate over censorship has grown even more complex with the rise of social media. While online platforms have democratised expression by giving every citizen a voice, private corporations now wield immense influence through content moderation algorithms. Questions of transparency, political bias, deepfakes, and the "chilling effect" of overly broad takedown rules demand careful legal and ethical scrutiny.',
+          'Striking the right balance requires adherence to the principle of proportionality. Restrictions on speech should be strictly defined by law, backed by legitimate necessity, and subject to independent judicial review. Rather than relying solely on blunt bans or pre-censorship, societies benefit far more from promoting media literacy, fact-checking ecosystems, and responsible self-regulation among creators and platforms.',
+          'In conclusion, freedom of speech and reasonable regulation are not irreconcilable enemies; they are twin safeguards of a mature constitutional order. A democracy thrives not by silencing disagreeable views, but by fostering an environment where truth prevails through open debate, mutual respect, and legal accountability.'
+        ],
+        outline: [
+          { part: 'Introduction', desc: 'Role of free speech in democracy & Article 19(1)(a).' },
+          { part: 'Need for Regulation', desc: 'Hate speech, disinformation, and Article 19(2) reasonable restrictions.' },
+          { part: 'Dangers of Over-Censorship', desc: 'Stifling dissent, chilling effect, and loss of accountability.' },
+          { part: 'Modern Balance', desc: 'Digital platforms, proportionality principle, judicial review & media literacy.' }
+        ],
+        vocab: ['reasonable restrictions', 'chilling effect', 'principle of proportionality', 'arbitrary censorship', 'judicial review', 'content moderation', 'media literacy', 'constitutional order']
+      },
+      {
+        id: 'hi-mobile',
+        lang: 'hi',
+        year: '2023',
+        category: 'तकनीक और समाज',
+        title: 'मोबाइल फोन: सुविधा या संकट',
+        paragraphs: [
+          'वर्तमान डिजिटल युग में मोबाइल फोन मानव जीवन का एक अभिन्न अंग बन चुका है। कभी केवल बातचीत का माध्यम रहा यह छोटा-सा उपकरण आज स्मार्टफोन के रूप में हमारी जेब में मौजूद एक संपूर्ण विश्व है। बैंकिंग और शिक्षा से लेकर मनोरंजन और व्यापार तक, मोबाइल फोन ने जीवन को अभूतपूर्व रूप से सरल बनाया है। किंतु इसके अत्यधिक और अनियंत्रित उपयोग ने गंभीर सामाजिक, मानसिक और शारीरिक चुनौतियों को भी जन्म दिया है। इसलिए यह प्रश्न प्रासंगिक है कि मोबाइल फोन हमारे लिए सुविधा है या संकट।',
+          'सकारात्मक पक्ष देखें तो मोबाइल फोन ने संवाद और सूचना की दुनिया में क्रांति ला दी है। आज हम देश-विदेश में बैठे अपने प्रियजनों से तुरंत वीडियो कॉल पर जुड़ सकते हैं। भारत में डिजिटल इंडिया और यूपीआई (UPI) जैसी सेवाओं ने छोटे दुकानदारों से लेकर बड़े उद्योगपतियों तक के वित्तीय लेन-देन को सहज और पारदर्शी बना दिया है। शिक्षा के क्षेत्र में भी ऑनलाइन कक्षाओं, ई-पुस्तकों और शैक्षणिक ऐप के माध्यम से दूरदराज के विद्यार्थियों को गुणवत्तापूर्ण अध्ययन सामग्री उपलब्ध हो रही है। आपातकालीन स्थितियों में मोबाइल फोन जीवनरक्षक सिद्ध होता है—चाहे एम्बुलेंस बुलानी हो, पुलिस से सहायता लेनी हो या डिजिटल नक्शे से राह खोजनी हो।',
+          'परंतु सिक्के का दूसरा पहलू भी उतना ही चिंताजनक है। मोबाइल फोन की लत आज विशेष रूप से युवाओं और बच्चों के लिए एक गंभीर संकट बन चुकी है। सोशल मीडिया, रील्स और ऑनलाइन गेमिंग में घंटों बिताने से एकाग्रता में कमी, नींद की समस्या, तनाव और मानसिक थकान बढ़ रही है। शारीरिक स्तर पर आँखों की रोशनी कमजोर होना, गर्दन और रीढ़ की हड्डी में दर्द तथा शारीरिक निष्क्रियता से मोटापे जैसी समस्याएँ सामने आ रही हैं। इसके अतिरिक्त, एक ही छत के नीचे बैठे परिवार के सदस्य भी आपसी संवाद के बजाय अपनी-अपनी स्क्रीन में व्यस्त रहते हैं, जिससे सामाजिक संबंधों की ऊष्मा कम हो रही है। साइबर अपराध, ऑनलाइन ठगी, डिजिटल अरेस्ट और निजी डेटा की चोरी ने इस खतरे को और गहरा बना दिया है।',
+          'वास्तव में, दोष तकनीक का नहीं बल्कि उसके उपयोग के तरीके का है। मोबाइल फोन एक अत्यंत उपयोगी साधन है, बशर्ते वह हमारा सेवक बना रहे, स्वामी न बने। इसके लिए \'डिजिटल अनुशासन\' आवश्यक है। हमें स्क्रीन-टाइम सीमित करना चाहिए, सोने से पहले फोन से दूरी बनानी चाहिए और परिवार के साथ गुणवत्तापूर्ण समय बिताना चाहिए। अभिभावकों और शिक्षकों को चाहिए कि वे बच्चों को इंटरनेट के सुरक्षित और रचनात्मक उपयोग के प्रति जागरूक करें। साथ ही, साइबर सुरक्षा के प्रति सतर्क रहकर अनजान लिंक और फर्जी कॉल से बचना अनिवार्य है।',
+          'निष्कर्षतः, मोबाइल फोन न तो पूर्णतः वरदान है और न ही अभिशाप—यह एक दुधारी तलवार है। विवेकपूर्ण, संतुलित और नियंत्रित उपयोग से यह हमारे विकास, ज्ञान और सुविधा का सशक्त माध्यम बन सकता है, जबकि असावधानी और लत इसे गंभीर संकट में बदल सकती है। आवश्यकता केवल इतनी है कि हम तकनीक का उपयोग अपनी बुद्धि और जीवन को समृद्ध करने के लिए करें, न कि उसका दास बनने के लिए।'
+        ],
+        outline: [
+          { part: 'भूमिका', desc: 'डिजिटल युग में मोबाइल फोन का विस्तार और मुख्य प्रश्न।' },
+          { part: 'सुविधाएँ (सकारात्मक पक्ष)', desc: 'संवाद, UPI/डिजिटल भुगतान, ऑनलाइन शिक्षा और आपातकालीन मदद।' },
+          { part: 'संकट (नकारात्मक पक्ष)', desc: 'लत, मानसिक/शारीरिक रोग, पारिवारिक दूरी व साइबर अपराध।' },
+          { part: 'समाधान व निष्कर्ष', desc: 'डिजिटल अनुशासन, जागरूकता और संतुलित उपयोग का संदेश।' }
+        ],
+        vocab: ['अभिन्न अंग', 'अभूतपूर्व', 'वित्तीय लेन-देन', 'एकाग्रता में कमी', 'डिजिटल अनुशासन', 'दुधारी तलवार', 'साइबर सुरक्षा', 'विवेकपूर्ण उपयोग']
+      },
+      {
+        id: 'hi-beti-bachao',
+        lang: 'hi',
+        year: '2023',
+        category: 'सरकारी योजना व समाज',
+        title: 'बेटी बचाओ, बेटी पढ़ाओ',
+        paragraphs: [
+          'भारतीय संस्कृति में सदियों से नारी को शक्ति, ज्ञान और सम्मान का प्रतीक माना गया है—"यत्र नार्यस्तु पूज्यन्ते रमन्ते तत्र देवताः।" परंतु विडंबना यह है कि कन्या भ्रूण हत्या, घटते लिंगानुपात और शैक्षिक असमानता जैसी सामाजिक कुरीतियों ने बेटियों के अस्तित्व और अधिकारों पर गंभीर प्रश्नचिह्न लगा दिया। इसी चुनौती से निपटने के लिए भारत सरकार ने 22 जनवरी 2015 को हरियाणा के पानीपत से \'बेटी बचाओ, बेटी पढ़ाओ\' अभियान का शुभारंभ किया।',
+          'यह योजना केवल एक सरकारी कार्यक्रम नहीं, बल्कि समाज की मानसिकता बदलने का एक राष्ट्रव्यापी आंदोलन है। इसका मुख्य उद्देश्य बाल लिंगानुपात में सुधार लाना, कन्या भ्रूण हत्या को समाप्त करना, बेटियों की सुरक्षा सुनिश्चित करना और उन्हें गुणवत्तापूर्ण शिक्षा उपलब्ध कराना है। यह अभियान स्वास्थ्य एवं परिवार कल्याण मंत्रालय, महिला एवं बाल विकास मंत्रालय तथा शिक्षा मंत्रालय के संयुक्त प्रयास से संचालित किया जाता है।',
+          'इस पहल के सकारात्मक परिणाम देश भर में दिखाई देने लगे हैं। पीसीपीएनडीटी (PCPNDT) अधिनियम के कड़े कार्यान्वयन और व्यापक जन-जागरूकता से कई जिलों में जन्म के समय लिंगानुपात में उल्लेखनीय सुधार हुआ है। \'सुकन्या समृद्धि योजना\' जैसी पूरक पहलों ने अभिभावकों को बेटियों की शिक्षा और भविष्य के लिए बचत करने के लिए प्रोत्साहित किया है। आज बेटियाँ केवल घर-परिवार तक सीमित नहीं हैं, बल्कि विज्ञान, अंतरिक्ष अनुसंधान, चिकित्सा, खेल, प्रशासन और सशस्त्र बलों में भी देश का गौरव बढ़ा रही हैं।',
+          'हालांकि, लक्ष्य की पूर्ण प्राप्ति के लिए अभी कई चुनौतियाँ शेष हैं। कई ग्रामीण और पिछड़े क्षेत्रों में आज भी दहेज प्रथा, पितृसत्तात्मक सोच और सुरक्षा की चिंता के कारण बालिकाओं की उच्च शिक्षा बाधित होती है। स्कूल स्तर पर अलग शौचालय, सुरक्षित परिवहन और मासिक धर्म स्वच्छता जैसी आधारभूत सुविधाओं की कमी भी ड्रॉपआउट दर को बढ़ाती है। केवल कानून बना देने से सामाजिक परिवर्तन नहीं आता; इसके लिए परिवार और समुदाय के भीतर संवेदनशीलता और समानता की भावना जगाना अनिवार्य है।',
+          'निष्कर्षतः, किसी भी राष्ट्र का सच्चा विकास तब तक संभव नहीं जब तक उसकी आधी आबादी सुरक्षित, शिक्षित और आत्मनिर्भर न हो। \'बेटी बचाओ, बेटी पढ़ाओ\' ने हमें एक नई दिशा दी है। जब हम प्रत्येक बेटी को अवसर, सम्मान और समान अधिकार देंगे, तभी भारत वास्तव में एक सशक्त, समावेशी और विकसित राष्ट्र बन सकेगा।'
+        ],
+        outline: [
+          { part: 'भूमिका', desc: 'सांस्कृतिक पृष्ठभूमि, चुनौती और 2015 में योजना की शुरुआत।' },
+          { part: 'उद्देश्य व संचालन', desc: 'लिंगानुपात सुधार, सुरक्षा, शिक्षा और तीन मंत्रालयों का समन्वय।' },
+          { part: 'उपलब्धियाँ', desc: 'PCPNDT अधिनियम, सुकन्या समृद्धि योजना, विभिन्न क्षेत्रों में प्रगति।' },
+          { part: 'चुनौतियाँ व निष्कर्ष', desc: 'पितृसत्तात्मक सोच, ड्रॉपआउट दर; समान अवसर व समावेशी विकास।' }
+        ],
+        vocab: ['लिंगानुपात', 'कन्या भ्रूण हत्या', 'राष्ट्रव्यापी आंदोलन', 'कड़े कार्यान्वयन', 'पितृसत्तात्मक सोच', 'आधारभूत सुविधाएँ', 'सशक्तिकरण', 'समावेशी राष्ट्र']
+      },
+      {
+        id: 'hi-environment',
+        lang: 'hi',
+        year: '2023',
+        category: 'पर्यावरण',
+        title: 'पर्यावरण संरक्षण',
+        paragraphs: [
+          'पर्यावरण हमारे जीवन का मूल आधार है। स्वच्छ वायु, शुद्ध जल, उपजाऊ मिट्टी और हरा-भरा वन क्षेत्र—ये सभी प्रकृति के वे अमूल्य उपहार हैं जिन पर पृथ्वी के समस्त जीवों का अस्तित्व निर्भर करता है। दुर्भाग्यवश, अनियंत्रित औद्योगिकीकरण, तीव्र शहरीकरण, बढ़ती जनसंख्या और अंधाधुंध संसाधन दोहन के कारण आज वैश्विक पर्यावरण गंभीर संकट के दौर से गुजर रहा है। ऐसे में पर्यावरण संरक्षण केवल एक विकल्प नहीं, बल्कि मानव अस्तित्व के लिए अनिवार्य शर्त बन चुका है।',
+          'पर्यावरणीय क्षरण के अनेक गंभीर परिणाम आज हमारे सामने हैं। वायु प्रदूषण के कारण महानगरों में साँस लेना कठिन हो गया है। रासायनिक अपशिष्टों और प्लास्टिक कचरे ने हमारी नदियों और महासागरों को दूषित कर दिया है। वनों की अंधाधुंध कटाई से जैव-विविधता नष्ट हो रही है और मिट्टी का कटाव बढ़ रहा है। इसके साथ ही ग्रीनहाउस गैसों के उत्सर्जन से वैश्विक तापमान बढ़ रहा है, जिसके परिणामस्वरूप असमय वर्षा, भीषण लू, सूखा, बाढ़ और हिमनदों के पिघलने जैसी आपदाएँ बार-बार सामने आ रही हैं।',
+          'भारत ने हमेशा से प्रकृति के साथ सह-अस्तित्व की संस्कृति को अपनाया है। वर्तमान में भी देश पर्यावरण संरक्षण की दिशा में सक्रिय भूमिका निभा रहा है। सौर ऊर्जा और पवन ऊर्जा के विस्तार, इलेक्ट्रिक वाहनों को बढ़ावा, सिंगल-यूज प्लास्टिक पर प्रतिबंध, \'नमामि गंगे\' अभियान और व्यापक वृक्षारोपण कार्यक्रमों के माध्यम से सतत विकास को गति दी जा रही है। भारत का वर्ष 2070 तक \'नेट-जीरो\' उत्सर्जन का लक्ष्य और \'मिशन लाइफ\' (Lifestyle for Environment) पहल वैश्विक मंच पर उसकी प्रतिबद्धता को दर्शाते हैं।',
+          'तथापि, पर्यावरण संरक्षण का दायित्व केवल सरकार या अंतर्राष्ट्रीय सम्मेलनों तक सीमित नहीं है। इसमें प्रत्येक नागरिक की भागीदारी आवश्यक है। अपने दैनिक जीवन में छोटे-छोटे बदलाव—जैसे बिजली और पानी की बचत करना, सार्वजनिक परिवहन का उपयोग करना, कचरे का पृथक्करण और पुनर्चक्रण करना, प्लास्टिक के बजाय कपड़े के थैले अपनाना तथा अधिक से अधिक पेड़ लगाना—मिलकर बहुत बड़ा सकारात्मक प्रभाव पैदा कर सकते हैं।',
+          'निष्कर्षतः, हमें यह समझना होगा कि प्रकृति के बिना मानव विकास की कोई कल्पना नहीं की जा सकती। यदि हम आज अपने स्वार्थ के लिए पर्यावरण का दोहन करते रहे, तो आने वाली पीढ़ियों को एक असुरक्षित और संकटग्रस्त पृथ्वी मिलेगी। अतः विकास और संरक्षण के बीच संतुलन स्थापित कर हमें एक हरित, स्वच्छ और सुरक्षित भविष्य की ओर कदम बढ़ाना चाहिए।'
+        ],
+        outline: [
+          { part: 'भूमिका', desc: 'प्रकृति का महत्व और आधुनिक विकास से उत्पन्न संकट।' },
+          { part: 'समस्याएँ व प्रभाव', desc: 'प्रदूषण, वनों की कटाई, जैव-विविधता ह्रास और जलवायु आपदाएँ।' },
+          { part: 'भारत के प्रयास', desc: 'नवीकरणीय ऊर्जा, प्लास्टिक प्रतिबंध, नमामि गंगे और नेट-जीरो 2070।' },
+          { part: 'जन-भागीदारी व निष्कर्ष', desc: 'व्यक्तिगत आदतों में बदलाव और सतत विकास का संदेश।' }
+        ],
+        vocab: ['पर्यावरणीय क्षरण', 'जैव-विविधता', 'अनियंत्रित दोहन', 'सह-अस्तित्व', 'कचरे का पृथक्करण', 'पुनर्चक्रण', 'सतत विकास', 'संकटग्रस्त पृथ्वी']
+      },
+      {
+        id: 'hi-exam-stress',
+        lang: 'hi',
+        year: '2020',
+        category: 'शिक्षा व युवा',
+        title: 'प्रतियोगी परीक्षाओं का दबाव',
+        paragraphs: [
+          'आज का युग गला-काट प्रतिस्पर्धा का युग है। भारत जैसे युवा जनसंख्या वाले देश में सरकारी नौकरी, उच्च शिक्षा और प्रतिष्ठित संस्थानों में प्रवेश के लिए लाखों विद्यार्थी प्रतिवर्ष प्रतियोगी परीक्षाओं में भाग लेते हैं। यह प्रतिस्पर्धा जहाँ युवाओं को अनुशासन, परिश्रम और लक्ष्य-केंद्रित अध्ययन की प्रेरणा देती है, वहीं इसकी बढ़ती कठोरता और असफलता का डर उन्हें गहरे मानसिक दबाव और तनाव की ओर भी धकेल रहा है।',
+          'प्रतियोगी परीक्षाओं के बढ़ते दबाव के पीछे कई सामाजिक और संरचनात्मक कारण हैं। सबसे प्रमुख कारण सीमित अवसरों की तुलना में अत्यधिक आवेदकों की संख्या है। इसके अतिरिक्त, कई बार माता-पिता और समाज अपनी अधूरी इच्छाओं का बोझ बच्चों पर डाल देते हैं। कोटा जैसे कोचिंग केंद्रों में बढ़ता व्यावसायिकरण, लगातार मूल्यांकन का तनाव, अनिश्चित परीक्षा कार्यक्रम और सोशल मीडिया पर दूसरों की सफलताओं से की जाने वाली तुलना विद्यार्थियों के आत्मविश्वास को कमजोर करती है। कई संवेदनशील विद्यार्थी इस मानसिक दबाव को सहन नहीं कर पाते, जो अत्यंत दुखद घटनाओं का कारण भी बनता है।',
+          'लंबे समय तक बने रहने वाला तनाव न केवल विद्यार्थी के मानसिक स्वास्थ्य—जैसे चिंता, अनिद्रा और अवसाद—को प्रभावित करता है, बल्कि उसकी स्मरण-शक्ति और वास्तविक प्रदर्शन क्षमता को भी घटा देता है। अक्सर देखा जाता है कि योग्य और परिश्रमी छात्र भी परीक्षा हॉल में अत्यधिक घबराहट के कारण अपना सर्वश्रेष्ठ प्रदर्शन नहीं कर पाते। इस स्थिति में यह समझना आवश्यक है कि कोई भी परीक्षा जीवन से बड़ी नहीं होती।',
+          'इस समस्या के समाधान के लिए परिवार, समाज, शिक्षा संस्थानों और सरकार—सभी को मिलकर पहल करनी होगी। अभिभावकों को चाहिए कि वे बच्चों पर अनावश्यक अपेक्षाओं का दबाव न डालें, बल्कि उनकी रुचि और क्षमता का सम्मान करें। स्कूल और कॉलेजों में नियमित काउंसलिंग, मानसिक स्वास्थ्य जागरूकता और कौशल-आधारित शिक्षा को प्रोत्साहन मिलना चाहिए। साथ ही, विद्यार्थियों को भी समय प्रबंधन, नियमित व्यायाम, योग, पर्याप्त नींद और संतुलित दिनचर्या अपनाकर अपने मन को शांत और केंद्रित रखना चाहिए।',
+          'निष्कर्षतः, स्वस्थ प्रतिस्पर्धा विकास का माध्यम है, किंतु जब वह मानसिक संकट का रूप ले ले तो उस पर गंभीर चिंतन आवश्यक हो जाता है। परीक्षाएँ केवल ज्ञान और कौशल के मूल्यांकन का एक पड़ाव हैं, जीवन का अंतिम लक्ष्य नहीं। यदि हम युवाओं को संवेदनशील सहयोग, बेहतर अवसर और सकारात्मक दृष्टिकोण प्रदान करें, तो वे दबाव से मुक्त होकर अपनी वास्तविक प्रतिभा से समाज और राष्ट्र को नई ऊँचाइयों पर ले जा सकते हैं।'
+        ],
+        outline: [
+          { part: 'भूमिका', desc: 'युवा भारत में बढ़ती प्रतिस्पर्धा और मानसिक दबाव की पृष्ठभूमि।' },
+          { part: 'कारण', desc: 'सीमित अवसर, पारिवारिक अपेक्षाएँ, कोचिंग संस्कृति व सोशल मीडिया तुलना।' },
+          { part: 'प्रभाव', desc: 'चिंता, अवसाद, अनिद्रा और परीक्षा में प्रदर्शन में गिरावट।' },
+          { part: 'समाधान व निष्कर्ष', desc: 'काउंसलिंग, कौशल शिक्षा, योग व संतुलित दृष्टिकोण; परीक्षा जीवन से बड़ी नहीं।' }
+        ],
+        vocab: ['गला-काट प्रतिस्पर्धा', 'मानसिक दबाव', 'संरचनात्मक कारण', 'व्यावसायिकरण', 'स्मरण-शक्ति', 'सकारात्मक दृष्टिकोण', 'कौशल-आधारित शिक्षा', 'मूल्यांकन का पड़ाव']
+      }
+    ];
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let selectedId = ESSAYS[0].id;
+    let fontSize = 'md';
+    const STORAGE_KEY = 'ssc_cht_essay_read_v1';
+    let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+    const essayListEl = document.getElementById('essayList');
+    const listPane = document.getElementById('listPane');
+    const readerPane = document.getElementById('readerPane');
+    const searchInput = document.getElementById('searchInput');
+    const backBtn = document.getElementById('backBtn');
+    const toggleReadBtn = document.getElementById('toggleReadBtn');
+
+    function countWords(paragraphs) {
+      return paragraphs.join(' ').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function saveRead() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSet]));
+      const pct = Math.round((readSet.size / ESSAYS.length) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${readSet.size}/${ESSAYS.length}`;
+    }
+
+    function getFiltered() {
+      return ESSAYS.filter(e => {
+        const matchLang = activeFilter === 'all' || e.lang === activeFilter;
+        const q = searchQuery.toLowerCase().trim();
+        const matchQ = !q || e.title.toLowerCase().includes(q) || e.category.toLowerCase().includes(q) || e.year.includes(q);
+        return matchLang && matchQ;
+      });
+    }
+
+    function renderList() {
+      const items = getFiltered();
+      if (!items.length) {
+        essayListEl.innerHTML = `<div class="p-4 text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl">No essays match your search.</div>`;
+        return;
+      }
+      essayListEl.innerHTML = items.map(e => {
+        const active = e.id === selectedId;
+        const isRead = readSet.has(e.id);
+        const words = countWords(e.paragraphs);
+        return `
+          <button
+            data-id="${e.id}"
+            class="essay-card w-full text-left p-3.5 rounded-xl border transition ${
+              active
+                ? 'bg-[var(--card)] border-[var(--primary)] ring-1 ring-[var(--primary)]'
+                : 'bg-[var(--card)] border-[var(--border)] hover:opacity-90'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md font-medium ${e.lang === 'en' ? 'bg-[var(--primary)]/15 text-[var(--primary)]' : 'bg-[var(--accent)]/15 text-[var(--accent)]'}">
+                  ${e.lang === 'en' ? 'English' : 'हिन्दी'}
+                </span>
+                <span class="text-[var(--muted-foreground)]">${e.year} PYQ</span>
+              </div>
+              ${isRead ? `<span class="text-[var(--success)] font-medium">✓ Read</span>` : `<span class="text-[var(--muted-foreground)] tabular-nums">${words}w</span>`}
+            </div>
+            <div class="text-sm font-semibold leading-snug text-[var(--foreground)]">${e.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">${e.category}</div>
+          </button>
+        `;
+      }).join('');
+
+      essayListEl.querySelectorAll('.essay-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedId = btn.dataset.id;
+          renderList();
+          renderReader();
+          if (window.innerWidth < 1024) {
+            listPane.classList.add('hidden');
+            readerPane.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    function renderReader() {
+      const e = ESSAYS.find(x => x.id === selectedId) || ESSAYS[0];
+      const words = countWords(e.paragraphs);
+      const mins = Math.max(2, Math.round(words / 180));
+      const isRead = readSet.has(e.id);
+
+      document.getElementById('metaBadges').innerHTML = `
+        <span class="px-2 py-0.5 rounded-md font-medium ${e.lang === 'en' ? 'bg-[var(--primary)]/15 text-[var(--primary)]' : 'bg-[var(--accent)]/15 text-[var(--accent)]'}">
+          ${e.lang === 'en' ? 'English Essay' : 'हिन्दी निबंध'}
+        </span>
+        <span class="px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">SSC JHT ${e.year}</span>
+      `;
+      document.getElementById('essayTitle').textContent = e.title;
+      document.getElementById('essayStats').innerHTML = `
+        <span>${e.category}</span>
+        <span>•</span>
+        <span class="tabular-nums font-medium text-[var(--foreground)]">${words} words</span>
+        <span>•</span>
+        <span>~${mins} min read</span>
+      `;
+
+      const bodyEl = document.getElementById('essayBody');
+      bodyEl.className = `essay-prose text-[var(--foreground)] ${fontSize === 'lg' ? 'essay-prose-lg' : fontSize === 'sm' ? 'essay-prose-sm' : ''}`;
+      bodyEl.innerHTML = e.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      document.getElementById('essayOutline').innerHTML = e.outline.map((o, i) => `
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="font-semibold text-[var(--foreground)] mb-0.5">${i + 1}. ${o.part}</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${o.desc}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('essayVocab').innerHTML = e.vocab.map(v => `
+        <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${v}</span>
+      `).join('');
+
+      toggleReadBtn.textContent = isRead ? '✓ Read' : 'Mark Read';
+      toggleReadBtn.className = isRead
+        ? 'px-3 py-1 rounded-md text-xs font-medium bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40 transition'
+        : 'px-3 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-85 transition';
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = b.dataset.filter === activeFilter
+            ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85';
+        });
+        renderList();
+      });
+    });
+
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fontSize = btn.dataset.size;
+        document.querySelectorAll('.size-btn').forEach(b => {
+          b.className = b.dataset.size === fontSize
+            ? 'size-btn px-2 py-1 bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'size-btn px-2 py-1 bg-[var(--card)] hover:opacity-80';
+        });
+        renderReader();
+      });
+    });
+
+    searchInput.addEventListener('input', (ev) => {
+      searchQuery = ev.target.value;
+      renderList();
+    });
+
+    toggleReadBtn.addEventListener('click', () => {
+      if (readSet.has(selectedId)) readSet.delete(selectedId);
+      else readSet.add(selectedId);
+      saveRead();
+      renderList();
+      renderReader();
+    });
+
+    backBtn.addEventListener('click', () => {
+      readerPane.classList.add('hidden');
+      listPane.classList.remove('hidden');
+    });
+
+    saveRead();
+    renderList();
+    renderReader();
+  </script>
+</body>
+</html>
