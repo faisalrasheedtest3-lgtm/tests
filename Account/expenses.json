@@ -1,4 +1,4 @@
-{"updated":"2026-12-31T19:22",
+{"updated":"2026-12-31T19:23",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy","emy5uxewwvmlk","emy5uw71fhay4","emy7isgoikmuj","emy7ae2o0efz9","emy8onap9len5","emy8nlscw29j2","emyblo0l6yezp","emyblofpm8sls"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -127,5 +127,6 @@
  {"id":"emyblnul3rnp1","t":"2026-12-31T18:58","cat":"Surf Excel","name":"Surf Excel","amount":50,"note":"","m":1798723722136},
  {"id":"emyblp00vjit5","t":"2026-12-31T18:59","cat":"Green Pea","name":"Green Pea","amount":40,"note":"","m":1798723775840},
  {"id":"emybmhz2njnrc","t":"2026-12-31T19:22","cat":"Sugar","name":"Sugar","amount":65,"note":"","m":1798725127631},
- {"id":"emybmiz705bzs","t":"2026-12-31T19:22","cat":"Matar","name":"Matar","amount":65,"note":"","m":1798725174444}
+ {"id":"emybmiz705bzs","t":"2026-12-31T19:22","cat":"Matar","name":"Matar","amount":65,"note":"","m":1798725174444},
+ {"id":"emybmj9skic6o","t":"2026-12-31T19:23","cat":"Peanut","name":"Peanut","amount":50,"note":"","m":1798725188181}
 ]}
