@@ -1,4 +1,4 @@
-{"updated":"2026-12-31T19:23",
+{"updated":"2026-12-31T19:24",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy","emy5uxewwvmlk","emy5uw71fhay4","emy7isgoikmuj","emy7ae2o0efz9","emy8onap9len5","emy8nlscw29j2","emyblo0l6yezp","emyblofpm8sls"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
@@ -131,5 +131,6 @@
  {"id":"emybmj9skic6o","t":"2026-12-31T19:23","cat":"Peanut","name":"Peanut","amount":50,"note":"","m":1798725188181},
  {"id":"emybmjjpgufdy","t":"2026-12-31T19:23","cat":"Mouse Pad","name":"Mouse Pad","amount":50,"note":"","m":1798725201028},
  {"id":"emybmjneacost","t":"2026-12-31T19:23","cat":"Batasha","name":"Batasha","amount":50,"note":"","m":1798725205810},
- {"id":"emybmjz253pa8","t":"2026-12-31T19:23","cat":"Medicine","name":"Medicine","amount":280,"note":"","m":1798725220925}
+ {"id":"emybmjz253pa8","t":"2026-12-31T19:23","cat":"Medicine","name":"Medicine","amount":280,"note":"","m":1798725220925},
+ {"id":"emybmkhwznmve","t":"2026-12-31T19:23","cat":"Fruits","name":"Fruits","amount":340,"note":"","m":1798725245363}
 ]}
