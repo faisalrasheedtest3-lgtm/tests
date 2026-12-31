@@ -122,5 +122,6 @@
  {"id":"emy8ste5tiesm","t":"2026-12-29T19:55","cat":"Med","name":"Med","amount":50,"note":"","m":1798554339577},
  {"id":"emyadi5dn2ch0","t":"2026-12-30T22:22","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798649553084},
  {"id":"emyadibw6nmp7","t":"2026-12-30T22:22","cat":"Surf Excel","name":"Surf Excel","amount":50,"note":"","m":1798649561526},
- {"id":"emyblndh8iekh","t":"2026-12-31T18:58","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798723699965}
+ {"id":"emyblndh8iekh","t":"2026-12-31T18:58","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798723699965},
+ {"id":"emyblnow30ygo","t":"2026-12-31T18:58","cat":"Tea","name":"Tea","amount":65,"note":"","m":1798723714755}
 ]}
