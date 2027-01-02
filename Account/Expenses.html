@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Fast, graphical daily expense tracker with categories, quick-tap cards, charts, budgets, and GitHub sync.">
+<meta name="description" content="Fast, graphical daily expense tracker with day-wise list, quick-tap cards, To Buy list with estimated vs actual price, charts, budgets, and GitHub sync.">
 <title>Expense Tracker</title>
 <meta name="theme-color" content="#1d4e89">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563ab'/%3E%3Cstop offset='1' stop-color='%2312345e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='13' y='17' width='38' height='30' rx='6' fill='%23fff' fill-opacity='.18' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M13 26h38' stroke='%23fff' stroke-width='2.5'/%3E%3Crect x='37' y='31' width='16' height='10' rx='5' fill='%23f5b800'/%3E%3Ccircle cx='42' cy='36' r='2.2' fill='%2312345e'/%3E%3Cpath d='M21 34h10M21 39h7M21 34c4 0 5 5 1 5l6 6' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
@@ -70,6 +70,7 @@ nav button{
   background:transparent;color:#d6e6f8;border:0;
   padding:8px 14px;border-radius:10px;font:inherit;font-size:.9rem;font-weight:650;
   cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.16s ease;
+  position:relative;
 }
 nav button:hover{color:#fff;background:rgba(255,255,255,.1)}
 nav button.on{background:#fff;color:var(--g);box-shadow:0 2px 8px rgba(0,0,0,.14)}
@@ -99,6 +100,8 @@ a.btn{text-decoration:none}
 .btn.sec:hover{background:var(--g2);color:var(--g);border-color:#c6daf2}
 .btn.soft{background:var(--g2);color:var(--g)}
 .btn.soft:hover{background:#d4e6fa}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ok:hover{background:#0b5e58}
 .btn.warn{background:var(--r2);color:var(--r)}
 .btn.warn:hover{background:#fbd6c5}
 .btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
@@ -135,6 +138,47 @@ a.btn{text-decoration:none}
 .snap-btn{cursor:pointer;transition:border-color .15s,transform .12s}
 .snap-btn:hover{border-color:#b9d1ee;transform:translateY(-1px)}
 
+/* Section headers on main page */
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:18px 2px 8px;flex-wrap:wrap;
+}
+.sec-head h2{
+  margin:0;font-size:1.02rem;display:flex;align-items:center;gap:7px;letter-spacing:-.01em;color:var(--ink);
+}
+.sec-head h2 .pill-cnt{
+  background:var(--g2);color:var(--g);font-size:.74rem;font-weight:750;
+  border-radius:99px;padding:2px 8px;font-variant-numeric:tabular-nums;
+}
+.sec-head .sec-acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sec-toggle{
+  background:transparent;border:0;color:var(--mute);font-size:.82rem;font-weight:650;
+  padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:4px;
+}
+.sec-toggle:hover{background:var(--g2);color:var(--g)}
+
+/* Main page To-Buy compact panel */
+.tobuy-panel{
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--rad);
+  padding:13px 14px;box-shadow:var(--sh);margin:10px 0 6px;
+}
+.tobuy-panel.has-due{border-color:#f5b48a;background:linear-gradient(180deg,#fffaf6 0%,#fff 45%)}
+.tobuy-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tobuy-top b{font-size:.98rem;display:flex;align-items:center;gap:7px}
+.tobuy-top .meta{font-size:.8rem;color:var(--mute);font-weight:600;margin-left:2px}
+.tb-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.tb-card{
+  background:var(--bg);border:1.5px solid var(--line);border-radius:13px;
+  padding:9px 10px;display:flex;align-items:center;gap:9px;transition:.14s ease;
+}
+.tb-card:hover{border-color:#bdd3ec;background:#f7faff}
+.tb-card.due{background:#fff5ed;border-color:#f6be98}
+.tb-card .th{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center}
+.tb-card .info{flex:1;min-width:0;cursor:pointer}
+.tb-card .info b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-card .info small{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.75rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.tb-empty{font-size:.86rem;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 0}
+
 /* Search & controls */
 .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 8px}
 .search-box{position:relative;flex:1 1 200px;min-width:160px}
@@ -167,64 +211,63 @@ a.btn{text-decoration:none}
 .chip .cnt{font-size:.76rem;opacity:.75;font-variant-numeric:tabular-nums}
 
 /* Quick Cards Grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px;margin-top:6px}
 .item{
   background:var(--card);border:1.5px solid var(--line);border-radius:var(--rad);
-  padding:12px;text-align:left;position:relative;cursor:pointer;user-select:none;
+  padding:11px;text-align:left;position:relative;cursor:pointer;user-select:none;
   box-shadow:var(--sh);transition:transform .12s,box-shadow .18s,border-color .15s;
-  display:flex;flex-direction:column;gap:8px;overflow:hidden;
+  display:flex;flex-direction:column;gap:7px;overflow:hidden;
 }
 .item:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:#bdd3ec}
 .item:active{transform:scale(.98)}
 .pic{
-  position:relative;height:96px;border-radius:13px;
+  position:relative;height:84px;border-radius:12px;
   overflow:hidden;display:grid;place-items:center;
 }
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .pic-badge{
-  width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.88);
+  width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.88);
   display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.08);
 }
-.pic-badge svg{width:28px;height:28px}
-.em{font-size:32px;line-height:1}
-.item-top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;z-index:3;pointer-events:none}
+.pic-badge svg{width:25px;height:25px}
+.em{font-size:30px;line-height:1}
+.item-top{position:absolute;top:7px;left:7px;right:7px;display:flex;justify-content:space-between;align-items:center;z-index:3;pointer-events:none}
 .count-pill{
   background:rgba(16,34,53,.76);color:#fff;backdrop-filter:blur(4px);
-  border-radius:99px;padding:3px 8px;font-size:.73rem;font-weight:700;font-variant-numeric:tabular-nums;
+  border-radius:99px;padding:2px 7px;font-size:.71rem;font-weight:700;font-variant-numeric:tabular-nums;
 }
 .edit{
   pointer-events:auto;border:0;background:rgba(255,255,255,.94);color:var(--ink);
-  border-radius:10px;padding:5px 8px;font-weight:700;font-size:.76rem;
+  border-radius:9px;padding:4px 7px;font-weight:700;font-size:.74rem;
   display:inline-flex;align-items:center;gap:4px;box-shadow:0 2px 6px rgba(0,0,0,.12);
 }
 .edit:hover{background:var(--y);color:#2b2100}
-.nm{font-weight:700;font-size:.98rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cat-tag{font-size:.78rem;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm{font-weight:700;font-size:.95rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-tag{font-size:.76rem;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item-foot{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto}
-.amt{font-weight:800;font-size:1.24rem;letter-spacing:-.02em;color:var(--g);font-variant-numeric:tabular-nums}
-.ago{font-size:.76rem;color:var(--mute);white-space:nowrap}
-.tot-line{font-size:.78rem;color:var(--mute);display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:6px;font-variant-numeric:tabular-nums}
+.amt{font-weight:800;font-size:1.18rem;letter-spacing:-.02em;color:var(--g);font-variant-numeric:tabular-nums}
+.ago{font-size:.74rem;color:var(--mute);white-space:nowrap}
+.tot-line{font-size:.76rem;color:var(--mute);display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:5px;font-variant-numeric:tabular-nums}
 
 /* Compact List Mode for Quick Tab */
-.qlist{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.qlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .qrow{
   background:var(--card);border:1.5px solid var(--line);border-radius:15px;
-  padding:10px 12px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh);
+  padding:9px 12px;display:flex;align-items:center;gap:11px;box-shadow:var(--sh);
   cursor:pointer;transition:.14s ease;
 }
 .qrow:hover{border-color:#bdd3ec;box-shadow:var(--sh2)}
 .qrow .th{
-  width:46px;height:46px;border-radius:13px;flex:none;
+  width:42px;height:42px;border-radius:12px;flex:none;
   display:grid;place-items:center;position:relative;overflow:hidden;
 }
 .qrow .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.qrow .th svg{width:24px;height:24px}
 .qrow .info{flex:1;min-width:0}
-.qrow .info b{display:block;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qrow .info small{color:var(--mute);font-size:.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .info b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .info small{color:var(--mute);font-size:.79rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qrow .qamt{text-align:right;flex:none}
-.qrow .qamt b{display:block;font-size:1.05rem;color:var(--g);font-variant-numeric:tabular-nums}
-.qrow .qamt small{color:var(--mute);font-size:.75rem}
+.qrow .qamt b{display:block;font-size:1.03rem;color:var(--g);font-variant-numeric:tabular-nums}
+.qrow .qamt small{color:var(--mute);font-size:.73rem}
 .qrow .qacts{display:flex;gap:6px;flex:none}
 
 /* Starter templates card when empty */
@@ -242,37 +285,40 @@ a.btn{text-decoration:none}
 }
 .tpl:hover{background:var(--g2);border-color:#9fc0e6;transform:translateY(-1px)}
 .tpl .ti{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
-.tpl .ti svg{width:20px;height:20px}
 .tpl b{display:block;font-size:.88rem;line-height:1.2}
 .tpl small{color:var(--mute);font-size:.78rem;font-variant-numeric:tabular-nums}
 
-/* History Tab */
+/* Day-wise expense list (used on BOTH Main Page & History tab) */
 .day{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin:18px 2px 8px;font-size:.95rem;
+  margin:14px 2px 6px;font-size:.94rem;
 }
-.day-l{display:flex;align-items:center;gap:8px;font-weight:750;color:var(--ink)}
-.day-l small{font-weight:600;color:var(--mute);font-size:.8rem}
+.day-l{display:flex;align-items:center;gap:7px;font-weight:750;color:var(--ink)}
+.day-l .day-badge{
+  background:var(--g);color:#fff;font-size:.7rem;font-weight:750;
+  border-radius:99px;padding:1px 7px;text-transform:uppercase;letter-spacing:.03em;
+}
+.day-l .day-badge.yest{background:#475569}
+.day-l small{font-weight:600;color:var(--mute);font-size:.79rem}
 .day-r{font-weight:800;color:var(--g);font-variant-numeric:tabular-nums}
-.day-track{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:-4px 2px 8px}
+.day-track{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:-2px 2px 7px}
 .day-track i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#4b8ad6);border-radius:99px}
 
 .entry{
   display:flex;gap:11px;align-items:center;background:var(--card);
-  border:1px solid var(--line);border-radius:15px;padding:10px 12px;margin-bottom:8px;
+  border:1px solid var(--line);border-radius:15px;padding:9px 12px;margin-bottom:7px;
   cursor:pointer;box-shadow:var(--sh);transition:.14s ease;
 }
 .entry:hover{border-color:#bdd3ec;box-shadow:var(--sh2)}
 .entry .th{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;overflow:hidden;position:relative}
 .entry .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.entry .th svg{width:21px;height:21px}
 .en{flex:1;min-width:0}
-.en b{display:block;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.en small{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--mute);font-size:.8rem;margin-top:1px}
-.pill-mini{background:var(--bg);color:var(--ink2);border-radius:99px;padding:1px 7px;font-size:.73rem;font-weight:650}
+.en b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en small{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--mute);font-size:.79rem;margin-top:1px}
+.pill-mini{background:var(--bg);color:var(--ink2);border-radius:99px;padding:1px 7px;font-size:.72rem;font-weight:650}
 .ea-wrap{text-align:right;flex:none}
-.ea{font-weight:800;font-size:1.02rem;font-variant-numeric:tabular-nums;display:block}
-.et{color:var(--mute);font-size:.76rem;font-variant-numeric:tabular-nums}
+.ea{font-weight:800;font-size:1.01rem;font-variant-numeric:tabular-nums;display:block}
+.et{color:var(--mute);font-size:.75rem;font-variant-numeric:tabular-nums}
 .rep-btn{
   border:1.5px solid var(--line);background:var(--bg);color:var(--g);
   width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
@@ -314,14 +360,13 @@ a.btn{text-decoration:none}
 .dleg .lv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem}
 .dleg .lp{color:var(--mute);font-size:.78rem;font-weight:600;width:36px;text-align:right}
 
-/* Bar charts (14-day, 6-month, day-of-week) */
+/* Bar charts */
 .chart-svg{width:100%;height:auto;display:block;overflow:visible}
 .chart-tip{font-size:.82rem;color:var(--mute);font-weight:600}
 
 /* Horizontal ranked lists */
 .row{display:flex;align-items:center;gap:10px;margin:10px 0}
 .row .ri{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none}
-.row .ri svg{width:18px;height:18px}
 .row .mid{flex:1;min-width:0}
 .row .top{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;margin-bottom:4px}
 .row .l{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -343,11 +388,11 @@ a.btn{text-decoration:none}
   padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
   z-index:18;box-shadow:0 -6px 24px rgba(16,34,53,.08);
 }
-.dock .wrap{display:flex;gap:12px;align-items:center;padding:0}
-.tot{flex:1 1 120px;min-width:0}
-.tot b{font-size:1.45rem;display:block;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.tot span{color:var(--mute);font-size:.82rem;font-weight:600}
-.dock .btn.main{padding:12px 20px;border-radius:14px;font-size:.98rem;box-shadow:0 4px 14px rgba(29,78,137,.28)}
+.dock .wrap{display:flex;gap:10px;align-items:center;padding:0}
+.tot{flex:1 1 110px;min-width:0}
+.tot b{font-size:1.4rem;display:block;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tot span{color:var(--mute);font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dock .btn.main{padding:12px 18px;border-radius:14px;font-size:.96rem;box-shadow:0 4px 14px rgba(29,78,137,.28)}
 
 /* Dialogs */
 dialog{
@@ -362,38 +407,63 @@ dialog input,dialog select{width:100%;padding:9px 12px;font-size:.94rem;border-r
 .acts{display:flex;gap:8px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
 .hint{color:var(--mute);font-size:.83rem}
 
-/* Zero-scroll quick-add expense dialog */
-#dX{padding:14px 16px 12px;width:min(450px,95vw);overflow:visible}
-#dX .dx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-#dX .dx-head h2{margin:0;font-size:1.05rem}
-#dX .dx-x{border:0;background:var(--bg);color:var(--ink2);width:30px;height:30px;border-radius:9px;font-size:1.2rem;line-height:1;display:grid;place-items:center}
-#dX .dx-x:hover{background:var(--line)}
-#dX label{margin:7px 0 3px;font-size:.73rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
-#dX .dx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
-#dX .amt-row{display:flex;gap:4px;align-items:center}
-#dX .amt-row input{font-size:1.22rem;font-weight:800;font-variant-numeric:tabular-nums;padding:8px 10px}
-#dX .qbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
-#dX .qbtns button{
+/* Zero-scroll dialogs (Add Expense & Mark as Bought) */
+#dX,#dBuy{padding:14px 16px 12px;width:min(450px,95vw);overflow:visible}
+#dX .dx-head,#dBuy .dx-head,#dW .dx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#dX .dx-head h2,#dBuy .dx-head h2,#dW .dx-head h2{margin:0;font-size:1.05rem}
+.dx-x{border:0;background:var(--bg);color:var(--ink2);width:30px;height:30px;border-radius:9px;font-size:1.2rem;line-height:1;display:grid;place-items:center}
+.dx-x:hover{background:var(--line)}
+#dX label,#dBuy label,#dW label{margin:7px 0 3px;font-size:.73rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.dx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.amt-row{display:flex;gap:4px;align-items:center}
+#dX .amt-row input,#dBuy .amt-row input{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;padding:8px 10px}
+.qbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.qbtns.six{grid-template-columns:repeat(6,1fr)}
+.qbtns button{
   border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);
   border-radius:9px;padding:7px 2px;font-size:.8rem;font-weight:750;text-align:center;
 }
-#dX .qbtns button:hover,#dX .qbtns button:active{background:var(--g2);color:var(--g);border-color:#a8c6e8}
-#dX .qcats{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-#dX .qcats .chip{padding:4px 9px;font-size:.78rem}
-#dX .qtags{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:7px}
-#dX .qtags button{
+.qbtns button:hover,.qbtns button:active{background:var(--g2);color:var(--g);border-color:#a8c6e8}
+.qcats{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.qcats .chip{padding:4px 9px;font-size:.78rem}
+.qtags{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:7px}
+.qtags button{
   border:1.5px solid var(--line);background:#fff;color:var(--ink2);
   border-radius:9px;padding:5px 2px;font-size:.76rem;font-weight:700;text-align:center;
 }
-#dX .qtags button.on,#dX .qtags button:hover{background:var(--g2);color:var(--g);border-color:#a8c6e8}
-#dX details.dx-more{margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:6px 10px}
-#dX details.dx-more summary{font-size:.8rem;font-weight:650;color:var(--ink2);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
-#dX details.dx-more summary::-webkit-details-marker{display:none}
-#dX details.dx-more[open]{padding-bottom:9px}
-#dX details.dx-more input{margin-top:5px;padding:7px 9px;font-size:.84rem;background:#fff}
-#dX .acts{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
-#dX .acts .btn{padding:11px 16px}
-#dX .acts .btn.main-ok{flex:1 1 130px;font-size:1rem}
+.qtags button.on,.qtags button:hover{background:var(--g2);color:var(--g);border-color:#a8c6e8}
+details.dx-more{margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:6px 10px}
+details.dx-more summary{font-size:.8rem;font-weight:650;color:var(--ink2);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.dx-more summary::-webkit-details-marker{display:none}
+details.dx-more[open]{padding-bottom:9px}
+details.dx-more input{margin-top:5px;padding:7px 9px;font-size:.84rem;background:#fff}
+#dX .acts,#dBuy .acts,#dW .acts{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+#dX .acts .btn,#dBuy .acts .btn,#dW .acts .btn{padding:10px 15px}
+.btn.main-ok{flex:1 1 130px;font-size:.98rem}
+
+/* Price comparison pill in Mark-as-Bought dialog */
+.buy-hero{
+  background:var(--bg);border:1px solid var(--line);border-radius:13px;
+  padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;
+}
+.buy-hero .bh-l{display:flex;align-items:center;gap:9px;min-width:0}
+.buy-hero .bh-l b{display:block;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buy-hero .bh-l small{color:var(--mute);font-size:.78rem}
+.buy-hero .bh-est{text-align:right;flex:none}
+.buy-hero .bh-est small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);font-weight:700}
+.buy-hero .bh-est b{font-size:1.02rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.diff-pill{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;
+  border-radius:99px;padding:3px 10px;font-size:.79rem;font-weight:750;font-variant-numeric:tabular-nums;
+}
+.diff-pill.save{background:var(--ok2);color:var(--ok)}
+.diff-pill.over{background:var(--r2);color:var(--r)}
+.diff-pill.same{background:var(--bg);color:var(--ink2)}
+.chk-line{
+  display:flex;align-items:center;gap:8px;margin-top:8px;
+  font-size:.82rem;color:var(--ink2);font-weight:600;cursor:pointer;
+}
+.chk-line input{width:17px;height:17px;margin:0;accent-color:var(--g)}
 
 .pick{flex-wrap:wrap;overflow:auto;max-height:132px;margin:7px 0 0;gap:6px}
 .pick .chip{padding:5px 10px;font-size:.82rem}
@@ -403,8 +473,6 @@ dialog input,dialog select{width:100%;padding:9px 12px;font-size:.94rem;border-r
   border-radius:9px;padding:5px 10px;font-size:.82rem;font-weight:700;
 }
 .amt-chips button:hover{background:var(--g2);color:var(--g);border-color:#a8c6e8}
-.amt-row{display:flex;gap:8px;align-items:center}
-.amt-row input{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
 .crow{display:flex;align-items:center;gap:8px;margin:8px 0}
 .crow input{flex:1;width:auto}
 .cat-group{margin-top:14px}
@@ -412,11 +480,10 @@ dialog input,dialog select{width:100%;padding:9px 12px;font-size:.94rem;border-r
 .cr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .cr .th{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;overflow:hidden;position:relative;flex:none}
 .cr .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.cr .th svg{width:21px;height:21px}
 .cr .nm{flex:1;margin:0;text-align:left;font-size:.94rem}
 .cr .nm small{display:block;font-weight:500;color:var(--mute);font-size:.78rem}
 
-.empty{color:var(--mute);text-align:center;padding:34px 12px;grid-column:1/-1}
+.empty{color:var(--mute);text-align:center;padding:28px 12px;grid-column:1/-1}
 .more{width:100%;margin:8px 0}
 .toast{
   position:fixed;left:50%;transform:translateX(-50%);
@@ -432,8 +499,8 @@ dialog input,dialog select{width:100%;padding:9px 12px;font-size:.94rem;border-r
   border-radius:14px;padding:9px 13px;margin:8px 0;font-size:.86rem;font-weight:600;
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-/* Wishlist */
-nav button{position:relative}
+
+/* To Buy / Wishlist */
 .nav-badge{
   position:absolute;top:2px;right:2px;min-width:16px;height:16px;
   border-radius:99px;background:var(--r);color:#fff;font-size:.64rem;font-weight:800;
@@ -454,13 +521,12 @@ nav button{position:relative}
   transition:.14s ease;
 }
 .wrow:hover{border-color:#bdd3ec;box-shadow:var(--sh2)}
-.wrow.done{opacity:.68;background:#f8fafc}
+.wrow.done{background:#f8fafc}
 .wrow.due{border-color:#f5b48a;background:#fffaf6}
 .wrow .th{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden}
-.wrow .th svg{width:21px;height:21px}
 .wrow .winfo{flex:1;min-width:0;cursor:pointer}
 .wrow .winfo b{display:block;font-size:.97rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wrow.done .winfo b{text-decoration:line-through;color:var(--mute)}
+.wrow.done .winfo b{color:var(--ink2)}
 .wmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:.77rem;color:var(--mute)}
 .pri{border-radius:99px;padding:1px 7px;font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.02em}
 .pri.high{background:#fee2e2;color:#b91c1c}
@@ -470,20 +536,20 @@ nav button{position:relative}
 .due-tag.over{background:#fee2e2;color:#b91c1c}
 .due-tag.today{background:#fef3c7;color:#92400e}
 .due-tag.soon{background:#e0f2fe;color:#0369a1}
-.wprice{text-align:right;flex:none;font-weight:800;font-size:1.03rem;color:var(--g);font-variant-numeric:tabular-nums}
-.wacts{display:flex;gap:6px;flex:none}
+.wprice{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.wprice b{display:block;font-weight:800;font-size:1.03rem;color:var(--g)}
+.wprice small{display:block;font-size:.72rem;color:var(--mute);font-weight:600}
+.wprice small.save{color:var(--ok)}
+.wprice small.over{color:var(--r)}
+.wprice s{color:var(--mute);font-weight:600}
+.wacts{display:flex;gap:6px;flex:none;align-items:center}
 .buy-btn{
   background:var(--ok2);color:var(--ok);border:1.5px solid #a9e2da;
-  border-radius:10px;padding:7px 11px;font-weight:700;font-size:.82rem;
-  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  border-radius:10px;padding:6px 10px;font-weight:700;font-size:.8rem;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
 }
 .buy-btn:hover{background:var(--ok);color:#fff;border-color:var(--ok)}
 #dW{padding:14px 16px 12px;width:min(460px,96vw);overflow:hidden}
-#dW .dx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-#dW .dx-head h2{margin:0}
-#dW .dx-x{border:0;background:var(--bg);color:var(--ink2);width:32px;height:32px;border-radius:10px;font-size:1.25rem;line-height:1;display:grid;place-items:center}
-#dW label{margin:7px 0 3px;font-size:.77rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
-#dW .dx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
 #dW .dx-strip{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 2px;margin:0;scrollbar-width:none}
 #dW .dx-strip::-webkit-scrollbar{display:none}
 #dW .dx-strip .chip{padding:4px 9px;font-size:.78rem;flex:none}
@@ -491,18 +557,19 @@ nav button{position:relative}
   border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);
   border-radius:8px;padding:4px 8px;font-size:.76rem;font-weight:700;flex:none;white-space:nowrap;
 }
-#dW .acts{margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}
-#dW .acts .btn.main-ok{flex:1 1 120px}
+.kbd-hint{font-size:.72rem;color:var(--mute);font-weight:600}
 [hidden]{display:none!important}
 @media(max-width:640px){
-  h1{font-size:1.06rem}
+  h1{font-size:1.05rem}
   .brand small{display:none}
   nav button{padding:7px 10px;font-size:.84rem}
   nav button span.lbl{display:none}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .pic{height:84px}
+  .pic{height:76px}
   .snap{grid-template-columns:repeat(2,1fr)}
   .donut-svg{width:170px;height:170px}
+  .tb-strip{grid-template-columns:1fr}
+  .kbd-hint{display:none}
 }
 @media(min-width:641px){
   nav button .ico{width:1.05em;height:1.05em}
@@ -523,13 +590,13 @@ nav button{position:relative}
     </div>
     <div>
       <h1>Expense Tracker</h1>
-      <small>Quick daily spending &amp; charts</small>
+      <small>Day-wise spending, quick cards &amp; To Buy list</small>
     </div>
   </div>
   <nav id="nav" aria-label="Views">
-    <button data-t="quick" class="on" aria-label="Quick"></button>
+    <button data-t="quick" class="on" aria-label="Home"></button>
     <button data-t="hist" aria-label="History"></button>
-    <button data-t="wish" aria-label="Wishlist"></button>
+    <button data-t="wish" aria-label="To Buy"></button>
     <button data-t="sum" aria-label="Summary"></button>
   </nav>
 </div></header>
@@ -542,12 +609,13 @@ nav button{position:relative}
       <button class="btn sec sm" id="btnBudget"></button>
     </div>
     <div class="right">
+      <span class="kbd-hint">Keys: <b>N</b> Expense · <b>B</b> To Buy · <b>/</b> Search</span>
       <button class="btn sec sm sync-btn" id="sync"></button>
     </div>
   </div>
   <div class="sync-msg" id="syncMsg"></div>
   <div id="sampleBanner" class="sample-banner" hidden>
-    <span>Previewing sample expenses (not saved to GitHub)</span>
+    <span>Previewing sample expenses &amp; To Buy items (not saved to GitHub)</span>
     <button class="btn sm warn" id="exitSample">Clear preview</button>
   </div>
   <div id="wishRemind" class="wish-remind" hidden></div>
@@ -558,7 +626,7 @@ nav button{position:relative}
     <div class="controls">
       <div class="search-box">
         <span id="searchIco"></span>
-        <input id="search" type="search" placeholder="Search expense, route, category or note…" autocomplete="off">
+        <input id="search" type="search" placeholder="Search expense, route, category, To Buy or note…" autocomplete="off">
         <button class="search-clear" id="searchClear" hidden aria-label="Clear search">×</button>
       </div>
       <div class="seg" id="sortSeg">
@@ -576,7 +644,27 @@ nav button{position:relative}
     <div class="chips" id="chips"></div>
   </div>
 
-  <section id="quick"><div id="quickBox"></div></section>
+  <!-- MAIN PAGE: To Buy strip + Day-wise Expense List + Quick-tap Cards -->
+  <section id="quick">
+    <div id="mainToBuy"></div>
+
+    <div class="sec-head" id="mainDayHead">
+      <h2 id="mainDayTitle"></h2>
+      <div class="sec-acts">
+        <div class="chips" id="mainDateChips" style="margin:0;padding:0"></div>
+      </div>
+    </div>
+    <div id="mainDayList"></div>
+
+    <div class="sec-head" id="mainQuickHead">
+      <h2 id="mainQuickTitle"></h2>
+      <div class="sec-acts">
+        <button type="button" class="sec-toggle" id="toggleQuick"></button>
+      </div>
+    </div>
+    <div id="quickBox"></div>
+  </section>
+
   <section id="hist" hidden><div id="histList"></div></section>
   <section id="wish" hidden><div id="wishBox"></div></section>
   <section id="sum" hidden></section>
@@ -584,12 +672,14 @@ nav button{position:relative}
 
 <div class="dock"><div class="wrap">
   <div class="tot"><b id="dToday">₹0</b><span id="dSub">spent today</span></div>
+  <button class="btn sec icon" id="dockBuyBtn" title="Add To Buy item" aria-label="Add To Buy item"></button>
   <button class="btn sec icon" id="quickAddTop" title="Categories" aria-label="Categories"></button>
   <button class="btn main" id="addNew"></button>
 </div></div>
 
 <datalist id="catl"></datalist>
 
+<!-- Add / Edit Expense Dialog -->
 <dialog id="dX">
   <div class="dx-head">
     <h2 id="xT"></h2>
@@ -655,6 +745,63 @@ nav button{position:relative}
   </div>
 </dialog>
 
+<!-- Mark as Bought / Edit Actual Price Dialog -->
+<dialog id="dBuy">
+  <div class="dx-head">
+    <h2 id="bT"></h2>
+    <button type="button" class="dx-x" data-close aria-label="Close">×</button>
+  </div>
+
+  <div class="buy-hero" id="bHero"></div>
+
+  <div class="dx-grid2">
+    <div>
+      <label for="bAmt">Actual / current price (₹)</label>
+      <div class="amt-row">
+        <input id="bAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+        <button type="button" class="btn sec sm" id="bAmtEst" title="Reset to estimate" style="padding:8px 8px;font-size:.75rem">Est</button>
+      </div>
+    </div>
+    <div>
+      <label for="bWhen">When bought</label>
+      <input id="bWhen" type="datetime-local">
+    </div>
+  </div>
+
+  <div id="bDiffWrap"></div>
+
+  <div class="qbtns six" id="bAmtAdj">
+    <button type="button" data-badj="-100">−100</button>
+    <button type="button" data-badj="-50">−50</button>
+    <button type="button" data-badj="-10">−10</button>
+    <button type="button" data-badj="10">+10</button>
+    <button type="button" data-badj="50">+50</button>
+    <button type="button" data-badj="100">+100</button>
+  </div>
+
+  <div class="qtags" id="bTags">
+    <button type="button" data-tag="UPI">UPI</button>
+    <button type="button" data-tag="Cash">Cash</button>
+    <button type="button" data-tag="Card">Card</button>
+    <button type="button" data-tag="Bank">Bank</button>
+    <button type="button" data-tag="Split">Split</button>
+  </div>
+
+  <label for="bNote">Note (optional)</label>
+  <input id="bNote" autocomplete="off" placeholder="Store, discount, or payment note">
+
+  <label class="chk-line" id="bUpdEstWrap">
+    <input type="checkbox" id="bLogExp" checked>
+    <span id="bLogExpLbl">Also log this in daily expenses</span>
+  </label>
+
+  <div class="acts">
+    <button type="button" class="btn sec" data-close>Cancel</button>
+    <button type="button" class="btn ok main-ok" id="bOk">Confirm bought</button>
+  </div>
+</dialog>
+
+<!-- Add / Edit To Buy Item Dialog -->
 <dialog id="dW">
   <div class="dx-head">
     <h2 id="wT"></h2>
@@ -664,7 +811,7 @@ nav button{position:relative}
   <input id="wN" autocomplete="off" placeholder="e.g. Running shoes, USB-C cable">
   <div class="dx-grid2">
     <div>
-      <label for="wA">Est. price (₹)</label>
+      <label for="wA">Estimated price (₹)</label>
       <input id="wA" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
     </div>
     <div>
@@ -699,10 +846,11 @@ nav button{position:relative}
   <div class="acts">
     <button type="button" class="btn warn" id="wDel">Delete</button>
     <button type="button" class="btn sec" data-close>Cancel</button>
-    <button type="button" class="btn main-ok" id="wOk">Save wish</button>
+    <button type="button" class="btn main-ok" id="wOk">Save item</button>
   </div>
 </dialog>
 
+<!-- Categories Dialog -->
 <dialog id="dCats">
   <h2 id="catsTitle">Categories</h2>
   <div class="crow">
@@ -732,7 +880,7 @@ nav button{position:relative}
 
 <dialog id="dBudget">
   <h2 id="budTitle">Monthly Budget</h2>
-  <p class="hint" style="margin:0 0 8px">Set an optional monthly spending target to see progress bars on Quick and Summary. Stored locally on this device.</p>
+  <p class="hint" style="margin:0 0 8px">Set an optional monthly spending target to see progress bars on Home and Summary. Stored locally on this device.</p>
   <label for="budIn">Monthly target (₹)</label>
   <input id="budIn" type="number" inputmode="decimal" min="0" step="100" placeholder="e.g. 10000">
   <div class="amt-chips" id="budQuick">
@@ -751,7 +899,7 @@ nav button{position:relative}
 
 <dialog id="dSetup">
   <h2>Save online (one time)</h2>
-  <p class="hint">Your expenses are saved in your GitHub repository so every device shows the same list. If you already gave your key in the grocery app on this phone, you are already connected.<br>
+  <p class="hint">Your expenses and To Buy list are saved in your GitHub repository so every device shows the same data. If you already gave your key in the grocery app on this phone, you are already connected.<br>
   <b>1.</b> <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=Grocery%20Account" target="_blank" rel="noopener">Tap here to create the key</a>. Sign in if asked. Set “Expiration” to <b>No expiration</b>, scroll down and tap <b>Generate token</b>.<br>
   <b>2.</b> Copy the long code that starts with <b>ghp_</b>.<br>
   <b>3.</b> Paste it below and tap Save key.</p>
@@ -808,6 +956,9 @@ const ICONS = {
   pie:`<path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>`,
   trend:`<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>`,
   sparkles:`<path d="m12 3-1.5 5.5L5 10l5.5 1.5L12 17l1.5-5.5L19 10l-5.5-1.5z"/>`,
+  home:`<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>`,
+  chevDown:`<path d="m6 9 6 6 6-6"/>`,
+  chevUp:`<path d="m18 15-6-6-6 6"/>`,
   /* Category icons */
   auto:`<path d="M5 15h14l-1.5-6.5a2 2 0 0 0-2-1.5H8.5a2 2 0 0 0-2 1.5z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M9 7V4h6v3"/>`,
   bus:`<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3M8 14h.01M16 14h.01"/>`,
@@ -820,7 +971,6 @@ const ICONS = {
   veg:`<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>`,
   drop:`<path d="M12 2.7C8 8 5 11.4 5 14.5a7 7 0 0 0 14 0C19 11.4 16 8 12 2.7z"/>`,
   flame:`<path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-2.5 1.2-4.8 3-6.5 0 2 1 3 2 3C11 7 12 5 12 2z"/>`,
-  home:`<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>`,
   phone:`<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>`,
   wifi:`<path d="M5 12.6a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M12 19.5h.01M2 9.2a16 16 0 0 1 20 0"/>`,
   med:`<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 9v6M9 12h6"/>`,
@@ -847,7 +997,7 @@ const CMETA = [
   [/auto|rickshaw/,"auto","#d97706","#fff3dc"],
   [/cab|taxi|uber|ola|rapido/,"car","#b45309","#fef3c7"],
   [/bus/,"bus","#1d4e89","#e6f0fb"],
-  [/metro|train|rail|flight|travel|trip|ticket/,"train","#2563eb","#e0edff"],
+  [/metro|train|rail|flight|travel|ticket/,"train","#2563eb","#e0edff"],
   [/fuel|petrol|diesel|bike|scooter/,"fuel","#c2410c","#ffece1"],
   [/park/,"parking","#475569","#edf2f7"],
   [/tea|coffee|snack|juice|cafe|bakery/,"tea","#92400e","#fef0df"],
@@ -865,7 +1015,7 @@ const CMETA = [
   [/book|stationer|pen|notebook/,"book","#6d28d9","#efe8ff"],
   [/college|tuition|fee|exam|course|study/,"grad","#1d4ed8","#e4edff"],
   [/print|xerox|scan|photo/,"print","#334155","#edf2f7"],
-  [/cloth|dress|shoe|apparel|shop/,"shirt","#db2777","#fce7f3"],
+  [/cloth|dress|shoe|apparel|shop|footwear/,"shirt","#db2777","#fce7f3"],
   [/laundry|iron|wash|clean/,"drop","#0369a1","#e0f2fe"],
   [/salon|hair|groom|barber/,"scissors","#9333ea","#f3e8ff"],
   [/movie|game|fun|entertain|outing/,"film","#7c3aed","#efe8ff"],
@@ -879,7 +1029,6 @@ const CMETA = [
 const catMeta = c => {
   const s = String(c||"").toLowerCase();
   for(const [r,ic,fg,bg] of CMETA) if(r.test(s)) return {ic,fg,bg};
-  // Deterministic soft color for custom categories
   const pal = [["#1d4e89","#e6f0fb"],["#0f766e","#e0f5f2"],["#c2410c","#ffece1"],["#4338ca","#e6e8ff"],["#be123c","#ffe4ea"],["#b45309","#fef3c7"],["#0284c7","#e0f2fe"],["#15803d","#e4f6e9"]];
   let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0;
   const p = pal[h%pal.length];
@@ -927,7 +1076,7 @@ function toast(m,undo){
   t.appendChild(document.createTextNode(m));
   if(undo){const b=document.createElement("button");b.className="undo";b.textContent="Undo";b.onclick=()=>{undo();t.remove()};t.appendChild(b)}
   ([...document.querySelectorAll("dialog[open]")].pop()||document.body).appendChild(t);
-  setTimeout(()=>t.remove(),undo?6000:Math.max(2400,m.length*65));
+  setTimeout(()=>t.remove(),undo?6500:Math.max(2400,m.length*65));
 }
 
 /* ---------- Data & GitHub Sync (100% compatible with existing expenses.json) ---------- */
@@ -940,11 +1089,12 @@ const GH=(()=>{
   }
   return{repo:"faisalrasheedtest3-lgtm/tests",dir:"Account/"};
 })();
-const DATA=GH.dir+"expenses.json",TK="grocery-gh-key",KEY="grocery-expenses-v1",BUD_KEY="grocery-expenses-budget",VIEW_KEY="grocery-expenses-view",API="https://api.github.com/repos/"+GH.repo+"/contents/";
+const DATA=GH.dir+"expenses.json",TK="grocery-gh-key",KEY="grocery-expenses-v1",BUD_KEY="grocery-expenses-budget",VIEW_KEY="grocery-expenses-view",QOPEN_KEY="grocery-expenses-qopen",API="https://api.github.com/repos/"+GH.repo+"/contents/";
 
 let E={log:[],del:[],cats:{},pics:{},wish:[],wishDel:[],dirty:false,rev:0,sort:"used"};
 let sampleMode=false,realBackup=null;
-let cat="All",tab="quick",per="month",dFilt="all",wFilt="todo",wSort="pri",qSearch="",viewMode="grid",saving=false,err="",saveT,hl=30,curL=[],xs={mode:"new",id:null},ws={mode:"new",id:null};
+let cat="All",tab="quick",per="month",dFilt="all",mainDFilt="7d",wFilt="todo",wSort="pri",qSearch="",viewMode="grid",quickOpen=true;
+let saving=false,err="",saveT,hl=30,mainHl=7,curL=[],xs={mode:"new",id:null},ws={mode:"new",id:null},bs={id:null,editActual:false};
 let budget=0;
 
 try{
@@ -952,6 +1102,7 @@ try{
   if(l){E.log=l.log||[];E.del=l.del||[];E.dirty=!!l.dirty;E.sort=l.sort||"used";E.cats=l.cats||{};E.pics=l.pics||{};E.wish=l.wish||[];E.wishDel=l.wishDel||[]}
   budget=parseFloat(localStorage.getItem(BUD_KEY))||0;
   viewMode=localStorage.getItem(VIEW_KEY)||"grid";
+  const qo=localStorage.getItem(QOPEN_KEY);if(qo!==null)quickOpen=qo==="1";
 }catch(e){}
 
 function persistLocal(){
@@ -1032,8 +1183,8 @@ const cardImg=q=>picOf(q.cat,q.name)||(E.cats[q.cat]&&E.cats[q.cat].u)||"";
 const imgTag=u=>u?`<img src="${esc(src(u))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
 const catIconHtml=(c,size="")=>{
   const em=customEmoji(c),m=catMeta(c);
-  if(em) return `<span class="em" style="font-size:${size==="sm"?"1.2rem":"1.8rem"}">${esc(em)}</span>`;
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="${m.fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:${size==="sm"?"20px":"26px"};height:${size==="sm"?"20px":"26px"}">${ICONS[m.ic]||ICONS.tag}</svg>`;
+  if(em) return `<span class="em" style="font-size:${size==="sm"?"1.2rem":"1.75rem"}">${esc(em)}</span>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="${m.fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:${size==="sm"?"20px":"25px"};height:${size==="sm"?"20px":"25px"}">${ICONS[m.ic]||ICONS.tag}</svg>`;
 };
 const catThumb=(c,u="")=>{
   const m=catMeta(c);
@@ -1106,6 +1257,12 @@ function loadSample(){
     [-70,"15:00","Electricity bill","EB bill",620,"UPI"]
   ];
   E.log=s.map((x,i)=>({id:"sim"+i,t:addDays(t,x[0])+"T"+x[1],cat:x[2],name:x[3],amount:x[4],note:x[5],m:1}));
+  E.wish=[
+    {id:"sw1",name:"USB-C fast cable",cat:"Other",price:350,due:t,pri:"high",note:"Braided 1.5m",done:false,m:3},
+    {id:"sw2",name:"Running shoes",cat:"Footwear",price:1800,due:addDays(t,3),pri:"med",note:"Size 9 · decathlon",done:false,m:2},
+    {id:"sw3",name:"College notebook pack",cat:"Stationery",price:240,due:addDays(t,-1),pri:"high",note:"Pack of 6",done:false,m:4},
+    {id:"sw4",name:"Desk lamp",cat:"Home",price:600,actualPrice:520,due:addDays(t,-4),boughtAt:addDays(t,-3)+"T18:20",pri:"low",note:"Bought on discount",done:true,m:1}
+  ];
   E.cats={};E.pics={};cat="All";
   $("sampleBanner").hidden=false;
   renderAll();toast("Previewing sample data");
@@ -1120,7 +1277,7 @@ function exitSample(){
 /* ---------- Static UI Icon Wiring ---------- */
 function wireStaticIcons(){
   const nb = document.querySelectorAll("#nav button");
-  const nl = [["quick","bolt","Quick"],["hist","clock","History"],["wish","bookmark","Wishlist"],["sum","chart","Summary"]];
+  const nl = [["quick","home","Home"],["hist","clock","History"],["wish","bookmark","To Buy"],["sum","chart","Summary"]];
   nb.forEach((b,i)=>{b.innerHTML=ico(nl[i][1],"sm")+`<span class="lbl">${nl[i][2]}</span>`});
   $("grocLink").innerHTML=ico("cart","sm")+" Groceries";
   $("manCats").innerHTML=ico("layers","sm")+" Categories";
@@ -1128,11 +1285,47 @@ function wireStaticIcons(){
   $("searchIco").innerHTML=ico("search","sm");
   $("addNew").innerHTML=ico("plus")+" New expense";
   $("quickAddTop").innerHTML=ico("layers");
+  $("dockBuyBtn").innerHTML=ico("bookmark");
   const sMap={used:["star","Used"],recent:["clock","Recent"],high:["arrowUp","High"],az:["az","A–Z"]};
   document.querySelectorAll("#sortSeg button").forEach(b=>{const [k,l]=sMap[b.dataset.s];b.innerHTML=ico(k,"sm")+"<span>"+l+"</span>"});
   document.querySelectorAll("#viewSeg button").forEach(b=>{b.innerHTML=ico(b.dataset.v==="grid"?"grid":"list","sm")});
   $("catsTitle").innerHTML=ico("layers")+" Categories";
   $("budTitle").innerHTML=ico("target")+" Monthly Budget";
+}
+
+/* ---------- Shared Day-Wise Renderer (Main Page & History Tab) ---------- */
+function dayMatchFilter(e, df){
+  const t=today(),y=addDays(t,-1),w=addDays(t,-6),ym=t.slice(0,7),d=e.t.slice(0,10);
+  if(df==="today")return d===t;
+  if(df==="yest")return d===y;
+  if(df==="7d")return d>=w;
+  if(df==="month")return d.startsWith(ym);
+  return true;
+}
+function dayLabelHtml(d){
+  const t=today(),y=addDays(t,-1);
+  if(d===t) return `<span class="day-badge">Today</span> ${fd(d)}`;
+  if(d===y) return `<span class="day-badge yest">Yesterday</span> ${fd(d)}`;
+  return fd(d);
+}
+function buildDayWiseHtml(df, limit, moreBtnId, emptyMsg){
+  const L=E.log.filter(e=>(cat==="All"||e.cat===cat)&&dayMatchFilter(e,df)&&matchSearch(qSearch,e.cat,e.name,e.note)).sort((a,b)=>b.t.localeCompare(a.t));
+  const days=[...new Set(L.map(e=>e.t.slice(0,10)))];
+  if(!days.length) return {count:0,total:0,days:0,html:`<div class="empty">${emptyMsg}</div>`};
+  const dayTotals={};let maxD=1;
+  days.forEach(d=>{const s=sum(L.filter(e=>e.t.startsWith(d)));dayTotals[d]=s;if(s>maxD)maxD=s});
+  const html=days.slice(0,limit).map(d=>{
+    const D=L.filter(e=>e.t.startsWith(d)),ds=dayTotals[d];
+    return `<div class="day"><span class="day-l">${dayLabelHtml(d)} <small>${D.length} item${D.length===1?"":"s"}</small></span><span class="day-r">${inr(ds)}</span></div>
+    <div class="day-track"><i style="width:${Math.max(4,ds/maxD*100)}%"></i></div>`+
+    D.map(e=>`<div class="entry" data-id="${e.id}">
+      ${catThumb(e.cat,picOf(e.cat,e.name)||(E.cats[e.cat]&&E.cats[e.cat].u)||"")}
+      <span class="en"><b>${esc(e.name)}</b><small><span class="pill-mini">${esc(e.cat)}</span>${e.note?`<span>${esc(e.note)}</span>`:""}</small></span>
+      <span class="ea-wrap"><span class="ea">${inr(e.amount)}</span><span class="et">${e.t.slice(11)}</span></span>
+      <button class="rep-btn" data-rep="${e.id}" title="Add again" aria-label="Repeat ${esc(e.name)}">${ico("repeat","sm")}</button>
+    </div>`).join("");
+  }).join("")+(days.length>limit?`<button class="btn sec more" id="${moreBtnId}">Show older days (${days.length-limit} more)</button>`:"");
+  return {count:L.length,total:sum(L),days:days.length,html};
 }
 
 /* ---------- Render Functions ---------- */
@@ -1154,7 +1347,8 @@ function renderSnap(){
     ${bCard}`;
   $("snapBud").onclick=openBudget;
   $("dToday").textContent=inr(tSum);
-  $("dSub").textContent=tList.length?`${tList.length} entr${tList.length===1?"y":"ies"} today · ${inr0(mSum)} this month`:`nothing today · ${inr0(mSum)} this month`;
+  const pend=E.wish.filter(w=>!w.done).length;
+  $("dSub").textContent=tList.length?`${tList.length} today · ${inr0(mSum)} mo${pend?` · ${pend} to buy`:""}`:`nothing today · ${inr0(mSum)} mo${pend?` · ${pend} to buy`:""}`;
 }
 
 function renderChips(){
@@ -1178,15 +1372,65 @@ function matchSearch(q,catName,name,note=""){
   return catName.toLowerCase().includes(s)||name.toLowerCase().includes(s)||String(note).toLowerCase().includes(s);
 }
 
+/* ---------- Main Page: To Buy Panel ---------- */
+function renderMainToBuy(){
+  const todo=E.wish.filter(w=>!w.done)
+    .filter(w=>(cat==="All"||(w.cat||"Other")===cat)&&matchSearch(qSearch,w.cat||"",w.name,w.note||""))
+    .sort((a,b)=>PRI_RANK[a.pri||"med"]-PRI_RANK[b.pri||"med"]||(a.due||"9999").localeCompare(b.due||"9999"));
+  const dueCnt=todo.filter(w=>{const s=wishDueStatus(w);return s&&s.isDue}).length;
+  const estTotal=todo.reduce((s,w)=>s+(+w.price||0),0);
+  const el=$("mainToBuy");
+  el.innerHTML=`<div class="tobuy-panel ${dueCnt?"has-due":""}">
+    <div class="tobuy-top">
+      <b>${ico("bookmark","sm")} To Buy List <span class="meta">${todo.length?`${todo.length} item${todo.length===1?"":"s"} · est. ${inr0(estTotal)}${dueCnt?` · ${dueCnt} due`:""}`:"plan upcoming buys"}</span></b>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="btn soft sm" id="mtbAdd">${ico("plus","sm")} Add</button>
+        <button type="button" class="btn sec sm" id="mtbAll">View all</button>
+      </div>
+    </div>
+    ${todo.length?`<div class="tb-strip">${todo.slice(0,4).map(w=>{
+      const st=wishDueStatus(w),c=w.cat||"Other",m=catMeta(c);
+      return `<div class="tb-card ${st&&st.isDue?"due":""}">
+        <span class="th" style="background:${m.bg}">${catIconHtml(c,"sm")}</span>
+        <div class="info" data-wedit="${w.id}">
+          <b>${esc(w.name)}</b>
+          <small>
+            <span>${w.price?`Est. ${inr0(w.price)}`:"No estimate"}</span>
+            ${st?`<span class="due-tag ${st.cls}">${esc(st.lbl)}</span>`:""}
+          </small>
+        </div>
+        <button type="button" class="buy-btn" data-wbuy="${w.id}" title="Buy & enter actual price">${ico("check","sm")} Buy</button>
+      </div>`;
+    }).join("")}</div>`+(todo.length>4?`<div style="margin-top:7px;text-align:right"><button type="button" class="sec-toggle" id="mtbMore">+${todo.length-4} more in To Buy →</button></div>`:"")
+    :`<div class="tb-empty"><span>Add items with an estimated price. When you buy one, update it to the actual price!</span></div>`}
+  </div>`;
+  $("mtbAdd").onclick=()=>openW("new");
+  $("mtbAll").onclick=()=>show("wish");
+  const mmb=$("mtbMore");if(mmb)mmb.onclick=()=>show("wish");
+}
+
+/* ---------- Main Page: Day-Wise List ---------- */
+function renderMainDays(){
+  const dOps=[["today","Today"],["7d","7 days"],["month","Month"],["all","All"]];
+  $("mainDateChips").innerHTML=dOps.map(([k,l])=>`<button type="button" class="chip ${mainDFilt===k?"on":""}" style="padding:4px 10px;font-size:.78rem" data-mdf="${k}">${l}</button>`).join("");
+  const res=buildDayWiseHtml(mainDFilt,mainHl,"mMore",E.log.length?"No expenses match this filter.":"No expenses logged yet. Tap <b>+ New expense</b> or a starter card below.");
+  $("mainDayTitle").innerHTML=`${ico("calendar","sm")} Day-wise expenses <span class="pill-cnt">${res.count} · ${inr0(res.total)}</span>`;
+  $("mainDayList").innerHTML=res.html;
+}
+
+/* ---------- Main Page: Quick-Tap Cards ---------- */
 function renderQuick(){
   const qRaw=quick().filter(q=>(cat==="All"||q.cat===cat)&&matchSearch(qSearch,q.cat,q.name));
   curL=qRaw;
+  $("mainQuickTitle").innerHTML=`${ico("bolt","sm")} Quick-tap cards <span class="pill-cnt">${curL.length}</span>`;
+  $("toggleQuick").innerHTML=quickOpen?`${ico("chevUp","sm")} Hide`:`${ico("chevDown","sm")} Show`;
   const box=$("quickBox");
+  if(!quickOpen&&E.log.length){box.innerHTML="";return}
   if(!E.log.length&&!qSearch){
     box.innerHTML=`<div class="starter">
       <div class="snap-ico" style="margin:0 auto;width:52px;height:52px;border-radius:16px">${ico("sparkles","lg")}</div>
       <h3>Start tracking in one tap</h3>
-      <p>Tap any common expense below to log it instantly. Every entry becomes a reusable quick-tap card.</p>
+      <p>Tap any common expense below to log it instantly. Every entry appears in your day-wise list and becomes a reusable quick-tap card.</p>
       <div class="tpl-grid">${QUICK_TEMPLATES.map((t,i)=>{
         const m=catMeta(t.cat);
         return `<button type="button" class="tpl" data-tpl="${i}"><span class="ti" style="background:${m.bg}">${catIconHtml(t.cat,"sm")}</span><span><b>${esc(t.name)}</b><small>${esc(t.cat)} · ${inr0(t.amount)}</small></span></button>`;
@@ -1201,7 +1445,7 @@ function renderQuick(){
     return;
   }
   if(!curL.length){
-    box.innerHTML=`<div class="empty">No matching cards. Tap <b>+ New expense</b> to add one.</div>`;
+    box.innerHTML=`<div class="empty">No matching quick cards.</div>`;
     return;
   }
   if(viewMode==="list"){
@@ -1238,32 +1482,8 @@ function renderQuick(){
 }
 
 function renderHist(){
-  const t=today(),y=addDays(t,-1),w=addDays(t,-6),ym=t.slice(0,7);
-  const dMatch=e=>{
-    const d=e.t.slice(0,10);
-    if(dFilt==="today")return d===t;
-    if(dFilt==="yest")return d===y;
-    if(dFilt==="7d")return d>=w;
-    if(dFilt==="month")return d.startsWith(ym);
-    return true;
-  };
-  const L=E.log.filter(e=>(cat==="All"||e.cat===cat)&&dMatch(e)&&matchSearch(qSearch,e.cat,e.name,e.note)).sort((a,b)=>b.t.localeCompare(a.t));
-  const days=[...new Set(L.map(e=>e.t.slice(0,10)))];
-  const dayTotals={};let maxD=1;
-  days.forEach(d=>{const s=sum(L.filter(e=>e.t.startsWith(d)));dayTotals[d]=s;if(s>maxD)maxD=s});
-  $("histList").innerHTML=days.length
-    ? days.slice(0,hl).map(d=>{
-        const D=L.filter(e=>e.t.startsWith(d)),ds=dayTotals[d];
-        return `<div class="day"><span class="day-l">${fd(d)} <small>${D.length} item${D.length===1?"":"s"}</small></span><span class="day-r">${inr(ds)}</span></div>
-        <div class="day-track"><i style="width:${Math.max(4,ds/maxD*100)}%"></i></div>`+
-        D.map(e=>`<div class="entry" data-id="${e.id}">
-          ${catThumb(e.cat,picOf(e.cat,e.name)||(E.cats[e.cat]&&E.cats[e.cat].u)||"")}
-          <span class="en"><b>${esc(e.name)}</b><small><span class="pill-mini">${esc(e.cat)}</span>${e.note?`<span>${esc(e.note)}</span>`:""}</small></span>
-          <span class="ea-wrap"><span class="ea">${inr(e.amount)}</span><span class="et">${e.t.slice(11)}</span></span>
-          <button class="rep-btn" data-rep="${e.id}" title="Add again" aria-label="Repeat ${esc(e.name)}">${ico("repeat","sm")}</button>
-        </div>`).join("");
-      }).join("")+(days.length>hl?`<button class="btn sec more" id="hMore">Show older days (${days.length-hl} more)</button>`:"")
-    : `<div class="empty">No expenses match your filters.</div>`;
+  const res=buildDayWiseHtml(dFilt,hl,"hMore","No expenses match your filters.");
+  $("histList").innerHTML=res.html;
 }
 
 /* ---------- Pure SVG Charts for Summary ---------- */
@@ -1321,16 +1541,15 @@ function svgBarChart(items, opts={}){
   return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img">${grid}${avgLine}${bars}</svg>`;
 }
 
-function rankedBars(rows, maxV, mode="cat"){
+function rankedBars(rows, maxV){
   if(!rows.length)return `<p class="hint">No data in this period.</p>`;
   return rows.map(r=>{
     const m=catMeta(r[3]||r[0]);
     const pct=Math.max(3,Math.round(r[1]/maxV*100));
-    const right=mode==="cat"?`${inr0(r[1])} <small>${r[2]}×</small>`:`${inr0(r[1])} <small>${r[2]}×</small>`;
     return `<div class="row">
       <span class="ri" style="background:${m.bg}">${catIconHtml(r[3]||r[0],"sm")}</span>
       <div class="mid">
-        <div class="top"><span class="l">${esc(r[0])}</span><span class="v">${right}</span></div>
+        <div class="top"><span class="l">${esc(r[0])}</span><span class="v">${inr0(r[1])} <small>${r[2]}×</small></span></div>
         <div class="track"><i style="width:${pct}%;background:${m.fg}"></i></div>
       </div>
     </div>`;
@@ -1361,16 +1580,13 @@ function renderSum(){
   const lastM=sum(E.log.filter(e=>e.t.startsWith(pm)));
   const dl=per==="month"?(lastM?`<span class="${tot>lastM?"up":"down"}">${tot>lastM?"▲":"▼"} ${Math.abs((tot-lastM)/lastM*100).toFixed(0)}% vs last month (${inr0(lastM)})</span>`:`<span class="hint">no data last month</span>`):"";
 
-  // 14-day bars
   const d14=[...Array(14)].map((_,i)=>{
     const d=addDays(t,i-13);
     return {l:d.slice(8),tip:fd(d),v:sum(E.log.filter(e=>e.t.startsWith(d))),hi:d===t};
   });
-  // Day-of-week totals (Mon..Sun)
   const dowN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],dowV=[0,0,0,0,0,0,0];
   L.forEach(e=>{const d=new Date(e.t.slice(0,10)+"T00:00").getDay();dowV[(d+6)%7]+=e.amount});
   const dowItems=dowN.map((l,i)=>({l,tip:l,v:dowV[i]}));
-  // Last 6 months trend
   const m6=[...Array(6)].map((_,i)=>{
     const d=new Date(t+"T00:00");d.setDate(1);d.setMonth(d.getMonth()-(5-i));
     const k=d.getFullYear()+"-"+pad(d.getMonth()+1);
@@ -1413,8 +1629,8 @@ function renderSum(){
       <div class="panel"><div class="panel-head"><b>${ico("trend","sm")} 6-month trend</b><span class="chart-tip">This month in gold</span></div>${svgBarChart(m6,{color:"#2563eb",showVals:true})}</div>
     </div>
     <div class="two">
-      <div class="panel"><div class="panel-head"><b>${ico("layers","sm")} By category</b></div>${rankedBars(cr,Math.max(1,cr[0]?cr[0][1]:1),"cat")}</div>
-      <div class="panel"><div class="panel-head"><b>${ico("star","sm")} Top routes / items</b></div>${rankedBars(ir,Math.max(1,ir[0]?ir[0][1]:1),"item")}</div>
+      <div class="panel"><div class="panel-head"><b>${ico("layers","sm")} By category</b></div>${rankedBars(cr,Math.max(1,cr[0]?cr[0][1]:1))}</div>
+      <div class="panel"><div class="panel-head"><b>${ico("star","sm")} Top routes / items</b></div>${rankedBars(ir,Math.max(1,ir[0]?ir[0][1]:1))}</div>
     </div>
     <div class="panel">
       <div class="panel-head"><b>${ico("download","sm")} Export &amp; data</b></div>
@@ -1426,7 +1642,6 @@ function renderSum(){
       </div>
     </div>`;
 
-  // Donut hover highlight
   $("sum").querySelectorAll("[data-di]").forEach(el=>{
     const idx=+el.dataset.di,row=cr[idx];if(!row)return;
     el.addEventListener("mouseenter",()=>{
@@ -1444,7 +1659,7 @@ function renderSum(){
   const ss=$("sumSample");if(ss)ss.onclick=loadSample;
 }
 
-/* ---------- Wishlist (Remind things to buy) ---------- */
+/* ---------- To Buy List (Estimate -> Modify Actual Price after buying) ---------- */
 const PRI_RANK={high:0,med:1,low:2};
 function wishDueStatus(w){
   if(w.done||!w.due)return null;
@@ -1462,10 +1677,10 @@ function renderWishRemind(){
     if(due.length){const sp=document.createElement("span");sp.className="nav-badge";sp.textContent=due.length;wb.appendChild(sp)}
   }
   const el=$("wishRemind");
-  if(!due.length||tab==="wish"){el.hidden=true;return}
+  if(!due.length||tab==="wish"||tab==="quick"){el.hidden=true;return}
   const names=due.slice(0,2).map(w=>esc(w.name)).join(", ")+(due.length>2?` +${due.length-2} more`:"");
   el.hidden=false;
-  el.innerHTML=`<span class="wr-l">${ico("bell","sm")}<span><b>${due.length} to buy today/overdue:</b> ${names}</span></span><button class="btn sm soft" id="wrGo">View list</button>`;
+  el.innerHTML=`<span class="wr-l">${ico("bell","sm")}<span><b>${due.length} to buy today/overdue:</b> ${names}</span></span><button class="btn sm soft" id="wrGo">View To Buy</button>`;
   $("wrGo").onclick=()=>show("wish");
 }
 function renderWish(){
@@ -1474,6 +1689,9 @@ function renderWish(){
   const dueList=todo.filter(w=>{const s=wishDueStatus(w);return s&&s.isDue});
   const doneList=all.filter(w=>w.done);
   const estTotal=todo.reduce((s,w)=>s+(+w.price||0),0);
+  const boughtEst=doneList.reduce((s,w)=>s+(+w.price||0),0);
+  const boughtAct=doneList.reduce((s,w)=>s+(w.actualPrice!==undefined?+w.actualPrice:(+w.price||0)),0);
+  const diffTot=boughtAct-boughtEst;
 
   let L=all.filter(w=>{
     if(wFilt==="todo"&&w.done)return false;
@@ -1485,7 +1703,7 @@ function renderWish(){
   const by={
     pri:(a,b)=>(a.done?1:0)-(b.done?1:0)||PRI_RANK[a.pri||"med"]-PRI_RANK[b.pri||"med"]||(a.due||"9999").localeCompare(b.due||"9999"),
     due:(a,b)=>(a.done?1:0)-(b.done?1:0)||(a.due||"9999").localeCompare(b.due||"9999"),
-    price:(a,b)=>(+b.price||0)-(+a.price||0),
+    price:(a,b)=>(+(b.done&&b.actualPrice!==undefined?b.actualPrice:b.price)||0)-(+(a.done&&a.actualPrice!==undefined?a.actualPrice:a.price)||0),
     recent:(a,b)=>(b.m||0)-(a.m||0)
   };
   L.sort(by[wSort]||by.pri);
@@ -1496,18 +1714,30 @@ function renderWish(){
     <div class="wish-head">
       <div class="chips" style="margin:0">${fChips.map(([k,l])=>`<button class="chip ${wFilt===k?"on":""}" data-wf="${k}">${l}</button>`).join("")}</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <select id="wSortSel" aria-label="Sort wishlist" style="padding:7px 10px;font-size:.84rem;border-radius:10px">${sChips.map(([k,l])=>`<option value="${k}" ${wSort===k?"selected":""}>Sort: ${l}</option>`).join("")}</select>
+        <select id="wSortSel" aria-label="Sort To Buy" style="padding:7px 10px;font-size:.84rem;border-radius:10px">${sChips.map(([k,l])=>`<option value="${k}" ${wSort===k?"selected":""}>Sort: ${l}</option>`).join("")}</select>
         <button class="btn sm" id="wAddBtn">${ico("plus","sm")} Add item</button>
       </div>
     </div>
     <div class="snap" style="margin-top:2px">
-      <div class="snap-card"><div class="snap-ico">${ico("bookmark")}</div><div class="snap-txt"><small>To buy</small><b>${todo.length} item${todo.length===1?"":"s"}</b></div></div>
-      <div class="snap-card"><div class="snap-ico ok">${ico("wallet")}</div><div class="snap-txt"><small>Est. cost</small><b>${inr0(estTotal)}</b></div></div>
+      <div class="snap-card"><div class="snap-ico">${ico("bookmark")}</div><div class="snap-txt"><small>Pending items</small><b>${todo.length} · est. ${inr0(estTotal)}</b></div></div>
       <div class="snap-card"><div class="snap-ico ${dueList.length?"r":"y"}">${ico("bell")}</div><div class="snap-txt"><small>Due / overdue</small><b>${dueList.length}</b></div></div>
+      <div class="snap-card"><div class="snap-ico ${diffTot>0?"r":"ok"}">${ico("trend")}</div><div class="snap-txt"><small>Bought (est vs actual)</small><b>${doneList.length?`${inr0(boughtAct)} ${boughtEst>0?`(${diffTot<=0?inr0(Math.abs(diffTot))+" saved":inr0(diffTot)+" over"})`:""}`:"–"}</b></div></div>
     </div>
     <div class="wish-list">${L.length?L.map(w=>{
       const st=wishDueStatus(w),c=w.cat||"Other",m=catMeta(c);
       const pLbl=w.pri==="high"?"High":w.pri==="low"?"Low":"Med";
+      const est=+w.price||0;
+      const act=w.actualPrice!==undefined?+w.actualPrice:est;
+      const d=act-est;
+      let priceHtml="";
+      if(w.done){
+        const diffSmall=est>0&&d!==0
+          ? `<small class="${d<0?"save":"over"}"><s>${inr0(est)}</s> · ${d<0?inr0(-d)+" saved":"+"+inr0(d)}</small>`
+          : (est>0?`<small>Est. ${inr0(est)}</small>`:`<small>Actual</small>`);
+        priceHtml=`<span class="wprice"><b>${inr0(act)}</b>${diffSmall}</span>`;
+      }else if(est>0){
+        priceHtml=`<span class="wprice"><b>${inr0(est)}</b><small>estimated</small></span>`;
+      }
       return `<div class="wrow ${w.done?"done":st&&st.isDue?"due":""}" data-wid="${w.id}">
         <span class="th" style="background:${m.bg}">${catIconHtml(c,"sm")}</span>
         <div class="winfo" data-wedit="${w.id}">
@@ -1515,21 +1745,23 @@ function renderWish(){
           <div class="wmeta">
             <span class="pri ${w.pri||"med"}">${pLbl}</span>
             <span class="pill-mini">${esc(c)}</span>
+            ${w.done&&w.boughtAt?`<span class="pill-mini">Bought ${fd(w.boughtAt.slice(0,10))}</span>`:""}
             ${st?`<span class="due-tag ${st.cls}">${ico("bell","sm")} ${esc(st.lbl)}</span>`:""}
             ${w.note?`<span>${esc(w.note)}</span>`:""}
           </div>
         </div>
-        ${w.price?`<span class="wprice">${inr0(w.price)}</span>`:""}
+        ${priceHtml}
         <div class="wacts">
           ${w.done
-            ? `<button class="btn sec sm" data-wundo="${w.id}" title="Move back to list">Undo</button>`
-            : `<button class="buy-btn" data-wbuy="${w.id}" title="Mark bought & log expense">${ico("check","sm")} Bought</button>`}
+            ? `<button class="btn sec sm" data-wact="${w.id}" title="Modify actual price">${ico("edit","sm")} Price</button><button class="btn sec sm" data-wundo="${w.id}" title="Move back to To Buy">Undo</button>`
+            : `<button class="buy-btn" data-wbuy="${w.id}" title="Mark bought & set actual price">${ico("check","sm")} Bought</button>`}
         </div>
       </div>`;
-    }).join(""):`<div class="empty">${wFilt==="done"?"No bought items yet.":"Your wish list is empty.<br>Tap <b>+ Add item</b> to save things you want to buy and set a reminder date."}</div>`}</div>`;
+    }).join(""):`<div class="empty">${wFilt==="done"?"No bought items yet. When you buy an item, you can adjust its actual price!":"Your To Buy list is empty.<br>Tap <b>+ Add item</b> to save things with an estimated price."}</div>`}</div>`;
   $("wAddBtn").onclick=()=>openW("new");
   $("wSortSel").onchange=e=>{wSort=e.target.value;renderWish()};
 }
+
 function renderWPre(){
   const cur=cl($("wC").value).toLowerCase();
   $("wPre").innerHTML=catList().map(c=>{
@@ -1539,7 +1771,7 @@ function renderWPre(){
 }
 function openW(mode,w){
   ws={mode,id:mode==="edit"?w.id:null};
-  $("wT").innerHTML=ico("bookmark")+" "+(mode==="edit"?"Edit wish":"Add to wish list");
+  $("wT").innerHTML=ico("bookmark")+" "+(mode==="edit"?"Edit To Buy item":"Add to To Buy list");
   $("wN").value=w?w.name:"";
   $("wA").value=w&&w.price?w.price:"";
   $("wDue").value=w&&w.due?w.due:"";
@@ -1555,6 +1787,106 @@ function delWish(id){
   touch();
 }
 
+/* ---------- Mark as Bought / Edit Actual Price Modal ---------- */
+function syncBTags(){
+  const cur=cl($("bNote").value).toLowerCase();
+  $("bTags").querySelectorAll("button[data-tag]").forEach(b=>b.classList.toggle("on",cur.includes(b.dataset.tag.toLowerCase())));
+}
+function renderBDiff(){
+  const w=E.wish.find(x=>x.id===bs.id);if(!w)return;
+  const est=+w.price||0,act=parseFloat($("bAmt").value)||0,wrap=$("bDiffWrap");
+  if(est<=0){wrap.innerHTML="";return}
+  const d=Math.round((act-est)*100)/100;
+  if(d===0) wrap.innerHTML=`<span class="diff-pill same">Matches estimate (${inr(est)})</span>`;
+  else if(d<0) wrap.innerHTML=`<span class="diff-pill save">↓ ${inr(-d)} saved vs estimate</span>`;
+  else wrap.innerHTML=`<span class="diff-pill over">↑ ${inr(d)} more than estimate</span>`;
+}
+function openBuyModal(id, editActual=false){
+  const w=E.wish.find(x=>x.id===id);if(!w)return;
+  bs={id,editActual};
+  const c=w.cat||"Other",m=catMeta(c),est=+w.price||0;
+  const initAmt=editActual?(w.actualPrice!==undefined?+w.actualPrice:est):est;
+  $("bT").innerHTML=ico(editActual?"edit":"check")+" "+(editActual?"Update actual price":"Mark as bought");
+  $("bHero").innerHTML=`<div class="bh-l">${catThumb(c)}<div><b>${esc(w.name)}</b><small>${esc(c)}</small></div></div>
+    <div class="bh-est"><small>Estimated</small><b>${est>0?inr(est):"–"}</b></div>`;
+  $("bAmt").value=initAmt>0?initAmt:"";
+  $("bAmtEst").hidden=est<=0;
+  $("bWhen").value=editActual&&w.boughtAt?w.boughtAt:nowT();
+  $("bNote").value=w.note||"";
+  const linked=editActual&&w.expId&&E.log.some(e=>e.id===w.expId);
+  $("bLogExp").checked=editActual?linked:true;
+  $("bLogExpLbl").textContent=editActual
+    ? (linked?"Also update linked expense entry":"Also log this in daily expenses")
+    : "Also log this in daily expenses";
+  $("bOk").textContent=editActual?"Save actual price":"Confirm bought";
+  syncBTags();renderBDiff();
+  $("dBuy").showModal();
+  setTimeout(()=>{$("bAmt").focus();$("bAmt").select()},60);
+}
+$("bAmt").addEventListener("input",renderBDiff);
+$("bNote").addEventListener("input",syncBTags);
+$("bAmtEst").onclick=()=>{
+  const w=E.wish.find(x=>x.id===bs.id);
+  if(w&&w.price){$("bAmt").value=w.price;renderBDiff()}
+};
+$("bAmtAdj").addEventListener("click",e=>{
+  const b=e.target.closest("[data-badj]");if(!b)return;
+  const v=Math.max(0,(parseFloat($("bAmt").value)||0)+(+b.dataset.badj));
+  $("bAmt").value=v;renderBDiff();
+});
+$("bTags").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tag]");if(!b)return;
+  const tag=b.dataset.tag,cur=cl($("bNote").value);
+  if(cur.toLowerCase().includes(tag.toLowerCase())){
+    $("bNote").value=cur.split(/\s*·\s*/).filter(p=>p.toLowerCase()!==tag.toLowerCase()).join(" · ");
+  }else{
+    $("bNote").value=cur?cur+" · "+tag:tag;
+  }
+  syncBTags();
+});
+$("bOk").onclick=()=>{
+  const w=E.wish.find(x=>x.id===bs.id);if(!w)return;
+  const act=parseFloat($("bAmt").value);
+  if(!(act>=0)||$("bAmt").value===""){toast("Enter the actual price");$("bAmt").focus();return}
+  const actualPrice=Math.round(act*100)/100;
+  const when=$("bWhen").value||nowT();
+  const note=cl($("bNote").value);
+  const logIt=$("bLogExp").checked;
+
+  const prevDone=!!w.done,prevAct=w.actualPrice,prevBoughtAt=w.boughtAt,prevNote=w.note,prevExpId=w.expId;
+  let createdExpId=null,prevExpSnap=null;
+
+  w.done=true;
+  w.actualPrice=actualPrice;
+  w.boughtAt=when;
+  w.note=note;
+  w.m=Date.now();
+
+  if(logIt&&actualPrice>0){
+    const existing=w.expId?E.log.find(e=>e.id===w.expId):null;
+    if(existing){
+      prevExpSnap={...existing};
+      Object.assign(existing,{amount:actualPrice,t:when,note,m:Date.now()});
+    }else{
+      const en=addEntry(w.cat||"Other",w.name,actualPrice,when,note);
+      w.expId=en.id;
+      createdExpId=en.id;
+    }
+  }
+  $("dBuy").close();
+  if(!createdExpId) touch();
+  const est=+w.price||0,diff=actualPrice-est;
+  const diffTxt=est>0&&diff!==0?(diff<0?` (saved ${inr0(-diff)})`:` (+${inr0(diff)} vs est)`):"";
+  toast((bs.editActual?"Updated price: ":"Bought: ")+inr(actualPrice)+diffTxt,()=>{
+    w.done=prevDone;w.actualPrice=prevAct;w.boughtAt=prevBoughtAt;w.note=prevNote;w.expId=prevExpId;w.m=Date.now();
+    if(createdExpId){delEntry(createdExpId);return}
+    if(prevExpSnap){const ex=E.log.find(e=>e.id===prevExpSnap.id);if(ex)Object.assign(ex,prevExpSnap)}
+    touch();
+  });
+};
+$("dBuy").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("bOk").click()}});
+
+/* ---------- Render All ---------- */
 function renderAll(){
   renderSnap();
   renderWishRemind();
@@ -1564,11 +1896,11 @@ function renderAll(){
   $("viewSeg").hidden=tab!=="quick";
   $("dateChips").hidden=tab!=="hist";
   $("snap").hidden=tab==="wish";
-  if(tab==="quick")renderQuick();
+  if(tab==="quick"){renderMainToBuy();renderMainDays();renderQuick()}
   else if(tab==="hist")renderHist();
   else if(tab==="wish")renderWish();
   else renderSum();
-  $("addNew").innerHTML=tab==="wish"?ico("plus")+" Add wish":ico("plus")+" New expense";
+  $("addNew").innerHTML=tab==="wish"?ico("plus")+" Add To Buy":ico("plus")+" New expense";
   setSync();
 }
 function show(t){
@@ -1580,32 +1912,70 @@ function show(t){
 
 /* ---------- Events ---------- */
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)show(b.dataset.t)});
-$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;hl=30;renderAll()}});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;hl=30;mainHl=7;renderAll()}});
 $("dateChips").addEventListener("click",e=>{const b=e.target.closest("[data-df]");if(b){dFilt=b.dataset.df;hl=30;renderHist();renderChips()}});
+$("mainDateChips").addEventListener("click",e=>{const b=e.target.closest("[data-mdf]");if(b){mainDFilt=b.dataset.mdf;mainHl=14;renderMainDays()}});
+$("toggleQuick").onclick=()=>{quickOpen=!quickOpen;try{localStorage.setItem(QOPEN_KEY,quickOpen?"1":"0")}catch(x){}renderQuick()};
 $("sortSeg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){E.sort=b.dataset.s;persistLocal();renderAll()}});
 $("viewSeg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){viewMode=b.dataset.v;try{localStorage.setItem(VIEW_KEY,viewMode)}catch(x){}renderAll()}});
-$("search").addEventListener("input",e=>{qSearch=e.target.value.trim();$("searchClear").hidden=!qSearch;if(tab==="quick")renderQuick();else if(tab==="wish")renderWish();else renderHist()});
-$("searchClear").onclick=()=>{$("search").value="";qSearch="";$("searchClear").hidden=true;if(tab==="quick")renderQuick();else if(tab==="wish")renderWish();else renderHist()};
+$("search").addEventListener("input",e=>{
+  qSearch=e.target.value.trim();$("searchClear").hidden=!qSearch;
+  if(tab==="quick"){renderMainToBuy();renderMainDays();renderQuick()}
+  else if(tab==="wish")renderWish();
+  else renderHist();
+});
+$("searchClear").onclick=()=>{
+  $("search").value="";qSearch="";$("searchClear").hidden=true;
+  if(tab==="quick"){renderMainToBuy();renderMainDays();renderQuick()}
+  else if(tab==="wish")renderWish();
+  else renderHist();
+};
 $("exitSample").onclick=exitSample;
 
+// Keyboard shortcuts
+document.addEventListener("keydown",e=>{
+  if(document.querySelector("dialog[open]"))return;
+  const tag=(e.target&&e.target.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="textarea"||tag==="select")return;
+  if(e.key==="n"||e.key==="N"){e.preventDefault();openX("new")}
+  else if(e.key==="b"||e.key==="B"){e.preventDefault();openW("new")}
+  else if(e.key==="/"){e.preventDefault();if(tab==="sum")show("quick");$("search").focus()}
+});
+
+// Shared click handler for day-wise entries
+function handleDayListClick(e, isMain){
+  if(e.target.id==="hMore"){hl+=30;renderHist();return}
+  if(e.target.id==="mMore"){mainHl+=10;renderMainDays();return}
+  const rp=e.target.closest("[data-rep]");
+  if(rp){
+    e.stopPropagation();
+    const o=E.log.find(x=>x.id===rp.dataset.rep);
+    if(o){const en=addEntry(o.cat,o.name,o.amount,nowT(),o.note||"");toast("Added "+inr(o.amount)+" · "+o.name,()=>delEntry(en.id))}
+    return;
+  }
+  const r=e.target.closest(".entry");
+  if(r)openX("edit",E.log.find(x=>x.id===r.dataset.id));
+}
+$("histList").addEventListener("click",e=>handleDayListClick(e,false));
+$("mainDayList").addEventListener("click",e=>handleDayListClick(e,true));
+
+// Main page To Buy click handler
+$("mainToBuy").addEventListener("click",e=>{
+  const bb=e.target.closest("[data-wbuy]");
+  if(bb){openBuyModal(bb.dataset.wbuy,false);return}
+  const ed=e.target.closest("[data-wedit]");
+  if(ed){const w=E.wish.find(x=>x.id===ed.dataset.wedit);if(w)openW("edit",w)}
+});
+
+// To Buy tab click handler
 $("wishBox").addEventListener("click",e=>{
   const fb=e.target.closest("[data-wf]");if(fb){wFilt=fb.dataset.wf;renderWish();return}
   const bb=e.target.closest("[data-wbuy]");
-  if(bb){
-    const w=E.wish.find(x=>x.id===bb.dataset.wbuy);if(!w)return;
-    w.done=true;w.m=Date.now();
-    if(+w.price>0){
-      const en=addEntry(w.cat||"Other",w.name,+w.price,nowT(),w.note||"");
-      toast("Bought & logged "+inr(+w.price),()=>{w.done=false;w.m=Date.now();delEntry(en.id)});
-    }else{
-      touch();
-      openX("again",{cat:w.cat||"Other",name:w.name,amt:""});
-      toast("Enter price to log expense");
-    }
-    return;
-  }
+  if(bb){openBuyModal(bb.dataset.wbuy,false);return}
+  const ab=e.target.closest("[data-wact]");
+  if(ab){openBuyModal(ab.dataset.wact,true);return}
   const ub=e.target.closest("[data-wundo]");
-  if(ub){const w=E.wish.find(x=>x.id===ub.dataset.wundo);if(w){w.done=false;w.m=Date.now();touch();toast("Moved back to To buy")}return}
+  if(ub){const w=E.wish.find(x=>x.id===ub.dataset.wundo);if(w){w.done=false;w.m=Date.now();touch();toast("Moved back to To Buy")}return}
   const ed=e.target.closest("[data-wedit]");
   if(ed){const w=E.wish.find(x=>x.id===ed.dataset.wedit);if(w)openW("edit",w)}
 });
@@ -1620,15 +1990,15 @@ $("wOk").onclick=()=>{
   if(ws.mode==="edit"){
     const w=E.wish.find(x=>x.id===ws.id);if(!w)return;
     Object.assign(w,{name:n,cat:c,price,due,pri,note,m:Date.now()});
-    $("dW").close();touch();toast("Wish updated");
+    $("dW").close();touch();toast("To Buy item updated");
   }else{
     E.wish.push({id:"w"+uid(),name:n,cat:c,price,due,pri,note,done:false,m:Date.now()});
-    $("dW").close();touch();toast("Added to wish list");
+    $("dW").close();touch();toast("Added to To Buy list");
   }
 };
 $("wDel").onclick=()=>{
   if(!$("wDel").dataset.sure){$("wDel").dataset.sure=1;$("wDel").textContent="Tap again to delete";return}
-  const id=ws.id;$("dW").close();delWish(id);toast("Removed from wish list");
+  const id=ws.id;$("dW").close();delWish(id);toast("Removed from To Buy list");
 };
 $("dW").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("wOk").click()}});
 
@@ -1648,19 +2018,6 @@ $("quickBox").addEventListener("click",e=>{
     const en=addEntry(q.cat,q.name,q.amt,nowT(),"");
     toast("Added "+inr(q.amt)+" · "+q.name,()=>delEntry(en.id));
   }
-});
-
-$("histList").addEventListener("click",e=>{
-  if(e.target.id==="hMore"){hl+=30;renderHist();return}
-  const rp=e.target.closest("[data-rep]");
-  if(rp){
-    e.stopPropagation();
-    const o=E.log.find(x=>x.id===rp.dataset.rep);
-    if(o){const en=addEntry(o.cat,o.name,o.amount,nowT(),o.note||"");toast("Added "+inr(o.amount)+" · "+o.name,()=>delEntry(en.id))}
-    return;
-  }
-  const r=e.target.closest(".entry");
-  if(r)openX("edit",E.log.find(x=>x.id===r.dataset.id));
 });
 
 $("sum").addEventListener("click",e=>{
@@ -1683,6 +2040,7 @@ $("sum").addEventListener("click",e=>{
 });
 
 $("addNew").onclick=()=>tab==="wish"?openW("new"):openX("new");
+$("dockBuyBtn").onclick=()=>openW("new");
 $("quickAddTop").onclick=()=>{renderCats();$("dCats").showModal()};
 document.querySelectorAll("dialog [data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 
@@ -1764,7 +2122,7 @@ $("xDel").onclick=()=>{
 };
 $("dX").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("xOk").click()}});
 
-/* ---------- Categories Dialog (Grouped Lists + Add All) ---------- */
+/* ---------- Categories Dialog ---------- */
 function renderCats(){
   const cs=catList(),have=new Set(cs.map(c=>c.toLowerCase()));
   $("catRows").innerHTML=cs.map(c=>{
