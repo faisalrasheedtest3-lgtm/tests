@@ -1,9 +1,9 @@
-{"updated":"2027-01-02T18:45",
+{"updated":"2027-01-02T18:46",
 "del":["emxkd2m8cznl9","emxkcwaez1mdr","emxkcxkuts5m7","emxkd1w5jg6cf","emxkczkowc4a7","emxkcwe0odb1b","emxkcxnuacpm9","emxkd073aecpa","emxkd1zvafqwy","emy5uxewwvmlk","emy5uw71fhay4","emy7isgoikmuj","emy7ae2o0efz9","emy8onap9len5","emy8nlscw29j2","emyblo0l6yezp","emyblofpm8sls"],
 "cats":{"Auto":{"e":"🛺","u":"","m":1797076353728},"Phone Deposit":{"e":"📱","u":"","m":1797076441966},"Photo Frame":{"e":"🖼️","u":"","m":1797076591629},"Milk":{"e":"🥛","u":"","m":1797076996893},"Salon / Haircut":{"e":"💈","u":"","m":1797077060354}},
 "pics":{},
 "wishDel":[],
-"wish":[{"id":"wemydyyf15lj87","name":"Milk","cat":"Milk","price":120,"due":"","pri":"med","note":"","done":true,"m":1798895757574,"actualPrice":120,"boughtAt":"2027-01-02T18:45","expId":"emyeg35zazzqs"},{"id":"wemyebg114vztt","name":"Shaving Machine","cat":"Other","price":30,"due":"","pri":"high","note":"","done":false,"m":1798887959608},{"id":"wemyeeeih5uwa2","name":"D3","cat":"Other","price":110,"due":"","pri":"med","note":"","done":false,"m":1798892927753},{"id":"wemyeeeu1niesn","name":"Hari mirch","cat":"Other","price":10,"due":"","pri":"med","note":"","done":false,"m":1798892942747},{"id":"wemyeefkfx69an","name":"Beet","cat":"Other","price":50,"due":"","pri":"med","note":"","done":false,"m":1798892976957},{"id":"wemyeegf8s2egr","name":"Vim","cat":"Other","price":30,"due":"","pri":"med","note":"","done":false,"m":1798893016876}],
+"wish":[{"id":"wemydyyf15lj87","name":"Milk","cat":"Milk","price":120,"due":"","pri":"med","note":"","done":true,"m":1798895757574,"actualPrice":120,"boughtAt":"2027-01-02T18:45","expId":"emyeg35zazzqs"},{"id":"wemyebg114vztt","name":"Shaving Machine","cat":"Other","price":30,"due":"","pri":"high","note":"","done":false,"m":1798887959608},{"id":"wemyeeeih5uwa2","name":"D3","cat":"Other","price":110,"due":"","pri":"med","note":"","done":true,"m":1798895760851,"actualPrice":110,"boughtAt":"2027-01-02T18:45","expId":"emyeg38ibiavc"},{"id":"wemyeeeu1niesn","name":"Hari mirch","cat":"Other","price":10,"due":"","pri":"med","note":"","done":true,"m":1798895764015,"actualPrice":10,"boughtAt":"2027-01-02T18:46","expId":"emyeg3ay7prt2"},{"id":"wemyeefkfx69an","name":"Beet","cat":"Other","price":50,"due":"","pri":"med","note":"","done":false,"m":1798892976957},{"id":"wemyeegf8s2egr","name":"Vim","cat":"Other","price":30,"due":"","pri":"med","note":"","done":false,"m":1798893016876}],
 "log":[
  {"id":"emxkd5zdjfudg","t":"2026-12-12T12:30","cat":"Milk","name":"Milk","amount":40,"note":"","m":1797076864855},
  {"id":"emxkdaoabvxsi","t":"2026-12-12T17:34","cat":"Salon / Haircut","name":"Salon / Haircut","amount":25,"note":"","m":1797077083763},
@@ -139,5 +139,7 @@
  {"id":"emyczyjyktnu1","t":"2027-01-01T18:26","cat":"Ginger","name":"Ginger","amount":20,"note":"","m":1798808202380},
  {"id":"emydy1ihlr60t","t":"2027-01-02T10:20","cat":"Papaya Soap","name":"Papaya Soap","amount":172,"note":"","m":1798865447385},
  {"id":"emyebbkyij022","t":"2027-01-02T16:31","cat":"Bharat Gas cylinder","name":"Bharat Gas cylinder","amount":990,"note":"","m":1798887752154},
- {"id":"emyeg35zazzqs","t":"2027-01-02T18:45","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798895757575}
+ {"id":"emyeg35zazzqs","t":"2027-01-02T18:45","cat":"Milk","name":"Milk","amount":120,"note":"","m":1798895757575},
+ {"id":"emyeg38ibiavc","t":"2027-01-02T18:45","cat":"Other","name":"D3","amount":110,"note":"","m":1798895760851},
+ {"id":"emyeg3ay7prt2","t":"2027-01-02T18:46","cat":"Other","name":"Hari mirch","amount":10,"note":"","m":1798895764016}
 ]}
