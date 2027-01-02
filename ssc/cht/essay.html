@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SSC CHT Paper-II — Solved Essay PYQs</title>
+  <title>SSC CHT 2026 Paper-II — Essay PYQs & Practice Hub</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .essay-prose p {
@@ -17,22 +17,26 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
     <!-- Header -->
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-[var(--border)]">
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
       <div>
-        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] mb-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] mb-1">
           <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-medium text-[var(--foreground)]">SSC CHT / JHT Paper-II</span>
-          <span>Exam Date: 20 Jan 2027</span>
+          <span>Exam: 20 Jan 2027</span>
           <span>•</span>
-          <span>50 Marks / Essay (~500 words)</span>
+          <span>200 Marks • 2 Hours</span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Solved Essay PYQs Reader</h1>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Paper-II Essay PYQs &amp; Practice Hub</h1>
       </div>
-      <div class="flex items-center gap-3 text-xs">
-        <div class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center gap-2.5">
-          <span class="text-[var(--muted-foreground)]">Progress</span>
-          <div class="w-24 h-2 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)]">Days Left</span>
+          <span id="daysLeft" class="font-bold tabular-nums text-[var(--primary)]">--</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">PYQs Read</span>
+          <div class="w-16 h-2 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
             <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
           </div>
           <span id="progressText" class="font-semibold tabular-nums">0/8</span>
@@ -40,76 +44,249 @@
       </div>
     </header>
 
-    <!-- Main Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
-      <!-- Sidebar / List Pane -->
-      <aside id="listPane" class="lg:col-span-4 space-y-3 min-w-0">
-        <!-- Controls -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Search topic or year..."
-            class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-          />
-          <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
-            <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">All (8)</button>
-            <button data-filter="en" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85">English (4)</button>
-            <button data-filter="hi" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85">हिन्दी (4)</button>
-          </div>
-        </div>
+    <!-- Primary Tab Navigation -->
+    <nav class="flex items-center gap-2 mt-4 overflow-x-auto hide-scrollbar border-b border-[var(--border)] pb-3">
+      <button data-tab="pyqs" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+        Solved Essay PYQs (8)
+      </button>
+      <button data-tab="topics" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85 transition">
+        Practice Topics Checklist
+      </button>
+      <button data-tab="strategy" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85 transition">
+        Time Split &amp; Quick Rules
+      </button>
+    </nav>
 
-        <!-- Essay Cards -->
-        <div id="essayList" class="space-y-2"></div>
-      </aside>
-
-      <!-- Detail / Reader Pane -->
-      <main id="readerPane" class="lg:col-span-8 min-w-0 hidden lg:block">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-          <!-- Reader Toolbar -->
-          <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-[var(--border)] bg-[var(--background)]/40">
-            <div class="flex items-center gap-2">
-              <button id="backBtn" class="lg:hidden px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)]">← Topics</button>
-              <span id="metaBadges" class="flex items-center gap-1.5 text-xs"></span>
+    <!-- ================= TAB 1: SOLVED ESSAY PYQs ================= -->
+    <section id="tab-pyqs" class="mt-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Sidebar / List Pane -->
+        <aside id="listPane" class="lg:col-span-4 space-y-3 min-w-0">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search topic or year..."
+              class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            />
+            <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+              <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">All (8)</button>
+              <button data-filter="en" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85">English (4)</button>
+              <button data-filter="hi" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85">हिन्दी (4)</button>
             </div>
-            <div class="flex items-center gap-2">
-              <div class="flex items-center rounded-md border border-[var(--border)] overflow-hidden text-xs">
-                <button data-size="sm" class="size-btn px-2 py-1 bg-[var(--card)] hover:opacity-80">A-</button>
-                <button data-size="md" class="size-btn px-2 py-1 bg-[var(--primary)] text-[var(--primary-foreground)]">A</button>
-                <button data-size="lg" class="size-btn px-2 py-1 bg-[var(--card)] hover:opacity-80">A+</button>
+          </div>
+          <div id="essayList" class="space-y-2"></div>
+        </aside>
+
+        <!-- Detail / Reader Pane -->
+        <main id="readerPane" class="lg:col-span-8 min-w-0 hidden lg:block">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-[var(--border)] bg-[var(--background)]/40">
+              <div class="flex items-center gap-2">
+                <button id="backBtn" class="lg:hidden px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)]">← Topics</button>
+                <span id="metaBadges" class="flex items-center gap-1.5 text-xs"></span>
               </div>
-              <button id="toggleReadBtn" class="px-3 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-85 transition">
-                Mark Read
-              </button>
+              <div class="flex items-center gap-2">
+                <div class="flex items-center rounded-md border border-[var(--border)] overflow-hidden text-xs">
+                  <button data-size="sm" class="size-btn px-2 py-1 bg-[var(--card)] hover:opacity-80">A-</button>
+                  <button data-size="md" class="size-btn px-2 py-1 bg-[var(--primary)] text-[var(--primary-foreground)]">A</button>
+                  <button data-size="lg" class="size-btn px-2 py-1 bg-[var(--card)] hover:opacity-80">A+</button>
+                </div>
+                <button id="toggleReadBtn" class="px-3 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-85 transition">
+                  Mark Read
+                </button>
+              </div>
+            </div>
+
+            <article class="px-5 sm:px-8 py-6 max-w-3xl">
+              <h2 id="essayTitle" class="text-xl sm:text-2xl font-bold leading-snug mb-2"></h2>
+              <div id="essayStats" class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)] pb-4 mb-5 border-b border-[var(--border)]"></div>
+              <div id="essayBody" class="essay-prose text-[var(--foreground)]"></div>
+
+              <section class="mt-7 pt-5 border-t border-[var(--border)]">
+                <h3 class="text-sm font-semibold mb-3">Exam Structure Blueprint (How This Scores 35+/50)</h3>
+                <div id="essayOutline" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+              </section>
+
+              <section class="mt-5 pt-5 border-t border-[var(--border)]">
+                <h3 class="text-sm font-semibold mb-2.5">High-Scoring Vocabulary &amp; Key Phrases</h3>
+                <div id="essayVocab" class="flex flex-wrap gap-2 text-xs"></div>
+              </section>
+            </article>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: PRACTICE TOPICS CHECKLIST ================= -->
+    <section id="tab-topics" class="mt-5 hidden space-y-5">
+      <!-- Topics Progress Summary -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold">Prioritized Practice Checklist</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Tick topics off as you practice them by hand. Progress is saved automatically in your browser.</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <div class="w-28 h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div id="topicProgressBar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="topicProgressText" class="font-bold tabular-nums">0 / 0 done</span>
+          <button id="resetTopicsBtn" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset</button>
+        </div>
+      </div>
+
+      <!-- Tier 1 Essays -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold">Tier 1: Must-Practice First (Highest Probability for Jan 2027)</h3>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)]/15 text-[var(--primary)]">6 Paired Topics</span>
+        </div>
+        <div id="tier1List" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Tier 2 Essays -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold">Tier 2: High-Probability Policy, Society &amp; Digital Topics</h3>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--accent)]/15 text-[var(--accent)]">8 Paired Topics</span>
+        </div>
+        <div id="tier2List" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Tier 3 Reflective Essays -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold">Tier 3: Reflective / Proverbial Topics (Practice at Least 2–3)</h3>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">5 Topics</span>
+        </div>
+        <div id="tier3List" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Translation Themes -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+          <h3 class="text-sm font-bold mb-1">English → Hindi Translation Themes</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mb-3">Focus on Official / Rajbhasha register &amp; gender agreement.</p>
+          <div id="trEnHiList" class="space-y-2"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+          <h3 class="text-sm font-bold mb-1">Hindi → English Translation Themes</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mb-3">Focus on natural idioms, tone &amp; smooth clause flow.</p>
+          <div id="trHiEnList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Micro-skills -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+        <h3 class="text-sm font-bold mb-3">Daily Micro-Skills Checklist (15–20 Min / Day)</h3>
+        <div id="microList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: TIME SPLIT & QUICK RULES ================= -->
+    <section id="tab-strategy" class="mt-5 hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+        <h2 class="text-base font-bold mb-1">Exam-Hall Time Split (120 Minutes Total)</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mb-4">Follow this strict pacing inside the exam hall on January 20, 2027.</p>
+        <div class="flex w-full h-9 rounded-lg overflow-hidden text-xs font-semibold text-white">
+          <div class="flex items-center justify-center bg-sky-700" style="width: 20.8%">E→H 25m</div>
+          <div class="flex items-center justify-center bg-indigo-600" style="width: 20.8%">H→E 25m</div>
+          <div class="flex items-center justify-center bg-teal-600" style="width: 26.7%">EN Essay 32m</div>
+          <div class="flex items-center justify-center bg-amber-600" style="width: 26.7%">HI Essay 32m</div>
+          <div class="flex items-center justify-center bg-slate-600" style="width: 5%">6m</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-4 text-xs">
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold">Q1(A) E→H</div>
+            <div class="text-[var(--muted-foreground)]">50 marks • 25 min</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold">Q1(B) H→E</div>
+            <div class="text-[var(--muted-foreground)]">50 marks • 25 min</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold">Q2(A) EN Essay</div>
+            <div class="text-[var(--muted-foreground)]">50 marks • 32 min</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold">Q2(B) HI Essay</div>
+            <div class="text-[var(--muted-foreground)]">50 marks • 32 min</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] col-span-2 sm:col-span-1">
+            <div class="font-semibold">Proofreading</div>
+            <div class="text-[var(--muted-foreground)]">Final 6 min scan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+          <h3 class="text-sm font-bold mb-3">Hindi Gender Watch-List (Top Exam Errors)</h3>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="font-semibold mb-1.5 text-[var(--primary)]">Masculine (पुल्लिंग) — किया गया / होता है / करेगा</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">विधेयक (Bill)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">अधिनियम (Act)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">संशोधन (Amendment)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">ढाँचा (Framework)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">प्रसंस्करण (Processing)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">प्रभाव (Impact)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">प्रावधान (Provision)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">मंत्रालय (Ministry)</span>
+              </div>
+            </div>
+            <div>
+              <div class="font-semibold mb-1.5 text-[var(--accent)]">Feminine (स्त्रीलिंग) — की गई / होती है / करेगी</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">अधिसूचना (Notification)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">योजना (Scheme)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">नीति (Policy)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">समिति (Committee)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">सिफारिश (Recommendation)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">जवाबदेही (Accountability)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">पारदर्शिता (Transparency)</span>
+                <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">पहल (Initiative)</span>
+              </div>
             </div>
           </div>
-
-          <!-- Article Body -->
-          <article class="px-5 sm:px-8 py-6 max-w-3xl">
-            <h2 id="essayTitle" class="text-xl sm:text-2xl font-bold leading-snug mb-2"></h2>
-            <div id="essayStats" class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)] pb-4 mb-5 border-b border-[var(--border)]"></div>
-
-            <!-- Essay Content -->
-            <div id="essayBody" class="essay-prose text-[var(--foreground)]"></div>
-
-            <!-- Structure Blueprint -->
-            <section class="mt-7 pt-5 border-t border-[var(--border)]">
-              <h3 class="text-sm font-semibold mb-3">Exam Structure Blueprint (How This Scores 35+/50)</h3>
-              <div id="essayOutline" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
-            </section>
-
-            <!-- Key Vocabulary / Phrases -->
-            <section class="mt-5 pt-5 border-t border-[var(--border)]">
-              <h3 class="text-sm font-semibold mb-2.5">High-Scoring Vocabulary &amp; Key Phrases</h3>
-              <div id="essayVocab" class="flex flex-wrap gap-2 text-xs"></div>
-            </section>
-          </article>
         </div>
-      </main>
-    </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+          <h3 class="text-sm font-bold mb-3">50-Mark Scoring Rubric</h3>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between gap-3">
+              <div><span class="font-semibold">Accuracy / Content</span><div class="text-[var(--muted-foreground)]">Zero omissions; India-specific facts &amp; balanced view</div></div>
+              <span class="font-bold tabular-nums shrink-0">20 m</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between gap-3">
+              <div><span class="font-semibold">Language &amp; Register</span><div class="text-[var(--muted-foreground)]">Official/Rajbhasha or literary tone; smooth transitions</div></div>
+              <span class="font-bold tabular-nums shrink-0">15 m</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between gap-3">
+              <div><span class="font-semibold">Grammar &amp; Spelling</span><div class="text-[var(--muted-foreground)]">Gender agreement, tense, articles, मात्राएँ &amp; punctuation</div></div>
+              <span class="font-bold tabular-nums shrink-0">10 m</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between gap-3">
+              <div><span class="font-semibold">Structure &amp; Discipline</span><div class="text-[var(--muted-foreground)]">Clean handwriting; ~470–520 words per essay</div></div>
+              <span class="font-bold tabular-nums shrink-0">5 m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
+    // -------- LIVE COUNTDOWN TO JAN 20, 2027 --------
+    (function setCountdown() {
+      const exam = new Date('2027-01-20T00:00:00+05:30');
+      const now = new Date();
+      const diff = Math.max(0, Math.ceil((exam - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('daysLeft').textContent = diff + ' days';
+    })();
+
+    // -------- ESSAY PYQs DATA --------
     const ESSAYS = [
       {
         id: 'en-global-warming',
@@ -285,13 +462,87 @@
       }
     ];
 
+    // -------- PRACTICE TOPICS CHECKLIST DATA --------
+    const PRACTICE_DATA = {
+      tier1: [
+        { id: 't1-1', en: 'Artificial Intelligence & the Future of Employment', hi: 'कृत्रिम बुद्धिमत्ता (AI): अवसर और चुनौतियाँ' },
+        { id: 't1-2', en: 'Digital Arrest & Cybercrime in India', hi: 'डिजिटल अरेस्ट और साइबर सुरक्षा' },
+        { id: 't1-3', en: 'Climate Change & India\'s Net-Zero (2070) Goal', hi: 'जलवायु परिवर्तन और हरित ऊर्जा में भारत की भूमिका' },
+        { id: 't1-4', en: 'Women Empowerment & 33% Reservation', hi: 'महिला सशक्तिकरण: नीतियाँ, उपलब्धियाँ और चुनौतियाँ' },
+        { id: 't1-5', en: 'Self-Reliant India & Make-in-India', hi: 'आत्मनिर्भर भारत और विकसित भारत @ 2047' },
+        { id: 't1-6', en: 'India\'s Space Journey: Chandrayaan to Gaganyaan', hi: 'अंतरिक्ष क्षेत्र में उभरता भारत' }
+      ],
+      tier2: [
+        { id: 't2-1', en: 'Social Media: Boon or Bane for Democracy', hi: 'सोशल मीडिया: लोकतंत्र की शक्ति या समाज के लिए चुनौती' },
+        { id: 't2-2', en: 'Digital Public Infrastructure & Cashless Economy (UPI)', hi: 'डिजिटल क्रांति और कैशलेस अर्थव्यवस्था' },
+        { id: 't2-3', en: 'Freedom of Speech & Reasonable Restrictions', hi: 'अभिव्यक्ति की स्वतंत्रता और नैतिक जिम्मेदारी' },
+        { id: 't2-4', en: 'Youth, Skill Development & Unemployment', hi: 'विकसित भारत के निर्माण में युवाओं का योगदान' },
+        { id: 't2-5', en: 'Global Warming & Greenhouse Gas Emissions (2023 PYQ)', hi: 'पर्यावरण संरक्षण / बढ़ता प्रदूषण (2023 PYQ)' },
+        { id: 't2-6', en: 'Electric Vehicles & Sustainable Mobility', hi: 'सतत विकास और आधुनिक जीवनशैली' },
+        { id: 't2-7', en: 'One Nation, One Election', hi: 'एक राष्ट्र, एक चुनाव: लाभ और चुनौतियाँ' },
+        { id: 't2-8', en: 'Education, Mental Health & Exam Pressure (2020 PYQ)', hi: 'प्रतियोगी परीक्षाओं का दबाव (2020 PYQ)' }
+      ],
+      tier3: [
+        { id: 't3-1', en: 'A Healthy Mind Resides in a Healthy Body', hi: 'स्वास्थ्य ही धन है (योग और जीवन शैली)' },
+        { id: 't3-2', en: 'If Winter Comes, Can Spring Be Far Behind (2023 PYQ)', hi: 'आशा और धैर्य की शक्ति' },
+        { id: 't3-3', en: 'Healthy Discussion is an Exchange of Thoughts (2022 PYQ)', hi: 'स्वस्थ संवाद और लोकतंत्र' },
+        { id: 't3-4', en: 'Orthodoxy Hinders Progress', hi: 'रूढ़िवादिता विकास को बाधित करती है (2023 PYQ)' },
+        { id: 't3-5', en: 'Importance of the Art of Communication', hi: 'संप्रेषण कला का महत्व' }
+      ],
+      trEnHi: [
+        { id: 'eh-1', label: 'Government Bills, Acts & Notifications', desc: 'e.g., DPDP Bill, statutory language, passive voice' },
+        { id: 'eh-2', label: 'PIB Press Releases & Public Schemes', desc: 'Healthcare, digital governance, infrastructure, welfare' },
+        { id: 'eh-3', label: 'Economy & Budget Reports', desc: 'GDP, inflation, FDI, trade deficit, MSMEs, green energy' },
+        { id: 'eh-4', label: 'Science, AI & Cybersecurity Articles', desc: 'Algorithmic bias, data privacy, automated systems' },
+        { id: 'eh-5', label: 'Editorials (The Hindu / Indian Express)', desc: 'Long nested sentences—practice splitting cleanly' }
+      ],
+      trHiEn: [
+        { id: 'he-1', label: 'Philosophical & Moral Passages', desc: 'Like 2024/25 कर्म और जीवन PYQ — duty & character' },
+        { id: 'he-2', label: 'Education, Youth & Social Values', desc: 'Skill development, discipline, women\'s role, unity' },
+        { id: 'he-3', label: 'Hindi Editorials (Jagran / Jansatta / Hindustan)', desc: 'Current national issues & environment' },
+        { id: 'he-4', label: 'Science & Space Achievements', desc: 'ISRO, renewable energy, digital transformation' },
+        { id: 'he-5', label: 'Classic Literary / Reflective Paragraphs', desc: 'Formal tone without literal word-for-word phrasing' }
+      ],
+      micro: [
+        { id: 'm-1', label: 'Hindi Gender Agreement Drill', desc: 'विधेयक/अधिनियम/ढाँचा (M) vs अधिसूचना/नीति/समिति (F)' },
+        { id: 'm-2', label: 'Hindi Spelling Traps', desc: 'कि / की, में / मैं, अनुस्वार, मात्राएँ' },
+        { id: 'm-3', label: 'English Grammar Polish', desc: 'Articles (a/an/the), prepositions, tense & subject-verb' },
+        { id: 'm-4', label: 'Timed Word-Count Discipline', desc: 'Hit 470–520 words per essay in 32 minutes by hand' }
+      ]
+    };
+
+    // -------- STATE --------
+    let activeTab = 'pyqs';
     let activeFilter = 'all';
     let searchQuery = '';
     let selectedId = ESSAYS[0].id;
     let fontSize = 'md';
-    const STORAGE_KEY = 'ssc_cht_essay_read_v1';
-    let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    const READ_KEY = 'ssc_cht_essay_read_v1';
+    const TOPIC_KEY = 'ssc_cht_practice_topics_v1';
+    let readSet = new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]'));
+    let doneTopics = new Set(JSON.parse(localStorage.getItem(TOPIC_KEY) || '[]'));
 
+    const allTopicIds = [
+      ...PRACTICE_DATA.tier1, ...PRACTICE_DATA.tier2, ...PRACTICE_DATA.tier3,
+      ...PRACTICE_DATA.trEnHi, ...PRACTICE_DATA.trHiEn, ...PRACTICE_DATA.micro
+    ].map(x => x.id);
+
+    // -------- TAB SWITCHING --------
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = b.dataset.tab === activeTab
+            ? 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+            : 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-85 transition';
+        });
+        document.getElementById('tab-pyqs').classList.toggle('hidden', activeTab !== 'pyqs');
+        document.getElementById('tab-topics').classList.toggle('hidden', activeTab !== 'topics');
+        document.getElementById('tab-strategy').classList.toggle('hidden', activeTab !== 'strategy');
+      });
+    });
+
+    // -------- PYQ READER FUNCTIONS --------
     const essayListEl = document.getElementById('essayList');
     const listPane = document.getElementById('listPane');
     const readerPane = document.getElementById('readerPane');
@@ -304,7 +555,7 @@
     }
 
     function saveRead() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSet]));
+      localStorage.setItem(READ_KEY, JSON.stringify([...readSet]));
       const pct = Math.round((readSet.size / ESSAYS.length) * 100);
       document.getElementById('progressBar').style.width = pct + '%';
       document.getElementById('progressText').textContent = `${readSet.size}/${ESSAYS.length}`;
@@ -330,24 +581,15 @@
         const isRead = readSet.has(e.id);
         const words = countWords(e.paragraphs);
         return `
-          <button
-            data-id="${e.id}"
-            class="essay-card w-full text-left p-3.5 rounded-xl border transition ${
-              active
-                ? 'bg-[var(--card)] border-[var(--primary)] ring-1 ring-[var(--primary)]'
-                : 'bg-[var(--card)] border-[var(--border)] hover:opacity-90'
-            }"
-          >
+          <button data-id="${e.id}" class="essay-card w-full text-left p-3.5 rounded-xl border transition ${active ? 'bg-[var(--card)] border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] hover:opacity-90'}">
             <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
               <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md font-medium ${e.lang === 'en' ? 'bg-[var(--primary)]/15 text-[var(--primary)]' : 'bg-[var(--accent)]/15 text-[var(--accent)]'}">
-                  ${e.lang === 'en' ? 'English' : 'हिन्दी'}
-                </span>
+                <span class="px-2 py-0.5 rounded-md font-medium ${e.lang === 'en' ? 'bg-[var(--primary)]/15 text-[var(--primary)]' : 'bg-[var(--accent)]/15 text-[var(--accent)]'}">${e.lang === 'en' ? 'English' : 'हिन्दी'}</span>
                 <span class="text-[var(--muted-foreground)]">${e.year} PYQ</span>
               </div>
               ${isRead ? `<span class="text-[var(--success)] font-medium">✓ Read</span>` : `<span class="text-[var(--muted-foreground)] tabular-nums">${words}w</span>`}
             </div>
-            <div class="text-sm font-semibold leading-snug text-[var(--foreground)]">${e.title}</div>
+            <div class="text-sm font-semibold leading-snug">${e.title}</div>
             <div class="text-xs text-[var(--muted-foreground)] mt-1">${e.category}</div>
           </button>
         `;
@@ -374,19 +616,11 @@
       const isRead = readSet.has(e.id);
 
       document.getElementById('metaBadges').innerHTML = `
-        <span class="px-2 py-0.5 rounded-md font-medium ${e.lang === 'en' ? 'bg-[var(--primary)]/15 text-[var(--primary)]' : 'bg-[var(--accent)]/15 text-[var(--accent)]'}">
-          ${e.lang === 'en' ? 'English Essay' : 'हिन्दी निबंध'}
-        </span>
+        <span class="px-2 py-0.5 rounded-md font-medium ${e.lang === 'en' ? 'bg-[var(--primary)]/15 text-[var(--primary)]' : 'bg-[var(--accent)]/15 text-[var(--accent)]'}">${e.lang === 'en' ? 'English Essay' : 'हिन्दी निबंध'}</span>
         <span class="px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">SSC JHT ${e.year}</span>
       `;
       document.getElementById('essayTitle').textContent = e.title;
-      document.getElementById('essayStats').innerHTML = `
-        <span>${e.category}</span>
-        <span>•</span>
-        <span class="tabular-nums font-medium text-[var(--foreground)]">${words} words</span>
-        <span>•</span>
-        <span>~${mins} min read</span>
-      `;
+      document.getElementById('essayStats').innerHTML = `<span>${e.category}</span><span>•</span><span class="tabular-nums font-medium text-[var(--foreground)]">${words} words</span><span>•</span><span>~${mins} min read</span>`;
 
       const bodyEl = document.getElementById('essayBody');
       bodyEl.className = `essay-prose text-[var(--foreground)] ${fontSize === 'lg' ? 'essay-prose-lg' : fontSize === 'sm' ? 'essay-prose-sm' : ''}`;
@@ -394,14 +628,12 @@
 
       document.getElementById('essayOutline').innerHTML = e.outline.map((o, i) => `
         <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-          <div class="font-semibold text-[var(--foreground)] mb-0.5">${i + 1}. ${o.part}</div>
+          <div class="font-semibold mb-0.5">${i + 1}. ${o.part}</div>
           <div class="text-[var(--muted-foreground)] leading-relaxed">${o.desc}</div>
         </div>
       `).join('');
 
-      document.getElementById('essayVocab').innerHTML = e.vocab.map(v => `
-        <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${v}</span>
-      `).join('');
+      document.getElementById('essayVocab').innerHTML = e.vocab.map(v => `<span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">${v}</span>`).join('');
 
       toggleReadBtn.textContent = isRead ? '✓ Read' : 'Mark Read';
       toggleReadBtn.className = isRead
@@ -409,6 +641,72 @@
         : 'px-3 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-85 transition';
     }
 
+    // -------- PRACTICE TOPICS CHECKLIST FUNCTIONS --------
+    function saveTopics() {
+      localStorage.setItem(TOPIC_KEY, JSON.stringify([...doneTopics]));
+      const count = allTopicIds.filter(id => doneTopics.has(id)).length;
+      const pct = Math.round((count / allTopicIds.length) * 100);
+      document.getElementById('topicProgressBar').style.width = pct + '%';
+      document.getElementById('topicProgressText').textContent = `${count} / ${allTopicIds.length} done`;
+    }
+
+    function renderPairedTopics(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => {
+        const checked = doneTopics.has(item.id);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition ${checked ? 'bg-[var(--success)]/10 border-[var(--success)]/40' : 'bg-[var(--background)] border-[var(--border)] hover:opacity-90'}">
+            <input type="checkbox" data-topic="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)] w-4 h-4 shrink-0" />
+            <div class="text-xs leading-relaxed min-w-0">
+              <div class="font-semibold ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${item.en}</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">${item.hi}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderSimpleTopics(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => {
+        const checked = doneTopics.has(item.id);
+        return `
+          <label class="flex items-start gap-3 p-2.5 rounded-lg border cursor-pointer transition ${checked ? 'bg-[var(--success)]/10 border-[var(--success)]/40' : 'bg-[var(--background)] border-[var(--border)] hover:opacity-90'}">
+            <input type="checkbox" data-topic="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)] w-4 h-4 shrink-0" />
+            <div class="text-xs leading-relaxed min-w-0">
+              <div class="font-semibold ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${item.label}</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderAllTopics() {
+      renderPairedTopics('tier1List', PRACTICE_DATA.tier1);
+      renderPairedTopics('tier2List', PRACTICE_DATA.tier2);
+      renderPairedTopics('tier3List', PRACTICE_DATA.tier3);
+      renderSimpleTopics('trEnHiList', PRACTICE_DATA.trEnHi);
+      renderSimpleTopics('trHiEnList', PRACTICE_DATA.trHiEn);
+      renderSimpleTopics('microList', PRACTICE_DATA.micro);
+
+      document.querySelectorAll('#tab-topics input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) doneTopics.add(cb.dataset.topic);
+          else doneTopics.delete(cb.dataset.topic);
+          saveTopics();
+          renderAllTopics();
+        });
+      });
+    }
+
+    document.getElementById('resetTopicsBtn').addEventListener('click', () => {
+      doneTopics.clear();
+      saveTopics();
+      renderAllTopics();
+    });
+
+    // -------- EVENT LISTENERS --------
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;
@@ -433,7 +731,7 @@
       });
     });
 
-    searchInput.addEventListener('input', (ev) => {
+    searchInput.addEventListener('input', ev => {
       searchQuery = ev.target.value;
       renderList();
     });
@@ -451,9 +749,13 @@
       listPane.classList.remove('hidden');
     });
 
+    // -------- INIT --------
     saveRead();
+    saveTopics();
     renderList();
     renderReader();
+    renderAllTopics();
   </script>
 </body>
 </html>
+
